@@ -4196,7 +4196,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v274</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v275</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5217,8 +5217,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V274', SRV_VER='15.51';
+  const APP_VER='V275', SRV_VER='15.52';
   const UPDATES=[
+    {v:'V275', d:'2026-11-28', t:['AI: 다른 탭에 갔다가 돌아오거나 앱을 다시 열면, 가장 최근에 한 질문과 그 답이 바로 보입니다(예전에는 대화 맨 위로 돌아가 있었음)']},
     {v:'V274', d:'2026-11-28', t:['첫 화면 무대: SACHIL 시그니처나 Ver. BETA를 눌러도 첫 화면으로 넘어갑니다']},
     {v:'V273', d:'2026-11-28', t:['방명록: 내가 쓴 글은 ’수정’으로 고칠 수 있습니다(지우기는 없음)','방명록 글 지우기는 관리자(교수)만 할 수 있습니다','서버 15.50부터 적용(PC 서버 업데이트 필요)']},
     {v:'V272', d:'2026-11-28', t:['첫 화면: Ver. BETA를 SACHIL 시그니처 위로 옮기고, 캐릭터 아래에 ’방명록’ 배너를 넣었습니다','방명록(메뉴 맨 아래, 업데이트 내역 바로 위): 이름 없이 한마디(300자)를 남기고 모두가 읽습니다. 내가 쓴 글은 두 번 눌러 지울 수 있습니다','방명록은 서버 15.49부터 열립니다(PC 서버 업데이트 필요). 방명록 글은 매주 정리·보관 기한에서 빠져 계속 남습니다']},
@@ -8704,6 +8705,11 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     bindAtts(panel);
     panel.querySelectorAll('.msg.bot .bub').forEach(hzLinkify);   /* V252: AI 답 속 지침번호·UN번호도 누르면 그 쪽이 바로 열림 */
     if(keepY!==null){ const c=fitConvo(); if(c){ c._stick=false; c.scrollTop=keepY; } }
+    else if(!pc0&&chat.msgs.length&&!chat.typing){   /* V275: 다른 탭에서 돌아오거나 새로 열면 가장 최근 질문이 대화 칸 맨 위에(그 답의 시작까지 보이게) — 탭 전환 효과가 끝난 뒤 한 번 더 맞춤 */
+      const recent=()=>{ const c=fitConvo(); if(!c||!c.isConnected) return; const q=[...c.querySelectorAll('.msg.me')].pop(); if(!q) { c.scrollTop=c.scrollHeight; return; }
+        const y=q.getBoundingClientRect().top-c.getBoundingClientRect().top+c.scrollTop-8, mx=c.scrollHeight-c.clientHeight; c.scrollTop=Math.max(0,Math.min(mx,y)); c._stick=c.scrollTop>=mx-2; };
+      recent(); requestAnimationFrame(()=>requestAnimationFrame(recent)); setTimeout(()=>{ const c=$('#convo'); if(c&&c._userAt) return; recent(); },420);
+    }
     else if(chat.msgs.length) scrollEndOf(panel);
     else if(!chat.typing){ const c=fitConvo(); if(c){ c._stick=false; c.scrollTop=0; } }   /* V226(ai): 첫 인사 화면은 그림·인사가 위에서부터 보이게 */
     if(chatPrefill){ const inp=$('#chatText'); if(inp){ inp.value=chatPrefill; if(window.innerWidth>=600) inp.focus(); } chatPrefill=''; }
