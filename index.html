@@ -3129,18 +3129,31 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 </style>
 </head><body>
 <style id="v276-gbbar">
-.gbbar{position:fixed;left:50%;transform:translateX(-50%);z-index:19;width:min(720px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(11,27,63,.94);color:#fff;box-shadow:0 8px 24px rgba(11,27,63,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* V277: 글래스 스타일 — 내용만큼 작게, 빈 곳은 아래로 통과, 입력할 때만 넓어짐 */
+.gbbar{position:fixed;left:50%;transform:translateX(-50%);z-index:19;max-width:calc(100% - 24px);box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.52),rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 8px 28px rgba(11,27,63,.16),inset 0 1px 0 rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);transition:opacity .25s,box-shadow .25s}
 .gbbar[hidden]{display:none}
-.gbbar .gbb-t{flex:none;font-weight:800;font-size:13px;color:#FDD000;letter-spacing:.04em}
-.gbbar input{flex:1 1 auto;min-width:0;height:36px;border:0;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:16px}
-.gbbar input::placeholder{color:rgba(255,255,255,.6)}
-.gbbar input:focus{outline:2px solid #FDD000;outline-offset:0;background:rgba(255,255,255,.18)}
-.gbbar .gbb-go{flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.gbbar > *{pointer-events:auto}
+.gbbar:not(:focus-within):not(:hover){opacity:.82}
+.gbbar .gbb-t{flex:none;display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:999px;border:1.5px solid rgba(11,27,63,.55);background:rgba(255,255,255,.35);color:#0B1B3F;font:inherit;font-weight:800;font-size:13px;letter-spacing:.02em;text-decoration:none;cursor:pointer}
+.gbbar .gbb-t:hover{background:rgba(255,255,255,.7)}
+.gbbar input{flex:0 1 auto;width:9.5em;min-width:0;height:34px;border:1px solid rgba(11,27,63,.14);border-radius:999px;padding:0 13px;background:rgba(255,255,255,.45);color:#0B1B3F;font:inherit;font-size:16px;transition:width .25s ease}
+.gbbar input::placeholder{color:rgba(11,27,63,.55)}
+.gbbar input:focus{outline:none;width:min(24em,calc(100vw - 210px));background:rgba(255,255,255,.85);border-color:rgba(11,27,63,.35)}
+.gbbar input:not(:placeholder-shown){width:min(24em,calc(100vw - 210px))}
+.gbbar .gbb-go{flex:none;height:34px;padding:0 14px;border:1.5px solid rgba(11,27,63,.12);border-radius:999px;background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(253,208,0,.35)}
 .gbbar .gbb-go:disabled{opacity:.6}
-.gbbar .gbb-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
-.gbbar .gbb-x:hover{background:rgba(255,255,255,.12)}
-@media (pointer:coarse){ .gbbar input,.gbbar .gbb-go,.gbbar .gbb-x{height:40px} .gbbar .gbb-x{width:40px} }
-@media (max-width:380px){ .gbbar .gbb-t{display:none} .gbbar{padding-left:6px} }
+.gbbar .gbb-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(11,27,63,.08);color:#0B1B3F;font-size:18px;line-height:1;cursor:pointer}
+.gbbar .gbb-x:hover{background:rgba(11,27,63,.16)}
+.gbbar :focus-visible{outline:2px solid #0B1B3F;outline-offset:2px}
+.gbbar .gbb-open{display:none;flex:none;height:34px;padding:0 13px;border:1.5px solid rgba(11,27,63,.12);border-radius:999px;background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.gbbar.mini input,.gbbar.mini .gbb-go{display:none}
+.gbbar.mini .gbb-open{display:inline-flex;align-items:center}
+@media (pointer:coarse){ .gbbar .gbb-open{height:38px} }
+@media (pointer:coarse){ .gbbar .gbb-t,.gbbar input,.gbbar .gbb-go{height:38px} .gbbar .gbb-x{width:34px;height:34px} }
+@media (max-width:380px){ .gbbar input{width:7em} .gbbar .gbb-t{padding:0 10px} }
+@media (prefers-reduced-transparency:reduce){ .gbbar{background:rgba(255,255,255,.95)} }
 </style>
 <style id="v272-guest">
 .card.gb .gb-form{display:flex;flex-direction:column;gap:8px;margin-top:6px}
@@ -4209,7 +4222,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v276</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v277</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5230,8 +5243,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V276', SRV_VER='15.53';
+  const APP_VER='V277', SRV_VER='15.54';
   const UPDATES=[
+    {v:'V277', d:'2026-11-28', t:['방명록 바를 반투명 유리(글래스) 스타일로 바꾸고 내용만큼 작게 줄였습니다. 빈 곳은 눌러도 아래 화면이 눌립니다','’방명록’ 둥근 단추를 누르면 방명록 화면으로 갑니다','휴대폰에서는 4초 동안 손대지 않으면 ’방명록 · 쓰기’로 작게 접혀 다른 메뉴를 가리지 않습니다(누르면 펼쳐짐)','×로 닫으면 앱을 완전히 닫았다가 다시 열 때까지 뜨지 않습니다']},
     {v:'V276', d:'2026-11-28', t:['AI 추천 질문: 흐르는 줄을 누른 채 좌우로 끌면 지나간 질문·다음 질문을 볼 수 있고, 손을 떼고 2초 뒤 다시 흐릅니다(끌었을 때는 질문이 보내지지 않음)','베타 기간 방명록 바: 맨 위 메뉴 줄 아래에 떠 있어 어느 화면에서나 바로 한마디를 남길 수 있습니다. ×로 닫으면 이번에 연 동안은 다시 뜨지 않습니다(방명록 화면·현장 모드·첫 화면 무대에서는 숨김)']},
     {v:'V275', d:'2026-11-28', t:['AI: 다른 탭에 갔다가 돌아오거나 앱을 다시 열면, 가장 최근에 한 질문과 그 답이 바로 보입니다(예전에는 대화 맨 위로 돌아가 있었음)']},
     {v:'V274', d:'2026-11-28', t:['첫 화면 무대: SACHIL 시그니처나 Ver. BETA를 눌러도 첫 화면으로 넘어갑니다']},
@@ -5580,16 +5594,24 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(!GB_BETA||document.getElementById('gbBar')) return;
     try{ if(sessionStorage.getItem('sachil_gbbar_x')==='1') return; }catch(_){ }
     const bar=document.createElement('form'); bar.id='gbBar'; bar.className='gbbar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','방명록 남기기'); bar.hidden=true; bar.autocomplete='off';
-    bar.innerHTML=`<span class="gbb-t" aria-hidden="true">방명록</span><label class="sr-only" for="gbBarIn">방명록에 남길 글</label><input id="gbBarIn" maxlength="300" placeholder="한마디 남겨 주세요" enterkeyhint="send"><button type="submit" class="gbb-go" id="gbBarGo">남기기</button><button type="button" class="gbb-x" id="gbBarX" aria-label="방명록 바 닫기">×</button>`;
+    bar.innerHTML=`<a class="gbb-t" href="#guest" aria-label="방명록 화면으로">방명록</a><label class="sr-only" for="gbBarIn">방명록에 남길 글</label><input id="gbBarIn" maxlength="300" placeholder="한마디 남겨 주세요" enterkeyhint="send"><button type="submit" class="gbb-go" id="gbBarGo">남기기</button><button type="button" class="gbb-open" id="gbBarOpen" aria-label="방명록 쓰기 열기">✎ 쓰기</button><button type="button" class="gbb-x" id="gbBarX" aria-label="방명록 바 닫기">×</button>`;
     document.body.appendChild(bar);
     const inp=bar.querySelector('#gbBarIn'), go=bar.querySelector('#gbBarGo');
+    /* V277: 좁은 화면에서는 4초 동안 손대지 않으면 작은 알약으로 접힘(다른 메뉴를 가리지 않게) — 누르면 펼쳐지고 바로 입력 */
+    const narrow=()=>window.innerWidth<700; let idleT=0;
+    const fold=()=>{ clearTimeout(idleT); if(!narrow()){ bar.classList.remove('mini'); return; } idleT=setTimeout(()=>{ if(!bar.contains(document.activeElement)&&!inp.value.trim()) bar.classList.add('mini'); },4000); };
+    bar.querySelector('#gbBarOpen').addEventListener('click',()=>{ bar.classList.remove('mini'); inp.focus(); fold(); });
+    ['focusin','input','pointerdown'].forEach(t=>bar.addEventListener(t,()=>{ bar.classList.remove('mini'); fold(); }));
+    bar.addEventListener('focusout',()=>setTimeout(fold,0)); window.addEventListener('resize',fold);
+    window.addEventListener('hashchange',()=>{ if(narrow()) bar.classList.add('mini'); });   /* 화면을 옮기면 접힌 채로 시작 */
+    fold();
     let ok=false;
     const place=()=>{ const t=document.querySelector('header.top'); const r=t?t.getBoundingClientRect():null; bar.style.top=Math.max(0,Math.round(r?r.bottom:0))+6+'px'; };
     const sync=()=>{ const r=(location.hash||'#hub').slice(1).split(/[/?&]/)[0]; const hide=!ok||r==='guest'||document.documentElement.classList.contains('field')||document.documentElement.classList.contains('st0');
       bar.hidden=hide; if(!hide) place(); };
     window.addEventListener('hashchange',()=>setTimeout(sync,0)); window.addEventListener('resize',()=>{ if(!bar.hidden) place(); }); window.addEventListener('scroll',()=>{ if(!bar.hidden) place(); },{passive:true});
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    bar.querySelector('#gbBarX').addEventListener('click',()=>{ try{ sessionStorage.setItem('sachil_gbbar_x','1'); }catch(_){ } bar.remove(); });
+    bar.querySelector('#gbBarX').addEventListener('click',()=>{ try{ sessionStorage.setItem('sachil_gbbar_x','1'); }catch(_){ } bar.remove(); });   /* sessionStorage: 앱(탭)을 완전히 닫았다가 다시 열면 다시 뜸, 새로고침으로는 안 뜸 */
     bar.addEventListener('submit',async e=>{ e.preventDefault(); const t=inp.value.trim(); if(!t){ inp.focus(); return; } if(go.disabled) return;
       go.disabled=true; go.textContent='남기는 중…';
       try{ const me=await api('/api/me',{tok:''}); const rid=me.ok&&me.j.room_guest; if(!rid) throw new Error('지금은 방명록을 쓸 수 없어요');
