@@ -3076,13 +3076,12 @@ html.ui-g2 #panel .botchat > .card .quick.g2mqq{display:flex!important;flex-wrap
 #quick.g2mqq .mqv{display:flex;flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent)}
 #quick.g2mqq .trk{display:flex;gap:8px;padding-right:8px;flex:none;align-items:center}
 html body #panel .botchat > .card .quick.g2mqq button{white-space:nowrap!important;flex:none;max-width:none!important;overflow:visible;text-overflow:clip}
-html.ui-g2 #quick.g2mqq .trk{animation:g2mqq var(--mqd,30s) linear infinite}
-@keyframes g2mqq{to{transform:translateX(-100%)}}
-html.ui-g2 #quick.g2mqq:hover .trk,html.ui-g2 #quick.g2mqq:active .trk,html.ui-g2 #quick.g2mqq:focus-within .trk,html.ui-g2 #quick.g2mqq.mqhold .trk{animation-play-state:paused}
+html.ui-g2 #quick.g2mqq .trk{will-change:transform}
+#quick.g2mqq .mqv{touch-action:pan-y;cursor:grab} #quick.g2mqq.mqdrag .mqv{cursor:grabbing} #quick.g2mqq.mqdrag button{pointer-events:none}
 html:not(.ui-g2) #quick.g2mqq .trk[aria-hidden],html.field #quick.g2mqq .trk[aria-hidden]{display:none}
-html:not(.ui-g2) #quick.g2mqq .trk,html.field #quick.g2mqq .trk{animation:none!important}
+html:not(.ui-g2) #quick.g2mqq .trk,html.field #quick.g2mqq .trk{transform:none!important}
 html:not(.ui-g2) #quick.g2mqq .mqv,html.field #quick.g2mqq .mqv{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){ #quick.g2mqq .trk{animation:none!important} #quick.g2mqq .trk[aria-hidden]{display:none} #quick.g2mqq .mqv{overflow-x:auto} }
+@media (prefers-reduced-motion:reduce){ #quick.g2mqq .trk{transform:none!important} #quick.g2mqq .trk[aria-hidden]{display:none} #quick.g2mqq .mqv{overflow-x:auto} }
 </style>
 <style id="v269-audit">
 /* V269: 7개 화면 집중 점검(Search·AI·CH·IL·47망·디브리핑룸·메뉴) 결과 */
@@ -3129,6 +3128,20 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 @media (prefers-reduced-motion:reduce){ html.ui-g2 #panel .board .item.next::after,html.ui-g2 #peek::after,html.ui-g2 #replyBar::after,html.ui-g2 #composer::after,html.ui-g2 .full-ask::after,html.ui-g2 .done-card b{animation:none!important} }
 </style>
 </head><body>
+<style id="v276-gbbar">
+.gbbar{position:fixed;left:50%;transform:translateX(-50%);z-index:19;width:min(720px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:999px;background:rgba(11,27,63,.94);color:#fff;box-shadow:0 8px 24px rgba(11,27,63,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gbbar[hidden]{display:none}
+.gbbar .gbb-t{flex:none;font-weight:800;font-size:13px;color:#FDD000;letter-spacing:.04em}
+.gbbar input{flex:1 1 auto;min-width:0;height:36px;border:0;border-radius:999px;padding:0 14px;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:16px}
+.gbbar input::placeholder{color:rgba(255,255,255,.6)}
+.gbbar input:focus{outline:2px solid #FDD000;outline-offset:0;background:rgba(255,255,255,.18)}
+.gbbar .gbb-go{flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.gbbar .gbb-go:disabled{opacity:.6}
+.gbbar .gbb-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.gbbar .gbb-x:hover{background:rgba(255,255,255,.12)}
+@media (pointer:coarse){ .gbbar input,.gbbar .gbb-go,.gbbar .gbb-x{height:40px} .gbbar .gbb-x{width:40px} }
+@media (max-width:380px){ .gbbar .gbb-t{display:none} .gbbar{padding-left:6px} }
+</style>
 <style id="v272-guest">
 .card.gb .gb-form{display:flex;flex-direction:column;gap:8px;margin-top:6px}
 .card.gb textarea{width:100%;box-sizing:border-box;min-height:96px;resize:vertical;padding:12px 14px;border-radius:12px;border:1.5px solid #C3CEDB;background:var(--surface,#fff);color:var(--ink,#0B1B3F);font:inherit;font-size:16px;line-height:1.5}
@@ -4196,7 +4209,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v275</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v276</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5217,8 +5230,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V275', SRV_VER='15.52';
+  const APP_VER='V276', SRV_VER='15.53';
   const UPDATES=[
+    {v:'V276', d:'2026-11-28', t:['AI 추천 질문: 흐르는 줄을 누른 채 좌우로 끌면 지나간 질문·다음 질문을 볼 수 있고, 손을 떼고 2초 뒤 다시 흐릅니다(끌었을 때는 질문이 보내지지 않음)','베타 기간 방명록 바: 맨 위 메뉴 줄 아래에 떠 있어 어느 화면에서나 바로 한마디를 남길 수 있습니다. ×로 닫으면 이번에 연 동안은 다시 뜨지 않습니다(방명록 화면·현장 모드·첫 화면 무대에서는 숨김)']},
     {v:'V275', d:'2026-11-28', t:['AI: 다른 탭에 갔다가 돌아오거나 앱을 다시 열면, 가장 최근에 한 질문과 그 답이 바로 보입니다(예전에는 대화 맨 위로 돌아가 있었음)']},
     {v:'V274', d:'2026-11-28', t:['첫 화면 무대: SACHIL 시그니처나 Ver. BETA를 눌러도 첫 화면으로 넘어갑니다']},
     {v:'V273', d:'2026-11-28', t:['방명록: 내가 쓴 글은 ’수정’으로 고칠 수 있습니다(지우기는 없음)','방명록 글 지우기는 관리자(교수)만 할 수 있습니다','서버 15.50부터 적용(PC 서버 업데이트 필요)']},
@@ -5559,6 +5573,35 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       if(r.ok){ items=items.filter(m=>String(m.id)!==b.dataset.del); draw(); toast('지웠어요'); } else toast(r.j.error||'지우지 못했어요'); });
     load();
   }
+  /* V276: 베타 기간 방명록 플로팅 바 — 맨 위 머리줄 바로 아래에 떠 있음(화면은 그대로). 바로 글을 남기고, ×로 닫으면 이번에 연 동안은 다시 안 뜸.
+     방명록 화면·현장 모드·첫 화면 무대에서는 숨김. 서버가 방명록(15.49+)을 지원할 때만 */
+  const GB_BETA=true;
+  function gbBarInit(){
+    if(!GB_BETA||document.getElementById('gbBar')) return;
+    try{ if(sessionStorage.getItem('sachil_gbbar_x')==='1') return; }catch(_){ }
+    const bar=document.createElement('form'); bar.id='gbBar'; bar.className='gbbar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','방명록 남기기'); bar.hidden=true; bar.autocomplete='off';
+    bar.innerHTML=`<span class="gbb-t" aria-hidden="true">방명록</span><label class="sr-only" for="gbBarIn">방명록에 남길 글</label><input id="gbBarIn" maxlength="300" placeholder="한마디 남겨 주세요" enterkeyhint="send"><button type="submit" class="gbb-go" id="gbBarGo">남기기</button><button type="button" class="gbb-x" id="gbBarX" aria-label="방명록 바 닫기">×</button>`;
+    document.body.appendChild(bar);
+    const inp=bar.querySelector('#gbBarIn'), go=bar.querySelector('#gbBarGo');
+    let ok=false;
+    const place=()=>{ const t=document.querySelector('header.top'); const r=t?t.getBoundingClientRect():null; bar.style.top=Math.max(0,Math.round(r?r.bottom:0))+6+'px'; };
+    const sync=()=>{ const r=(location.hash||'#hub').slice(1).split(/[/?&]/)[0]; const hide=!ok||r==='guest'||document.documentElement.classList.contains('field')||document.documentElement.classList.contains('st0');
+      bar.hidden=hide; if(!hide) place(); };
+    window.addEventListener('hashchange',()=>setTimeout(sync,0)); window.addEventListener('resize',()=>{ if(!bar.hidden) place(); }); window.addEventListener('scroll',()=>{ if(!bar.hidden) place(); },{passive:true});
+    new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    bar.querySelector('#gbBarX').addEventListener('click',()=>{ try{ sessionStorage.setItem('sachil_gbbar_x','1'); }catch(_){ } bar.remove(); });
+    bar.addEventListener('submit',async e=>{ e.preventDefault(); const t=inp.value.trim(); if(!t){ inp.focus(); return; } if(go.disabled) return;
+      go.disabled=true; go.textContent='남기는 중…';
+      try{ const me=await api('/api/me',{tok:''}); const rid=me.ok&&me.j.room_guest; if(!rid) throw new Error('지금은 방명록을 쓸 수 없어요');
+        let tok=await gbAuth(); const cid='gbb'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+        let r=await api(`/api/rooms/${rid}/messages`,{json:{text:t,cid},tok}); if(r.status===401){ tok=await gbAuth(true); r=await api(`/api/rooms/${rid}/messages`,{json:{text:t,cid},tok}); }
+        if(!r.ok) throw new Error(r.j.error||'남기지 못했어요');
+        inp.value=''; inp.blur(); toast('방명록에 남겼어요 · 메뉴 › 방명록에서 볼 수 있어요');
+      }catch(er){ toast(er.message||'남기지 못했어요'); }
+      go.disabled=false; go.textContent='남기기'; });
+    api('/api/me',{tok:''}).then(me=>{ ok=!!(me.ok&&me.j&&me.j.room_guest); sync(); });
+  }
+  window.addEventListener('load',()=>setTimeout(gbBarInit,600));
   { const u=SECTIONS.find(x=>x.slug==='updates'); if(u) u.icon=UPD_ICON; }
   { const g=SECTIONS.find(x=>x.slug==='guest'); if(g) g.icon='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2212%22%20fill%3D%22%230B1B3F%22%2F%3E%3Cpath%20d%3D%22M13%2035h6l15-15-6-6-15%2015z%22%20fill%3D%22%23FDD000%22%2F%3E%3Cpath%20d%3D%22M26%2016l6%206%22%20stroke%3D%22%230B1B3F%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M13%2035h22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E'; }
   { const g=SECTIONS.find(x=>x.slug==='signature'); if(g) g.icon='icons/icon-96.png'; }
@@ -11035,8 +11078,25 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     const t1=document.createElement('div'); t1.className='trk'; t1.append(...btns);
     const t2=t1.cloneNode(true); t2.setAttribute('aria-hidden','true'); t2.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
     const vw=document.createElement('div'); vw.className='mqv'; vw.append(t1,t2); qb.append(vw); qb.classList.add('g2mqq'); qb.scrollLeft=0;
-    if(!qb.__mqh){ qb.__mqh=1; let tm=0; const hold=()=>{ clearTimeout(tm); qb.classList.add('mqhold'); }, rel=()=>{ clearTimeout(tm); tm=setTimeout(()=>qb.classList.remove('mqhold'),2500); };   /* 손가락을 대면 멈추고 떼고 2.5초 뒤 다시 */
-      qb.addEventListener('pointerdown',hold,{passive:true}); qb.addEventListener('pointerup',rel,{passive:true}); qb.addEventListener('pointercancel',rel,{passive:true}); qb.addEventListener('pointerleave',rel,{passive:true}); }
+    /* V276: 흐름을 JS로 — 누른 채 좌우로 끌면 손가락·마우스를 따라 지나간 것·올 것을 보고, 떼면 2초 뒤 다시 흐름. 끌었으면 질문을 보내지 않음 */
+    if(qb.__mq) cancelAnimationFrame(qb.__mq.raf);
+    const M=qb.__mq={x:0,last:0,raf:0,hold:false,until:0,hover:false,drag:null};
+    const span=()=>t1.offsetWidth||1, put=()=>{ const w=span(); M.x=((M.x%w)-w)%w; const tf=`translate3d(${M.x.toFixed(1)}px,0,0)`; t1.style.transform=tf; t2.style.transform=tf; };
+    const tick=now=>{ if(!qb.isConnected||!qb.classList.contains('g2mqq')) return; M.raf=requestAnimationFrame(tick);
+      if(!fxOn()){ t1.style.transform=t2.style.transform=''; M.last=now; return; }
+      const dt=M.last?Math.min(64,now-M.last):0; M.last=now;
+      if(!M.hold&&!M.hover&&!qb.contains(document.activeElement)&&now>=M.until){ M.x-=dt*0.04; put(); } };
+    M.raf=requestAnimationFrame(tick);
+    const vw2=qb.querySelector('.mqv');
+    vw2.addEventListener('pointerdown',e=>{ if(e.button>0||!fxOn()) return; M.hold=true; M.drag={id:e.pointerId,sx:e.clientX,x0:M.x,moved:false}; },{passive:true});
+    vw2.addEventListener('pointermove',e=>{ const d=M.drag; if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.sx;
+      if(!d.moved&&Math.abs(dx)>6){ d.moved=true; try{ vw2.setPointerCapture(e.pointerId); }catch(_){ } qb.classList.add('mqdrag'); }
+      if(d.moved){ M.x=d.x0+dx; put(); } });
+    const end=e=>{ const d=M.drag; if(!d||(e&&d.id!==e.pointerId)) return; M.drag=null; M.hold=false; M.until=performance.now()+2000; qb.classList.remove('mqdrag');
+      if(e&&e.pointerType==='mouse'){ const ae=document.activeElement; if(ae&&qb.contains(ae)&&!ae.matches(':focus-visible')) setTimeout(()=>{ if(document.activeElement===ae) ae.blur(); },0); }   /* 마우스로 누른 칩에 남은 초점 때문에 계속 멈춰 있지 않게(키보드 초점은 그대로) */
+      if(d.moved){ const kill=ev=>{ ev.preventDefault(); ev.stopPropagation(); }; qb.addEventListener('click',kill,{capture:true,once:true}); setTimeout(()=>qb.removeEventListener('click',kill,{capture:true}),400); } };
+    vw2.addEventListener('pointerup',end); vw2.addEventListener('pointercancel',end); vw2.addEventListener('lostpointercapture',e=>{ if(e.target===vw2) end(e); });   /* 터치: 칩이 잡고 있던 포인터를 줄로 옮길 때 칩에서 오는 신호는 무시 */
+
     qb.style.setProperty('--mqd',Math.max(14,Math.round(t1.scrollWidth/40))+'s');   /* 초당 약 40px */ };
   addEventListener('resize',()=>{ const qb=document.getElementById('quick'); if(qb&&window.__mqQuick){ if(qb.classList.contains('g2mqq')){ const t=qb.querySelector('.trk'); if(t) qb.replaceChildren(...t.children); qb.classList.remove('g2mqq'); } window.__mqQuick(qb); } },{passive:true});
   const _sheetFx=window.__g2sheet; window.__g2sheet=function(){ marquee(); if(_sheetFx) _sheetFx(); };
