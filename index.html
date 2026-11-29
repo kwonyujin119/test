@@ -3134,6 +3134,14 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 @media (prefers-reduced-motion:reduce){ html.ui-g2 #panel .board .item.next::after,html.ui-g2 #peek::after,html.ui-g2 #replyBar::after,html.ui-g2 #composer::after,html.ui-g2 .full-ask::after,html.ui-g2 .done-card b{animation:none!important} }
 </style>
 </head><body>
+<style id="v279-spot">
+/* V279: PC 마우스 스포트라이트 — 커서를 따라다니는 은은한 빛(클릭은 통과). 터치·현장 모드·움직임 줄이기에서는 없음 */
+#spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:2147483100;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .35s;will-change:transform;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.30) 0,rgba(255,244,190,.22) 9%,rgba(253,208,0,.12) 24%,rgba(34,211,238,.06) 42%,transparent 66%)}
+#spot.on{opacity:1}
+html.field #spot{display:none}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){ #spot{display:none} }
+</style>
 <style id="v278-aijump">
 #panel .botchat > .card{position:relative}
 .ai-jump{position:absolute;right:16px;z-index:6;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border-radius:999px;border:1.5px solid rgba(11,27,63,.18);background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 18px rgba(11,27,63,.28);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
@@ -4245,7 +4253,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v278</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v279</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5266,8 +5274,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V278', SRV_VER='15.55';
+  const APP_VER='V279', SRV_VER='15.56';
   const UPDATES=[
+    {v:'V279', d:'2026-11-29', t:['PC에서 마우스 커서를 따라다니는 은은한 스포트라이트(빛)를 넣었습니다. 클릭은 그대로 되고, 휴대폰·현장 모드·움직임 줄이기 설정에서는 나오지 않습니다']},
     {v:'V278', d:'2026-11-29', t:['방명록 바에 두꺼운 보더빔(노랑·청록 빛이 테두리를 돎): 앱을 열고 다른 메뉴로 가기 전까지 계속, 그 뒤로는 3분에 한 번만','AI 추천 질문: 대화가 없는 첫 화면에서도 한 줄로 흐르고, PC(G1·애니메이션 끄기 설정 포함)에서도 흐릅니다(현장 모드만 멈춤)','AI: 대화를 위로 올려 보고 있으면 ’최근 대화’ 단추가 떠서 한 번에 가장 최근 질문으로 내려옵니다']},
     {v:'V277', d:'2026-11-28', t:['방명록 바를 반투명 유리(글래스) 스타일로 바꾸고 내용만큼 작게 줄였습니다. 빈 곳은 눌러도 아래 화면이 눌립니다','’방명록’ 둥근 단추를 누르면 방명록 화면으로 갑니다','휴대폰에서는 4초 동안 손대지 않으면 ’방명록 · 쓰기’로 작게 접혀 다른 메뉴를 가리지 않습니다(누르면 펼쳐짐)','×로 닫으면 앱을 완전히 닫았다가 다시 열 때까지 뜨지 않습니다']},
     {v:'V276', d:'2026-11-28', t:['AI 추천 질문: 흐르는 줄을 누른 채 좌우로 끌면 지나간 질문·다음 질문을 볼 수 있고, 손을 떼고 2초 뒤 다시 흐릅니다(끌었을 때는 질문이 보내지지 않음)','베타 기간 방명록 바: 맨 위 메뉴 줄 아래에 떠 있어 어느 화면에서나 바로 한마디를 남길 수 있습니다. ×로 닫으면 이번에 연 동안은 다시 뜨지 않습니다(방명록 화면·현장 모드·첫 화면 무대에서는 숨김)']},
@@ -5611,6 +5620,12 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       if(r.ok){ items=items.filter(m=>String(m.id)!==b.dataset.del); draw(); toast('지웠어요'); } else toast(r.j.error||'지우지 못했어요'); });
     load();
   }
+  /* V279: PC 마우스 스포트라이트 */
+  (function(){ if(!matchMedia('(hover: hover) and (pointer: fine)').matches) return; const sp=document.createElement('div'); sp.id='spot'; sp.setAttribute('aria-hidden','true'); document.body.appendChild(sp);
+    let x=-999,y=-999,raf=0; const put=()=>{ raf=0; sp.style.transform=`translate3d(${x}px,${y}px,0)`; };
+    document.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; x=e.clientX; y=e.clientY; sp.classList.add('on'); if(!raf) raf=requestAnimationFrame(put); },{passive:true});
+    document.documentElement.addEventListener('mouseleave',()=>sp.classList.remove('on'));
+    window.addEventListener('blur',()=>sp.classList.remove('on')); })();
   /* V276: 베타 기간 방명록 플로팅 바 — 맨 위 머리줄 바로 아래에 떠 있음(화면은 그대로). 바로 글을 남기고, ×로 닫으면 이번에 연 동안은 다시 안 뜸.
      방명록 화면·현장 모드·첫 화면 무대에서는 숨김. 서버가 방명록(15.49+)을 지원할 때만 */
   const GB_BETA=true;
