@@ -3135,9 +3135,9 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 </style>
 </head><body>
 <style id="v279-spot">
-/* V279: PC 마우스 스포트라이트 — 커서를 따라다니는 은은한 빛(클릭은 통과). 터치·현장 모드·움직임 줄이기에서는 없음 */
-#spot{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:2147483100;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .35s;will-change:transform;
-  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.30) 0,rgba(255,244,190,.22) 9%,rgba(253,208,0,.12) 24%,rgba(34,211,238,.06) 42%,transparent 66%)}
+/* V280: PC 마우스 포인트 빛 — 커서를 따라다니는 작고 또렷한 노란 점빛(클릭은 통과). 터치·현장 모드·움직임 줄이기에서는 없음 */
+#spot{position:fixed;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;z-index:2147483100;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .25s;will-change:transform;
+  background:radial-gradient(circle at 50% 50%,rgba(255,250,215,.85) 0,rgba(253,208,0,.55) 9%,rgba(253,208,0,.26) 22%,rgba(253,208,0,.10) 40%,rgba(253,208,0,.03) 55%,transparent 68%)}
 #spot.on{opacity:1}
 html.field #spot{display:none}
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){ #spot{display:none} }
@@ -4253,7 +4253,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v279</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v280</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5274,8 +5274,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V279', SRV_VER='15.56';
+  const APP_VER='V280', SRV_VER='15.57';
   const UPDATES=[
+    {v:'V280', d:'2026-11-29', t:['PC 마우스 빛을 작고 또렷한 노란 점빛(포인트)으로 바꿨습니다. 흰 화면에서도 보입니다']},
     {v:'V279', d:'2026-11-29', t:['PC에서 마우스 커서를 따라다니는 은은한 스포트라이트(빛)를 넣었습니다. 클릭은 그대로 되고, 휴대폰·현장 모드·움직임 줄이기 설정에서는 나오지 않습니다']},
     {v:'V278', d:'2026-11-29', t:['방명록 바에 두꺼운 보더빔(노랑·청록 빛이 테두리를 돎): 앱을 열고 다른 메뉴로 가기 전까지 계속, 그 뒤로는 3분에 한 번만','AI 추천 질문: 대화가 없는 첫 화면에서도 한 줄로 흐르고, PC(G1·애니메이션 끄기 설정 포함)에서도 흐릅니다(현장 모드만 멈춤)','AI: 대화를 위로 올려 보고 있으면 ’최근 대화’ 단추가 떠서 한 번에 가장 최근 질문으로 내려옵니다']},
     {v:'V277', d:'2026-11-28', t:['방명록 바를 반투명 유리(글래스) 스타일로 바꾸고 내용만큼 작게 줄였습니다. 빈 곳은 눌러도 아래 화면이 눌립니다','’방명록’ 둥근 단추를 누르면 방명록 화면으로 갑니다','휴대폰에서는 4초 동안 손대지 않으면 ’방명록 · 쓰기’로 작게 접혀 다른 메뉴를 가리지 않습니다(누르면 펼쳐짐)','×로 닫으면 앱을 완전히 닫았다가 다시 열 때까지 뜨지 않습니다']},
