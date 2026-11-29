@@ -3228,7 +3228,14 @@ html.field #spot{display:none}
 @media (min-width:900px){ .card.gb .gb-list{grid-template-columns:1fr 1fr} }
 .card.gb .gb-list li{position:relative;padding:18px 18px 12px 48px;border-radius:14px;background:#fff;color:#0B1B3F;box-shadow:0 6px 18px rgba(0,0,0,.25);border-top:5px solid var(--gbc,#FDD000)}
 .card.gb .gb-list li::before{content:"\201C";position:absolute;left:14px;top:6px;font:900 40px/1 Georgia,serif;color:var(--gbc,#FDD000);opacity:.9}
-.card.gb .gb-list li.gb-c0{--gbc:#FDD000} .card.gb .gb-list li.gb-c1{--gbc:#22D3EE} .card.gb .gb-list li.gb-c2{--gbc:#3B5BDB} .card.gb .gb-list li.gb-c3{--gbc:#FB923C}
+.card.gb .gb-list li.gb-c0{--gbc:#FDD000} .card.gb .gb-list li.gb-c1{--gbc:#22D3EE} .card.gb .gb-list li.gb-c2{--gbc:#244EA2}
+/* V283: G1은 G1 AI 대화 칸과 같은 밝은 회청색 게시판, 띠는 노랑·파랑·남색(앱 색) */
+html:not(.ui-g2) .card.gb .gb-board{background-color:#DFE5EB;background-image:none}
+html:not(.ui-g2) .card.gb .gb-bh h3{color:#0B1B3F} html:not(.ui-g2) .card.gb .gb-bh h3 b{color:#244EA2}
+html:not(.ui-g2) .card.gb .gb-sort{color:#5A6478}
+html:not(.ui-g2) .card.gb .gb-list li{box-shadow:0 2px 10px rgba(11,27,63,.10)}
+html:not(.ui-g2) .card.gb .gb-list li.gb-c1{--gbc:#244EA2} html:not(.ui-g2) .card.gb .gb-list li.gb-c2{--gbc:#0B1B3F}
+html:not(.ui-g2) .card.gb .gb-list li.mine{box-shadow:0 0 0 2px #FDD000,0 2px 10px rgba(11,27,63,.10)}
 .card.gb .gb-list li p{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:17px;line-height:1.6;font-weight:600;color:#0B1B3F}
 .card.gb .gb-list li.mine{box-shadow:0 0 0 2px #FDD000,0 6px 18px rgba(0,0,0,.25)}
 .card.gb .gb-new{padding:1px 7px;border-radius:999px;background:#D92D20;color:#fff;font-size:11px;font-weight:800;letter-spacing:.04em}
@@ -4277,7 +4284,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v282</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v283</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5298,8 +5305,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V282', SRV_VER='15.59';
+  const APP_VER='V283', SRV_VER='15.60';
   const UPDATES=[
+    {v:'V283', d:'2026-11-29', t:['방명록 색을 앱과 어울리게 맞췄습니다: G2는 AI 대화 칸과 같은 남색 게시판에 노랑·청록·파랑 띠, G1은 G1 AI 칸과 같은 밝은 회청색 게시판에 노랑·파랑·남색 띠']},
     {v:'V282', d:'2026-11-29', t:['방명록 화면을 새로 꾸몄습니다: 남색 게시판 위에 흰 메모 카드(색 띠·큰따옴표), 큰 글씨, PC는 2열로 보여 글이 한눈에 들어옵니다','방명록 개수와 최신순을 위에 표시하고, 하루 안에 쓴 글에는 NEW가 붙습니다. 내가 쓴 글은 노란 테두리로 구분됩니다']},
     {v:'V281', d:'2026-11-29', t:['PC에서 앱 안의 마우스 커서를 SACHIL 전용 커서로 바꿨습니다(기본 남색 화살표, 누를 수 있는 곳은 노란 화살표, 글 입력칸은 I자 그대로)']},
     {v:'V280', d:'2026-11-29', t:['PC 마우스 빛을 작고 또렷한 노란 점빛(포인트)으로 바꿨습니다. 흰 화면에서도 보입니다']},
@@ -5608,7 +5616,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     let rid=0, items=[];
     const draw=()=>{ const v=items.filter(m=>m.text&&m.text!=='(삭제된 메시지)').reverse(), now=Date.now()/1000;   /* V282: 남색 게시판 + 흰 메모 카드(색 띠 번갈아) */
       const cnt=panel.querySelector('#gbCnt'); if(cnt) cnt.innerHTML=`방명록 <b>${v.length}</b>개`;
-      list.innerHTML=v.length?v.map(m=>`<li data-id="${m.id}" class="gb-c${m.id%4}${m.mine?' mine':''}"><p>${esc(m.text)}</p><div class="gb-meta"><time>${gbWhen(m.ts)}</time>${now-m.ts<86400?'<span class="gb-new">NEW</span>':''}${m.mine?`<button type="button" class="gb-ed" data-ed="${m.id}">수정</button>`:''}${isProf()?`<button type="button" class="gb-del" data-del="${m.id}">지우기(관리자)</button>`:''}</div></li>`).join(''):'<li class="gb-empty">아직 남긴 글이 없어요. 첫 글을 남겨 주세요.</li>'; };
+      list.innerHTML=v.length?v.map(m=>`<li data-id="${m.id}" class="gb-c${m.id%3}${m.mine?' mine':''}"><p>${esc(m.text)}</p><div class="gb-meta"><time>${gbWhen(m.ts)}</time>${now-m.ts<86400?'<span class="gb-new">NEW</span>':''}${m.mine?`<button type="button" class="gb-ed" data-ed="${m.id}">수정</button>`:''}${isProf()?`<button type="button" class="gb-del" data-del="${m.id}">지우기(관리자)</button>`:''}</div></li>`).join(''):'<li class="gb-empty">아직 남긴 글이 없어요. 첫 글을 남겨 주세요.</li>'; };
     const load=async()=>{
       const me=await api('/api/me',{tok:''}); if(my!==gbSeq) return;
       if(!me.ok){ say('서버에 연결할 수 없어요. 잠시 뒤 다시 와 주세요.'); btn.disabled=true; return; }
