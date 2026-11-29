@@ -3072,16 +3072,22 @@ html.aiprof-on,html.aiprof-on body{overflow:hidden}
 html.field .aiprof .ap-box,html.field .aiprof .ap-back{transition:none}
 </style>
 <style id="v270-mq">
-html.ui-g2 #panel .botchat > .card .quick.g2mqq{display:flex!important;flex-wrap:nowrap!important;overflow:hidden!important;scroll-snap-type:none!important;padding-right:max(16px,calc((100% - var(--ai-col,100%)) / 2))!important;-webkit-mask:none!important;mask:none!important}
+html body #panel .botchat > .card .quick.g2mqq{display:flex!important;flex-wrap:nowrap!important;overflow:hidden!important;scroll-snap-type:none!important;padding-right:max(16px,calc((100% - var(--ai-col,100%)) / 2))!important;-webkit-mask:none!important;mask:none!important}
+html body #panel .botchat > .card .quick.mqmeasure{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow:hidden!important}
+html body #panel .botchat > .card .quick.mqmeasure > button{flex:none!important;white-space:nowrap!important;width:auto!important;display:inline-flex!important}
+html body #panel .botchat > .card .quick.g2mqq{flex-direction:row!important;align-items:center!important}
+html body #panel .botchat > .card .quick.g2mqq::before{flex:none;align-self:center;grid-column:auto}
+html body #panel .botchat > .card .quick.g2mqq button{display:inline-flex!important;width:auto!important;min-height:40px;border-radius:999px!important}
+html body #panel .botchat > .card .quick.g2mqq button:nth-of-type(n+5){display:inline-flex!important}
 #quick.g2mqq .mqv{display:flex;flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 24px),transparent)}
 #quick.g2mqq .trk{display:flex;gap:8px;padding-right:8px;flex:none;align-items:center}
 html body #panel .botchat > .card .quick.g2mqq button{white-space:nowrap!important;flex:none;max-width:none!important;overflow:visible;text-overflow:clip}
-html.ui-g2 #quick.g2mqq .trk{will-change:transform}
+#quick.g2mqq .trk{will-change:transform}
 #quick.g2mqq .mqv{touch-action:pan-y;cursor:grab} #quick.g2mqq.mqdrag .mqv{cursor:grabbing} #quick.g2mqq.mqdrag button{pointer-events:none}
-html:not(.ui-g2) #quick.g2mqq .trk[aria-hidden],html.field #quick.g2mqq .trk[aria-hidden]{display:none}
-html:not(.ui-g2) #quick.g2mqq .trk,html.field #quick.g2mqq .trk{transform:none!important}
-html:not(.ui-g2) #quick.g2mqq .mqv,html.field #quick.g2mqq .mqv{overflow-x:auto}
-@media (prefers-reduced-motion:reduce){ #quick.g2mqq .trk{transform:none!important} #quick.g2mqq .trk[aria-hidden]{display:none} #quick.g2mqq .mqv{overflow-x:auto} }
+html.field #quick.g2mqq .trk[aria-hidden]{display:none}
+html.field #quick.g2mqq .trk{transform:none!important}
+html.field #quick.g2mqq .mqv{overflow-x:auto}
+
 </style>
 <style id="v269-audit">
 /* V269: 7개 화면 집중 점검(Search·AI·CH·IL·47망·디브리핑룸·메뉴) 결과 */
@@ -3128,6 +3134,14 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 @media (prefers-reduced-motion:reduce){ html.ui-g2 #panel .board .item.next::after,html.ui-g2 #peek::after,html.ui-g2 #replyBar::after,html.ui-g2 #composer::after,html.ui-g2 .full-ask::after,html.ui-g2 .done-card b{animation:none!important} }
 </style>
 </head><body>
+<style id="v278-aijump">
+#panel .botchat > .card{position:relative}
+.ai-jump{position:absolute;right:16px;z-index:6;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 11px;border-radius:999px;border:1.5px solid rgba(11,27,63,.18);background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 6px 18px rgba(11,27,63,.28);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
+.ai-jump.on{opacity:1;transform:none;pointer-events:auto}
+.ai-jump:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (pointer:coarse){ .ai-jump{height:44px} }
+@media (prefers-reduced-motion:reduce){ .ai-jump{transition:none} }
+</style>
 <style id="v276-gbbar">
 /* V277: 글래스 스타일 — 내용만큼 작게, 빈 곳은 아래로 통과, 입력할 때만 넓어짐 */
 .gbbar{position:fixed;left:50%;transform:translateX(-50%);z-index:19;max-width:calc(100% - 24px);box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;padding:5px;border-radius:999px;pointer-events:none;
@@ -3147,6 +3161,15 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 .gbbar .gbb-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(11,27,63,.08);color:#0B1B3F;font-size:18px;line-height:1;cursor:pointer}
 .gbbar .gbb-x:hover{background:rgba(11,27,63,.16)}
 .gbbar :focus-visible{outline:2px solid #0B1B3F;outline-offset:2px}
+/* V278: 보더빔 — 두꺼운(3px) 노랑·청록 빛이 테두리를 돎. .beam=계속, .beam1=두 바퀴 */
+@property --gbang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.gbbar::after{content:'';position:absolute;inset:-3px;border-radius:inherit;padding:3px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:conic-gradient(from var(--gbang),transparent 0 8%,#FDD000 20%,#fff 25%,#FDD000 30%,transparent 42% 58%,#22D3EE 70%,#fff 75%,#22D3EE 80%,transparent 92%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gbbar.beam::after,.gbbar.beam1::after{opacity:1;animation:gbbeam 2.4s linear infinite}
+.gbbar.beam,.gbbar.beam1{opacity:1!important;box-shadow:0 8px 28px rgba(11,27,63,.16),0 0 22px rgba(253,208,0,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+@keyframes gbbeam{to{--gbang:360deg}}
+@media (prefers-reduced-motion:reduce){ .gbbar.beam::after,.gbbar.beam1::after{animation:none;background:linear-gradient(90deg,#FDD000,#22D3EE)} }
 .gbbar .gbb-open{display:none;flex:none;height:34px;padding:0 13px;border:1.5px solid rgba(11,27,63,.12);border-radius:999px;background:#FDD000;color:#0B1B3F;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
 .gbbar.mini input,.gbbar.mini .gbb-go{display:none}
 .gbbar.mini .gbb-open{display:inline-flex;align-items:center}
@@ -4222,7 +4245,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v277</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v278</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5243,8 +5266,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V277', SRV_VER='15.54';
+  const APP_VER='V278', SRV_VER='15.55';
   const UPDATES=[
+    {v:'V278', d:'2026-11-29', t:['방명록 바에 두꺼운 보더빔(노랑·청록 빛이 테두리를 돎): 앱을 열고 다른 메뉴로 가기 전까지 계속, 그 뒤로는 3분에 한 번만','AI 추천 질문: 대화가 없는 첫 화면에서도 한 줄로 흐르고, PC(G1·애니메이션 끄기 설정 포함)에서도 흐릅니다(현장 모드만 멈춤)','AI: 대화를 위로 올려 보고 있으면 ’최근 대화’ 단추가 떠서 한 번에 가장 최근 질문으로 내려옵니다']},
     {v:'V277', d:'2026-11-28', t:['방명록 바를 반투명 유리(글래스) 스타일로 바꾸고 내용만큼 작게 줄였습니다. 빈 곳은 눌러도 아래 화면이 눌립니다','’방명록’ 둥근 단추를 누르면 방명록 화면으로 갑니다','휴대폰에서는 4초 동안 손대지 않으면 ’방명록 · 쓰기’로 작게 접혀 다른 메뉴를 가리지 않습니다(누르면 펼쳐짐)','×로 닫으면 앱을 완전히 닫았다가 다시 열 때까지 뜨지 않습니다']},
     {v:'V276', d:'2026-11-28', t:['AI 추천 질문: 흐르는 줄을 누른 채 좌우로 끌면 지나간 질문·다음 질문을 볼 수 있고, 손을 떼고 2초 뒤 다시 흐릅니다(끌었을 때는 질문이 보내지지 않음)','베타 기간 방명록 바: 맨 위 메뉴 줄 아래에 떠 있어 어느 화면에서나 바로 한마디를 남길 수 있습니다. ×로 닫으면 이번에 연 동안은 다시 뜨지 않습니다(방명록 화면·현장 모드·첫 화면 무대에서는 숨김)']},
     {v:'V275', d:'2026-11-28', t:['AI: 다른 탭에 갔다가 돌아오거나 앱을 다시 열면, 가장 최근에 한 질문과 그 답이 바로 보입니다(예전에는 대화 맨 위로 돌아가 있었음)']},
@@ -5605,6 +5629,12 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     bar.addEventListener('focusout',()=>setTimeout(fold,0)); window.addEventListener('resize',fold);
     window.addEventListener('hashchange',()=>{ if(narrow()) bar.classList.add('mini'); });   /* 화면을 옮기면 접힌 채로 시작 */
     fold();
+    /* V278: 보더빔 — 다른 메뉴로 옮기기 전까지 계속, 옮긴 뒤에는 3분에 한 번 두 바퀴만 */
+    const r0=(location.hash||'#hub').slice(1).split(/[/?&]/)[0]||'hub'; let beamT=0, beamOff=0;
+    bar.classList.add('beam');
+    const pulse=()=>{ if(!bar.isConnected){ clearInterval(beamT); return; } bar.classList.add('beam1'); clearTimeout(beamOff); beamOff=setTimeout(()=>bar.classList.remove('beam1'),4900); };
+    const onRoute=()=>{ const r=(location.hash||'#hub').slice(1).split(/[/?&]/)[0]||'hub'; if(r===r0||!bar.classList.contains('beam')) return; bar.classList.remove('beam'); window.removeEventListener('hashchange',onRoute); beamT=setInterval(pulse,180000); };
+    window.addEventListener('hashchange',onRoute);
     let ok=false;
     const place=()=>{ const t=document.querySelector('header.top'); const r=t?t.getBoundingClientRect():null; bar.style.top=Math.max(0,Math.round(r?r.bottom:0))+6+'px'; };
     const sync=()=>{ const r=(location.hash||'#hub').slice(1).split(/[/?&]/)[0]; const hide=!ok||r==='guest'||document.documentElement.classList.contains('field')||document.documentElement.classList.contains('st0');
@@ -8769,6 +8799,16 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       </div>`;
     bindAtts(panel);
     panel.querySelectorAll('.msg.bot .bub').forEach(hzLinkify);   /* V252: AI 답 속 지침번호·UN번호도 누르면 그 쪽이 바로 열림 */
+    /* V278: '최근 대화' 단추 — 대화를 위로 올려 보고 있으면 대화 칸 오른쪽 아래에 뜨고, 누르면 가장 최근 질문(과 그 답)으로 바로 */
+    { const card=panel.querySelector('.botchat > .card'), cv=panel.querySelector('#convo');
+      if(card&&cv&&chat.msgs.length){ const jb=document.createElement('button'); jb.type='button'; jb.className='ai-jump'; jb.setAttribute('aria-label','최근 대화로 내려가기');
+        jb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span>최근 대화</span>'; card.appendChild(jb);
+        const tgt=()=>{ const q=[...cv.querySelectorAll('.msg.me')].pop(), mx=cv.scrollHeight-cv.clientHeight; if(!q) return mx; return Math.max(0,Math.min(mx,q.getBoundingClientRect().top-cv.getBoundingClientRect().top+cv.scrollTop-8)); };
+        const upd=()=>{ if(!jb.isConnected) return; jb.style.bottom=Math.max(8,Math.round(card.getBoundingClientRect().bottom-cv.getBoundingClientRect().bottom+12))+'px'; jb.classList.toggle('on',cv.scrollTop<tgt()-60); };
+        cv.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); setTimeout(upd,500); setTimeout(upd,1200);
+        jb.addEventListener('click',()=>{ cv._stick=false; cv._userAt=0; const y0=cv.scrollTop, y1=tgt(), t0=performance.now(), D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:320;
+          const step=now=>{ const k=D?1:Math.min(1,(now-t0)/D), e=1-Math.pow(1-k,3); cv.scrollTop=y0+(y1-y0)*e; if(k<1) requestAnimationFrame(step); else { cv.scrollTop=y1; cv._stick=cv.scrollTop>=cv.scrollHeight-cv.clientHeight-2; upd(); } };
+          requestAnimationFrame(step); }); } }
     if(keepY!==null){ const c=fitConvo(); if(c){ c._stick=false; c.scrollTop=keepY; } }
     else if(!pc0&&chat.msgs.length&&!chat.typing){   /* V275: 다른 탭에서 돌아오거나 새로 열면 가장 최근 질문이 대화 칸 맨 위에(그 답의 시작까지 보이게) — 탭 전환 효과가 끝난 뒤 한 번 더 맞춤 */
       const recent=()=>{ const c=fitConvo(); if(!c||!c.isConnected) return; const q=[...c.querySelectorAll('.msg.me')].pop(); if(!q) { c.scrollTop=c.scrollHeight; return; }
@@ -11091,11 +11131,12 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     box.addEventListener('click',go); box.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
     const head=sh.querySelector('header, .pg-head'); (head?head:sh.firstElementChild).after(box); }
   /* V270: 추천 질문 줄(답이 있을 때 한 줄로 넘치는 칩) 마퀴 — G2·효과 켬일 때만, 누르거나 올리면 멈춤 */
-  window.__mqQuick=function(qb){ if(!qb||!qb.isConnected) return; const card=qb.closest('.card'); const want=fxOn()&&card&&card.querySelector('.msg[data-mi]');
+  window.__mqQuick=function(qb){ if(!qb||!qb.isConnected) return; const want=!H.classList.contains('field');   /* V278: 첫 AI 화면에도, G1·움직임 줄이기 PC에서도 흐름(현장 모드만 멈춤) — 사용자 요청 */
     const wrapped=qb.classList.contains('g2mqq');
     if(!want){ if(wrapped){ const t=qb.querySelector('.trk'); if(t) qb.replaceChildren(...t.children); qb.classList.remove('g2mqq'); } return; }
     if(wrapped) return;
-    if(qb.scrollWidth<=qb.clientWidth+4) return;   /* 다 보이면 움직이지 않음 */
+    qb.classList.add('mqmeasure'); const fits=qb.scrollWidth<=qb.clientWidth+4; qb.classList.remove('mqmeasure');   /* 한 줄로 늘어놓아 재 봄 */
+    if(fits) return;   /* 다 보이면 움직이지 않음 */
     const btns=[...qb.querySelectorAll(':scope > button')]; if(btns.length<2) return;
     const t1=document.createElement('div'); t1.className='trk'; t1.append(...btns);
     const t2=t1.cloneNode(true); t2.setAttribute('aria-hidden','true'); t2.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
@@ -11105,12 +11146,12 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     const M=qb.__mq={x:0,last:0,raf:0,hold:false,until:0,hover:false,drag:null};
     const span=()=>t1.offsetWidth||1, put=()=>{ const w=span(); M.x=((M.x%w)-w)%w; const tf=`translate3d(${M.x.toFixed(1)}px,0,0)`; t1.style.transform=tf; t2.style.transform=tf; };
     const tick=now=>{ if(!qb.isConnected||!qb.classList.contains('g2mqq')) return; M.raf=requestAnimationFrame(tick);
-      if(!fxOn()){ t1.style.transform=t2.style.transform=''; M.last=now; return; }
+      if(H.classList.contains('field')){ t1.style.transform=t2.style.transform=''; M.last=now; return; }
       const dt=M.last?Math.min(64,now-M.last):0; M.last=now;
       if(!M.hold&&!M.hover&&!qb.contains(document.activeElement)&&now>=M.until){ M.x-=dt*0.04; put(); } };
     M.raf=requestAnimationFrame(tick);
     const vw2=qb.querySelector('.mqv');
-    vw2.addEventListener('pointerdown',e=>{ if(e.button>0||!fxOn()) return; M.hold=true; M.drag={id:e.pointerId,sx:e.clientX,x0:M.x,moved:false}; },{passive:true});
+    vw2.addEventListener('pointerdown',e=>{ if(e.button>0||H.classList.contains('field')) return; M.hold=true; M.drag={id:e.pointerId,sx:e.clientX,x0:M.x,moved:false}; },{passive:true});
     vw2.addEventListener('pointermove',e=>{ const d=M.drag; if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.sx;
       if(!d.moved&&Math.abs(dx)>6){ d.moved=true; try{ vw2.setPointerCapture(e.pointerId); }catch(_){ } qb.classList.add('mqdrag'); }
       if(d.moved){ M.x=d.x0+dx; put(); } });
