@@ -3134,6 +3134,24 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 @media (prefers-reduced-motion:reduce){ html.ui-g2 #panel .board .item.next::after,html.ui-g2 #peek::after,html.ui-g2 #replyBar::after,html.ui-g2 #composer::after,html.ui-g2 .full-ask::after,html.ui-g2 .done-card b{animation:none!important} }
 </style>
 </head><body>
+<style id="v286-pvfull">
+/* V286: PDF 전체화면 */
+.pdfv.pvfull{top:0!important;bottom:0!important;left:0;right:0;z-index:2147483050;border-top:0;background:#1d2027}
+.pdfv.pvfull > .pv-bar,.pdfv.pvfull > .pv-foot{display:none!important}
+.pdfv .pv-fullui{display:none}
+.pdfv.pvfull .pv-fullui{display:flex;position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:10px;z-index:5;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(11,27,63,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pdfv .pv-fullui output{color:#fff;font:700 13px/1 inherit;padding:0 8px;font-variant-numeric:tabular-nums}
+.pdfv .pv-fullui a,.pdfv .pv-fullui button{display:inline-flex;align-items:center;justify-content:center;height:36px;min-width:36px;padding:0 12px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}
+.pdfv .pv-fullui a{background:rgba(255,255,255,.14);color:#fff;padding:0}
+.pdfv .pv-fullui button{background:#FDD000;color:#0B1B3F}
+.pdfv.pvfull .pv-find{position:absolute;z-index:6;margin:0;width:min(560px,calc(100% - 12px));max-width:calc(100% - 12px);box-sizing:border-box;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.pdfv .pf-grip{display:none}
+.pdfv.pvfull .pf-grip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:40px;margin-right:2px;color:#8A94A6;font-size:20px;cursor:grab;touch-action:none;user-select:none}
+.pdfv.pvfull .pv-find #pfQ{flex:1 1 auto;min-width:6em;width:auto}
+@media (max-width:520px){ .pdfv.pvfull .pv-find #pfN{font-size:11px;max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} }
+.pdfv.pvfull .pv-find.drag{opacity:.92} .pdfv.pvfull .pv-find.drag .pf-grip{cursor:grabbing}
+@media (pointer:coarse){ .pdfv .pv-fullui a,.pdfv .pv-fullui button{height:40px;min-width:40px} }
+</style>
 <style id="v281-cursor">
 /* V281: PC 전용 커서 — 기본은 남색 화살표, 누를 수 있는 곳은 노란 화살표. 글자 입력칸은 기본 I자 그대로. 화살표 끝(4,3)이 노란 점빛 중심 */
 @media (hover:hover) and (pointer:fine){
@@ -4294,7 +4312,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v285</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v286</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5315,8 +5333,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V285', SRV_VER='15.62';
+  const APP_VER='V286', SRV_VER='15.63';
   const UPDATES=[
+    {v:'V286', d:'2026-11-30', t:['PDF 보기: 오른쪽 위 ↗를 누르면 지금 보던 쪽이 전체화면으로 열립니다(머리줄·탭 숨김, 한 쪽 전체 보기)','전체화면에서도 문서 찾기 창이 떠 있고, 왼쪽 손잡이(⠿)를 끌어 원하는 곳으로 옮길 수 있습니다','나가기는 ’전체화면 끝’·Esc·뒤로 가기. 새 탭 열기·내려받기는 전체화면 안의 작은 ↗(PC는 Ctrl+클릭)']},
     {v:'V285', d:'2026-11-29', t:['민트색을 뺐습니다: 방명록 글의 띠는 노랑·파랑만, 방명록 바의 보더빔은 노랑·흰빛만 씁니다']},
     {v:'V284', d:'2026-11-29', t:['방명록 글을 한 줄씩(한 글 = 한 행) 보여 주고, 시각과 NEW를 내용 왼쪽에 두었습니다. 색 띠는 왼쪽 세로 띠로 바꿨습니다']},
     {v:'V283', d:'2026-11-29', t:['방명록 색을 앱과 어울리게 맞췄습니다: G2는 AI 대화 칸과 같은 남색 게시판에 노랑·청록·파랑 띠, G1은 G1 AI 칸과 같은 밝은 회청색 게시판에 노랑·파랑·남색 띠']},
@@ -6106,7 +6125,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     { const hy=document.getElementById('hydov'); if(hy&&!hy.hidden&&window.__closeHyd){ window.__closeHyd(); return true; } }
     { const pe=document.querySelector('.pedit'); if(pe){ pe.querySelector('.back').click(); return true; } const ps=document.getElementById('plusPop'); if(ps&&!ps.hidden){ ps.querySelector('[data-x]').click(); return true; } }   // V121: 사진 편집·시트
     { const bj=document.getElementById('bjov'); if(bj&&!bj.hidden&&window.__closeBj){ window.__closeBj(); return true; } }
-    if(!pv.hidden){ closePdf(true); return true; }
+    if(!pv.hidden){ if(pv.classList.contains('pvfull')){ pvFullOff(); return true; } closePdf(true); return true; }
     if(!$('#report').hidden){ closeReport(true); return true; }
     if(sheet.classList.contains('open')){ closeSheet(); return true; }
     const jg=document.getElementById('jgrid'); if(jg&&!jg.hidden){ const b=document.getElementById('jumpAll'); if(b) b.click(); return true; }
@@ -7569,7 +7588,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       <span class="pv-grp pv-nav"><button type="button" id="pvPrev" aria-label="이전 쪽" disabled>↑</button><button type="button" id="pvNext" aria-label="다음 쪽" disabled>↓</button></span>
       <span class="pv-grp"><button type="button" id="pvOut" aria-label="축소">−</button><button type="button" id="pvZ" class="pv-z" aria-label="100%로 되돌리기">100%</button><button type="button" id="pvIn" aria-label="확대">+</button></span>
       <button type="button" id="pvFit" class="pv-fit" aria-pressed="false" title="한 쪽 전체 보기">쪽 맞춤</button>
-      <a id="pvNew" href="#" target="_blank" rel="noopener" aria-label="새 탭에서 열기·내려받기">↗</a>
+      <a id="pvNew" href="#" target="_blank" rel="noopener" aria-label="이 쪽 전체화면으로 보기" title="전체화면 (Ctrl+클릭: 새 탭)">↗</a>
     </div><div class="pv-body" id="pvBody" tabindex="-1"></div>
     <div class="pv-foot" id="pvFoot" hidden><label class="pv-seek"><span class="sr">쪽 이동</span><input type="range" id="pvSeek" min="1" max="1" value="1" step="1"></label><output id="pvSeekN" for="pvSeek">1 / 1</output></div>`;
   document.body.appendChild(pv);
@@ -7627,7 +7646,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     PV.obs=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) pvRender(en.target); }),{root:pvBody(), rootMargin:'800px 0px'});
     pvBody().querySelectorAll('.pv-page').forEach(el=>PV.obs.observe(el));
   }
-  function pvCurrent(){
+  function pvCurrent(){ if(typeof pvFullSync==='function') setTimeout(pvFullSync,0);
     const body=pvBody(); if(!body||!PV.n) return;
     const mid=body.scrollTop+body.clientHeight/3; let cur=1;
     for(const el of body.querySelectorAll('.pv-page')){ if(el.offsetTop<=mid) cur=Number(el.dataset.p); else break; }
@@ -7720,6 +7739,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   }
   function closePdf(fromPop){
     if(pv.hidden) return;
+    if(pv.classList.contains('pvfull')&&typeof pvFullOff==='function') pvFullOff();
     if(!pfBar.hidden) pfClose();
     PV.gen++; if(PV.obs){ PV.obs.disconnect(); PV.obs=null; }
     PV.live.forEach(pvUnrender); PV.live=[];
@@ -7772,6 +7792,33 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       PF.scan++; if(first&&PF.hits.length){ first=false; PF.hits.sort((a,b)=>a.p-b.p||a.at-b.at); pfGo(PF.hits.findIndex(h=>h.p===p)); }
       if(PF.scan%25===0){ pfShow(); await new Promise(r=>setTimeout(r,0)); } }
     if(g!==PF.gen) return; PF.busy=false; const curH=PF.hits[PF.i]; PF.hits.sort((a,b)=>a.p-b.p||a.at-b.at); PF.i=curH?PF.hits.indexOf(curH):-1; pfShow(); }
+  /* V286: ↗ = 지금 쪽을 전체화면으로(머리줄·탭 숨김, 쪽 맞춤). 찾기 창이 떠 있고 손잡이로 옮길 수 있음. 나가기 = 단추·Esc·뒤로 */
+  const pvFU=document.createElement('div'); pvFU.className='pv-fullui'; pvFU.innerHTML='<output id="pvFullP" aria-live="polite"></output><a id="pvFullNew" href="#" target="_blank" rel="noopener" aria-label="새 탭에서 열기·내려받기" title="새 탭에서 열기·내려받기">↗</a><button type="button" id="pvFullX" aria-label="전체화면 끝내기">전체화면 끝</button>';
+  pv.appendChild(pvFU);
+  let pvFullPrev=null;
+  function pvFullOn(){ if(pv.hidden||!PV.doc||pv.classList.contains('pvfull')) return; const c=PV.cur||1; pvFullPrev={fit:PV.fit,zoom:PV.zoom};
+    pv.classList.add('pvfull'); $('#pvFullNew').href=$('#pvNew').href;
+    try{ const r=pv.requestFullscreen||pv.webkitRequestFullscreen; if(r){ const pr=r.call(pv,{navigationUI:'hide'}); if(pr&&pr.catch) pr.catch(()=>{}); } }catch(_){ }
+    PV.fit='page'; PV.zoom=1; requestAnimationFrame(()=>{ pvRelayout(c); pfBar.hidden=false; pv.classList.add('finding'); pfPlace(); pvFullSync(); }); }
+  function pvFullOff(){ if(!pv.classList.contains('pvfull')) return; const c=PV.cur||1; pv.classList.remove('pvfull');
+    try{ const fe=document.fullscreenElement||document.webkitFullscreenElement; if(fe){ const x=document.exitFullscreen||document.webkitExitFullscreen; if(x){ const pr=x.call(document); if(pr&&pr.catch) pr.catch(()=>{}); } } }catch(_){ }
+    if(pvFullPrev){ PV.fit=pvFullPrev.fit; PV.zoom=pvFullPrev.zoom; pvFullPrev=null; }
+    pfBar.style.left=pfBar.style.top=''; if(!PF.q) pfClose(); if(PV.doc) requestAnimationFrame(()=>pvRelayout(c)); }
+  function pvFullSync(){ const o=$('#pvFullP'); if(o) o.textContent=PV.n?`${PV.cur||1} / ${PV.n}`:''; }
+  document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&pv.classList.contains('pvfull')) pvFullOff(); });
+  $('#pvNew').addEventListener('click',e=>{ if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0) return; e.preventDefault(); pvFullOn(); });
+  $('#pvFullX').addEventListener('click',()=>pvFullOff());
+  /* 찾기 창 옮기기: 전체화면에서 왼쪽 손잡이를 끌면 따라옴(이번에 연 동안 자리 기억) */
+  const pfGrip=document.createElement('span'); pfGrip.className='pf-grip'; pfGrip.setAttribute('aria-hidden','true'); pfGrip.title='끌어서 옮기기'; pfGrip.textContent='⠿'; pfBar.insertBefore(pfGrip,pfBar.firstChild);
+  let pfPos=null; try{ pfPos=JSON.parse(sessionStorage.getItem('sachil_pf_pos')||'null'); }catch(_){ }
+  function pfPlace(){ if(!pv.classList.contains('pvfull')) return; const W=pv.clientWidth, H=pv.clientHeight, w=pfBar.offsetWidth||320, h=pfBar.offsetHeight||48;
+    const x=pfPos?pfPos.x*W:(W-w)/2, y=pfPos?pfPos.y*H:H-h-24; pfBar.style.left=Math.max(6,Math.min(W-w-6,x))+'px'; pfBar.style.top=Math.max(6,Math.min(H-h-6,y))+'px'; }
+  window.addEventListener('resize',()=>{ if(pv.classList.contains('pvfull')) pfPlace(); });
+  { let d=null; pfGrip.addEventListener('pointerdown',e=>{ if(!pv.classList.contains('pvfull')) return; e.preventDefault(); d={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:pfBar.offsetLeft,y:pfBar.offsetTop}; try{ pfGrip.setPointerCapture(e.pointerId); }catch(_){ } pfBar.classList.add('drag'); });
+    pfGrip.addEventListener('pointermove',e=>{ if(!d||d.id!==e.pointerId) return; const W=pv.clientWidth, H=pv.clientHeight, w=pfBar.offsetWidth, h=pfBar.offsetHeight;
+      pfBar.style.left=Math.max(6,Math.min(W-w-6,d.x+e.clientX-d.sx))+'px'; pfBar.style.top=Math.max(6,Math.min(H-h-6,d.y+e.clientY-d.sy))+'px'; });
+    const up=e=>{ if(!d||(e&&d.id!==e.pointerId)) return; d=null; pfBar.classList.remove('drag'); const W=pv.clientWidth||1, H=pv.clientHeight||1; pfPos={x:pfBar.offsetLeft/W,y:pfBar.offsetTop/H}; try{ sessionStorage.setItem('sachil_pf_pos',JSON.stringify(pfPos)); }catch(_){ } };
+    pfGrip.addEventListener('pointerup',up); pfGrip.addEventListener('pointercancel',up); }
   function pfOpen(){ if(pv.hidden) return; pfBar.hidden=false; pv.classList.add('finding'); const i=$('#pfQ'); i.focus(); i.select(); }
   function pfClose(){ pfBar.hidden=true; pv.classList.remove('finding'); PF.gen++; PF.busy=false; PF.hits=[]; PF.i=-1; PF.q=''; pvBody().querySelectorAll('.pv-hl').forEach(el=>el.remove()); }
   { let tq=null; const inp=$('#pfQ');
@@ -10500,7 +10547,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(e.isComposing||e.keyCode===229) return;
     if(!pv.hidden){ if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='f'||e.key==='F')||e.key==='F3'){ e.preventDefault(); pfOpen(); return; }   /* V252: 문서 찾기 */
       if(e.target&&e.target.closest&&e.target.closest('#pvFind')) return;
-      if(e.key==='Escape') closePdf(); else if(e.key==='+'||e.key==='=') pvZoom(1); else if(e.key==='-') pvZoom(-1); return; }
+      if(e.key==='Escape'){ if(pv.classList.contains('pvfull')) pvFullOff(); else closePdf(); } else if(e.key==='+'||e.key==='=') pvZoom(1); else if(e.key==='-') pvZoom(-1); return; }
     if(!lb.hidden){ if(e.key==='Escape') closeLightbox(); return; }
     if(!$('#report').hidden){ if(e.key==='Escape') closeReport(); return; }
     if(e.key==='Escape'){ if(sheet.classList.contains('open')){ closeSheet(); return; } if(document.activeElement===q){ if(state.route==='search'&&state.query){ q.value=state.query; syncClear(); q.blur(); } else { q.value=''; syncClear(); go('search',''); } } }
