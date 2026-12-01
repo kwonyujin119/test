@@ -46,8 +46,8 @@ LIB_TYPES = {  # 확장자: (MIME, 브라우저에서 바로 열기)
     '.xls': ('application/vnd.ms-excel', False), '.xlsx': ('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', False),
     '.zip': ('application/zip', False), '.csv': ('text/csv; charset=utf-8', False),   # 15.12: CSV(엑셀에서 저장한 표)
 }
-VERSION = '15.63'
-APP_VERSION = 'V286'
+VERSION = '15.64'
+APP_VERSION = 'V287'
 
 CATS = ['디브리핑']   # 구분은 V17에서 없앰(내부 호환용 값 하나만 유지)
 MAX_UPLOAD = 500 * 1024 * 1024         # 15.19: 47망·디브리핑룸 파일 1개 500MB(config chat_max_mb) — 48MB 조각으로 받아 디스크에 바로 씀(예전 10MB, 통째로 메모리)
@@ -249,6 +249,7 @@ CREATE TABLE IF NOT EXISTS members(room INTEGER, user INTEGER, joined REAL, PRIM
 CREATE TABLE IF NOT EXISTS maps(room INTEGER PRIMARY KEY, data TEXT, ts REAL);
 CREATE TABLE IF NOT EXISTS album(id TEXT PRIMARY KEY, who TEXT, name TEXT, mime TEXT, size INTEGER, w INTEGER, h INTEGER, memo TEXT, taken REAL, ts REAL, thumb INTEGER DEFAULT 0);
 CREATE INDEX IF NOT EXISTS ix_album_taken ON album(taken);
+CREATE TABLE IF NOT EXISTS visits(day TEXT, dev TEXT, n INTEGER DEFAULT 1, first REAL, PRIMARY KEY(day, dev));   -- 15.64(V287): 하루 접속자(기기 해시)·앱 연 횟수
 CREATE TABLE IF NOT EXISTS album_sessions(token TEXT PRIMARY KEY, who TEXT, admin INTEGER, created REAL, seen REAL, ip TEXT);
 INSERT OR IGNORE INTO members SELECT room, user, seen FROM reads;
 ''')
@@ -994,6 +995,8 @@ class H(BaseHTTPRequestHandler):
                 return self.err(401, '로그인이 필요합니다')
             if path == '/api/rooms':
                 return self.rooms_list()
+            if path == '/api/admin/visits':   # 15.64: 접속자 통계(관리자만)
+                return self.visits_stats(args)
             m = re.fullmatch(r'/api/rooms/(\d{1,12})/messages', path)
             if m:
                 return self.messages(int(m.group(1)), args)
@@ -1030,6 +1033,8 @@ class H(BaseHTTPRequestHandler):
                 return self.report()
             if path == '/api/qna':
                 return self.qna_ask()
+            if path == '/api/visit':   # 15.64: 앱을 열면 하루 한 번(기기 해시) — 로그인 없이
+                return self.visit()
             self.user = self.get_user()
             if not self.user:
                 return self.err(401, '로그인이 필요합니다')
@@ -2436,6 +2441,28 @@ class H(BaseHTTPRequestHandler):
             NEW_MSG.notify_all()
         r = q('SELECT * FROM messages WHERE id=?', (mid,), one=True)
         return self.send(200, dict({'ok': True, 'message': self.msg_out(r, self.aliases(rid, {r['author']}))}, **self.room_state(rid)))
+
+    # --- 15.64(V287): 접속자 통계. 기기가 만든 무작위 번호를 서버 비밀로 한 번 더 해시해 저장(이름·IP 없음)
+    def visit(self):
+        b = self.body_json()
+        dev = str(b.get('dev') or '')
+        if not re.fullmatch(r'[A-Za-z0-9_\-]{16,64}', dev):
+            return self.err(400, '잘못된 요청입니다')
+        now = time.time()
+        day = time.strftime('%Y-%m-%d', time.localtime(now))
+        q('INSERT INTO visits(day, dev, n, first) VALUES(?,?,1,?) ON CONFLICT(day, dev) DO UPDATE SET n = n + 1',
+          (day, th('visit:' + dev), now), commit=True)
+        return self.send(200, {'ok': True}, log=False)
+
+    def visits_stats(self, args):
+        if self.user['role'] != 'admin':
+            return self.err(403, '관리자만 볼 수 있습니다')
+        days = max(7, min(366, to_int((args.get('days') or ['30'])[0], 30)))
+        rows = q('SELECT day, COUNT(*) u, SUM(n) n FROM visits GROUP BY day ORDER BY day DESC LIMIT ?', (days,))
+        tot = q('SELECT COUNT(DISTINCT dev) u, COALESCE(SUM(n),0) n, MIN(day) d0 FROM visits', one=True)
+        today = time.strftime('%Y-%m-%d', time.localtime())
+        return self.send(200, {'ok': True, 'today': today, 'since': tot['d0'], 'total_devices': tot['u'], 'total_opens': tot['n'],
+                               'days': [{'day': r['day'], 'users': r['u'], 'opens': r['n']} for r in rows][::-1]}, log=False)
 
     def message_edit(self, mid):
         """15.50: 방명록 글 고치기 — 쓴 사람 본인만(관리자도 남의 글은 고치지 않음). 글만, 300자"""
