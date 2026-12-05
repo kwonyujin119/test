@@ -46,8 +46,8 @@ LIB_TYPES = {  # 확장자: (MIME, 브라우저에서 바로 열기)
     '.xls': ('application/vnd.ms-excel', False), '.xlsx': ('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', False),
     '.zip': ('application/zip', False), '.csv': ('text/csv; charset=utf-8', False),   # 15.12: CSV(엑셀에서 저장한 표)
 }
-VERSION = '15.65'
-APP_VERSION = 'V288'
+VERSION = '15.66'
+APP_VERSION = 'V289'
 
 CATS = ['디브리핑']   # 구분은 V17에서 없앰(내부 호환용 값 하나만 유지)
 MAX_UPLOAD = 500 * 1024 * 1024         # 15.19: 47망·디브리핑룸 파일 1개 500MB(config chat_max_mb) — 48MB 조각으로 받아 디스크에 바로 씀(예전 10MB, 통째로 메모리)
@@ -595,9 +595,9 @@ def packed(key, mtime, make):
     return val
 
 
-CSP = ("default-src 'self'; img-src 'self' data: blob: https://kwonyujin119.github.io https://*.daumcdn.net https://*.kakao.com https://*.tmap.co.kr https://*.sk.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tmap.co.kr; "
-       "font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' https://dapi.kakao.com https://*.daumcdn.net https://apis.openapi.sk.com https://*.tmap.co.kr https://www.youtube.com; "
-       "connect-src 'self' data: blob: https://dapi.kakao.com https://*.daumcdn.net https://apis.openapi.sk.com https://*.tmap.co.kr; "
+CSP = ("default-src 'self'; img-src 'self' data: blob: https://kwonyujin119.github.io https://*.daumcdn.net https://*.kakao.com https://*.kakaocdn.net https://*.tmap.co.kr https://*.sk.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tmap.co.kr; "
+       "font-src 'self' https://fonts.gstatic.com data:; script-src 'self' 'unsafe-inline' https://dapi.kakao.com https://*.daumcdn.net https://t1.kakaocdn.net https://cdnjs.cloudflare.com https://apis.openapi.sk.com https://*.tmap.co.kr https://www.youtube.com; "
+       "connect-src 'self' data: blob: https://dapi.kakao.com https://*.daumcdn.net https://kapi.kakao.com https://*.kakao.com https://apis.openapi.sk.com https://*.tmap.co.kr; "
        "frame-src 'self' blob: https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
 
 MAGIC = [
