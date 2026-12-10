@@ -4369,7 +4369,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v291</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v292</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5391,8 +5391,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V291', SRV_VER='15.68';
+  const APP_VER='V292', SRV_VER='15.69';
   const UPDATES=[
+    {v:'V292', d:'2026-12-10', t:['모든 버튼에 ’눌림 효과’ 추가: 누르는 순간 버튼이 살짝 들어가고, 누른 자리에서 물결이 퍼지며, 손을 떼면 톡 튀어 돌아옵니다','켜기/끄기처럼 상태가 바뀌는 버튼은 한 번 더 ’톡’ 커지고, 안드로이드에서는 짧게 진동합니다','현장 모드에서는 움직임 없이 버튼이 한 번 어두워지는 것으로만 알려 줍니다(스크롤할 때는 효과가 나오지 않음)']},
     {v:'V291', d:'2026-12-05', t:['카톡에서 공유 카드를 눌렀을 때 그림이 안 열리던 문제 고침(카카오가 http 주소로 준 그림도 열리게)']},
     {v:'V290', d:'2026-12-05', t:['47망 ’카톡 공유’를 눌러도 휴대폰에서 아무것도 안 뜨던 문제 고침: 그림을 다 만든 뒤 미리보기 창이 뜨고, ’카카오톡으로 보내기’를 한 번 더 누르면 카톡이 열립니다','카카오 연결이 안 되면 미리보기 창에 이유를 보여 주고, 다른 앱 공유·그림 저장으로 보낼 수 있습니다']},
     {v:'V289', d:'2026-12-05', t:['47망 CP·소화전 화면에 노란 ’카톡 공유’ 버튼 추가(1/4까지 임시): 지금 보이는 지도를 그림으로 만들어 47플랫폼 주소(app.sachil47.com)와 함께 보냅니다','카톡에서 그림을 누르면 ’47플랫폼에서 직접 확인’·’이미지로 바로 보기’ 중에서 고를 수 있습니다','1월 4일이 지나면 버튼이 저절로 사라집니다(대원들은 47망에서 직접 확인)']},
@@ -11487,6 +11488,62 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#tmReset'); if(b) requestAnimationFrame(()=>{ if(b.isConnected&&/정말/.test(b.textContent)) window.__g2scr(b); }); });
   function boot(){ const pn=document.getElementById('panel'); if(pn) new MutationObserver(scan).observe(pn,{childList:true,subtree:true,characterData:true}); fieldBtn(); scanNow(); }
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',boot):boot();
+})();
+</script>
+<style id="v292-press">
+/* V292: 눌림 효과 공통층 — 누르는 순간(0.1초 안) 반응 · 누른 자리에서 퍼지는 표시층(머티리얼 10~16%) · 손 떼면 살짝 튕김 · 켜기/끄기는 '톡' 커짐
+   현장 모드·움직임 줄이기: 움직임 없이 버튼 전체가 한 번 어두워짐(눌렸다는 신호는 남김) */
+.fx-press{position:fixed;z-index:2147483646;pointer-events:none;overflow:hidden;opacity:1}
+.fx-press i{position:absolute;border-radius:50%;background:currentColor;opacity:.18;transform:scale(.08);animation:fxr .4s cubic-bezier(.2,.8,.2,1) forwards}
+.fx-press.flat{background:currentColor;opacity:.16}
+.fx-press.flat i{display:none}
+.fx-press.out{opacity:0!important;transition:opacity .3s ease}
+@keyframes fxr{to{transform:scale(1)}}
+svg a[href]{transform-box:fill-box;transform-origin:50% 50%}
+:where(button,[role="button"],[role="tab"],[role="switch"],.btn,summary,a[href]):focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+</style>
+<script>
+/* V292: 눌림 효과(공통) — 버튼 안을 건드리지 않고(글자·구조 그대로) 버튼 위에 잠깐 겹치는 층으로 표시 */
+(function(){
+  const SEL='button,[role="button"],[role="tab"],[role="menuitem"],[role="option"],[role="switch"],.btn,summary,a[href]';
+  const SKIP='.kmap,#st0,[data-nofx],input,textarea,select,[contenteditable="true"]';
+  const H=document.documentElement, ST=['aria-pressed','aria-checked','aria-selected','aria-expanded'];
+  const calm=()=>H.classList.contains('field')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let P=null;   // 지금 눌린 것 {t,o,x,y,tm,on}
+  function pick(e){ const t=e.target&&e.target.closest&&e.target.closest(SEL); if(!t||t.closest(SKIP)) return null;
+    if(t.disabled||t.getAttribute('aria-disabled')==='true') return null;
+    if(t.tagName==='A'&&!t.classList.contains('btn')&&getComputedStyle(t).display==='inline') return null;   // 글 속 링크는 제외
+    return t; }
+  function layer(t,x,y,flat){ if(t instanceof SVGElement) return null;   // 허브 타일(SVG 도형)은 네모 층이 모양 밖으로 번짐 → 자체 색 바뀜 + 눌림만
+    const r=t.getBoundingClientRect(); if(r.width<6||r.height<6||r.width>innerWidth*1.05&&r.height>innerHeight*.6) return null;
+    const cs=getComputedStyle(t), o=document.createElement('div'); o.className='fx-press'+(flat?' flat':'');
+    o.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${cs.borderRadius};color:${cs.color}`;
+    if(!flat){ const R=Math.hypot(Math.max(x-r.left,r.right-x),Math.max(y-r.top,r.bottom-y)), i=document.createElement('i'); i.style.cssText=`left:${x-r.left-R}px;top:${y-r.top-R}px;width:${2*R}px;height:${2*R}px`; o.appendChild(i); }
+    document.body.appendChild(o); setTimeout(()=>o.remove(),2500); return o; }
+  function sink(t){ if(calm()||!t.animate) return; const cs=getComputedStyle(t); if(t.matches(':active')&&cs.transform!=='none') return;   // 이미 자체 눌림 효과가 있는 버튼은 겹치지 않게
+    const r=t.getBoundingClientRect(), s=(r.width>280||r.height>110)?.975:.955; try{ t.__fx&&t.__fx.cancel(); t.__fx=t.animate([{scale:'1'},{scale:String(s)}],{duration:90,easing:'cubic-bezier(.2,0,0,1)',fill:'forwards'}); t.__fs=s; }catch(_){ } }
+  function rise(t,pop){ if(!t.animate||calm()){ if(t.__fx){ t.__fx.cancel(); t.__fx=null; } return; } const s=t.__fs||1; try{ t.__fx&&t.__fx.cancel(); t.__fx=null;
+    t.animate(pop?[{scale:'1'},{scale:'1.07'},{scale:'1'}]:[{scale:String(s)},{scale:'1.012'},{scale:'1'}],{duration:pop?300:240,easing:'cubic-bezier(.2,.8,.2,1)'}); }catch(_){ } }
+  function start(){ if(!P||P.on) return; P.on=true; P.o=layer(P.t,P.x,P.y,calm()); P.t0=performance.now(); sink(P.t); }
+  function end(pop){ if(!P) return; const p=P; P=null; clearTimeout(p.tm); if(!p.on) return;
+    const wait=Math.max(0,140-(performance.now()-p.t0));   // 아주 빨리 톡 쳐도 보이게
+    setTimeout(()=>{ if(p.o) p.o.classList.add('out'); setTimeout(()=>p.o&&p.o.remove(),340); },wait); rise(p.t,pop); }
+  function cancel(){ if(!P) return; const p=P; P=null; clearTimeout(p.tm); if(p.o) p.o.remove(); if(p.t.__fx){ p.t.__fx.cancel(); p.t.__fx=null; } }
+  addEventListener('pointerdown',e=>{ if(e.button>0) return; cancel(); const t=pick(e); if(!t) return;
+    P={t,x:e.clientX,y:e.clientY,id:e.pointerId,on:false};
+    if(e.pointerType==='touch') P.tm=setTimeout(start,45); else start(); },{capture:true,passive:true});   // 손가락: 끌어 내리기(스크롤)와 구분
+  addEventListener('pointermove',e=>{ if(P&&e.pointerId===P.id&&Math.hypot(e.clientX-P.x,e.clientY-P.y)>10) cancel(); },{capture:true,passive:true});
+  addEventListener('pointerup',e=>{ if(!P||e.pointerId!==P.id) return; if(!P.on) start(); end(false); },{capture:true,passive:true});
+  addEventListener('pointercancel',cancel,{capture:true,passive:true});
+  addEventListener('scroll',cancel,{capture:true,passive:true});
+  /* 켜기/끄기·탭 바뀜: 짧은 진동(안드로이드) — 모든 단추가 아니라 상태가 바뀔 때만(애플 HIG: 진동은 아껴 써야 의미가 남음) */
+  addEventListener('click',e=>{ const t=pick(e); if(!t) return; const before=ST.map(a=>t.getAttribute(a));
+    setTimeout(()=>{ if(!t.isConnected||!ST.some((a,i)=>before[i]!==null&&t.getAttribute(a)!==before[i])) return;
+      rise(t,true); try{ if(matchMedia('(pointer:coarse)').matches&&navigator.vibrate) navigator.vibrate(8); }catch(_){ } },0); },true);
+  /* 키보드(Enter·Space)도 같은 효과 */
+  addEventListener('keydown',e=>{ if(e.repeat||(e.key!=='Enter'&&e.key!==' ')) return; const t=pick(e); if(!t) return; cancel(); const r=t.getBoundingClientRect(); P={t,x:r.left+r.width/2,y:r.top+r.height/2,on:false}; start(); },true);
+  addEventListener('keyup',e=>{ if(P&&(e.key==='Enter'||e.key===' ')) end(false); },true);
+  addEventListener('blur',cancel);
 })();
 </script>
 </body></html>
