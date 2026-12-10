@@ -3377,6 +3377,8 @@ html.st0-out #st0 .ch{transform:scale(1.12);transition:transform .45s cubic-bezi
 /* V271: 앱을 첫 화면(#hub)으로 열면 캐릭터 무대를 먼저 보임(다른 화면으로 바로 들어온 링크·알림은 생략). 47 그리기 인트로는 이때 건너뜀 */
 (function(){ var h=location.hash, root=document.documentElement;
   if(h&&h!=='#'&&h!=='#hub') return;
+  /* V293: 하루 한 번만 — 같은 날 다시 열면 바로 첫 화면(47 그리기 인트로도 건너뜀) */
+  try{ var day=new Date().toLocaleDateString('sv'); if(localStorage.getItem('sachil_st0_day')===day){ sessionStorage.setItem('sachil_intro','1'); var s0=document.getElementById('st0'); if(s0) s0.remove(); return; } localStorage.setItem('sachil_st0_day',day); }catch(e){}
   root.classList.add('st0'); try{ sessionStorage.setItem('sachil_intro','1'); }catch(e){}
   var st=document.getElementById('st0'), ch=document.getElementById('st0Ch'), done=false;
   var fill=function(){ var m=document.querySelector('.brand .mark-img'), s=document.getElementById('st0Sig'); if(m&&s&&!s.src) s.src=m.src; };
@@ -4369,7 +4371,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v292</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v293</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5391,8 +5393,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V292', SRV_VER='15.69';
+  const APP_VER='V293', SRV_VER='15.70';
   const UPDATES=[
+    {v:'V293', d:'2026-12-10', t:['시작 캐릭터 화면은 하루 한 번만 나옵니다(같은 날 다시 열면 바로 첫 화면)','방명록 바를 ×로 닫으면 그날은 다시 뜨지 않습니다','’앱 설치’ 안내가 시작 화면 위에 겹쳐 뜨던 문제 고침(들어온 뒤 잠시 지나서 한 번만)']},
     {v:'V292', d:'2026-12-10', t:['모든 버튼에 ’눌림 효과’ 추가: 누르는 순간 버튼이 살짝 들어가고, 누른 자리에서 물결이 퍼지며, 손을 떼면 톡 튀어 돌아옵니다','켜기/끄기처럼 상태가 바뀌는 버튼은 한 번 더 ’톡’ 커지고, 안드로이드에서는 짧게 진동합니다','현장 모드에서는 움직임 없이 버튼이 한 번 어두워지는 것으로만 알려 줍니다(스크롤할 때는 효과가 나오지 않음)']},
     {v:'V291', d:'2026-12-05', t:['카톡에서 공유 카드를 눌렀을 때 그림이 안 열리던 문제 고침(카카오가 http 주소로 준 그림도 열리게)']},
     {v:'V290', d:'2026-12-05', t:['47망 ’카톡 공유’를 눌러도 휴대폰에서 아무것도 안 뜨던 문제 고침: 그림을 다 만든 뒤 미리보기 창이 뜨고, ’카카오톡으로 보내기’를 한 번 더 누르면 카톡이 열립니다','카카오 연결이 안 되면 미리보기 창에 이유를 보여 주고, 다른 앱 공유·그림 저장으로 보낼 수 있습니다']},
@@ -5762,7 +5765,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   const GB_BETA=true;
   function gbBarInit(){
     if(!GB_BETA||document.getElementById('gbBar')) return;
-    try{ if(sessionStorage.getItem('sachil_gbbar_x')==='1') return; }catch(_){ }
+    try{ if(sessionStorage.getItem('sachil_gbbar_x')==='1'||localStorage.getItem('sachil_gbbar_day')===new Date().toLocaleDateString('sv')) return; }catch(_){ }   /* V293: ×로 닫으면 그날은 다시 안 뜸 */
     const bar=document.createElement('form'); bar.id='gbBar'; bar.className='gbbar'; bar.setAttribute('role','region'); bar.setAttribute('aria-label','방명록 남기기'); bar.hidden=true; bar.autocomplete='off';
     bar.innerHTML=`<a class="gbb-t" href="#guest" aria-label="방명록 화면으로">방명록</a><label class="sr-only" for="gbBarIn">방명록에 남길 글</label><input id="gbBarIn" maxlength="300" placeholder="한마디 남겨 주세요" enterkeyhint="send"><button type="submit" class="gbb-go" id="gbBarGo">남기기</button><button type="button" class="gbb-open" id="gbBarOpen" aria-label="방명록 쓰기 열기">✎ 쓰기</button><button type="button" class="gbb-x" id="gbBarX" aria-label="방명록 바 닫기">×</button>`;
     document.body.appendChild(bar);
@@ -5787,7 +5790,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       bar.hidden=hide; if(!hide) place(); };
     window.addEventListener('hashchange',()=>setTimeout(sync,0)); window.addEventListener('resize',()=>{ if(!bar.hidden) place(); }); window.addEventListener('scroll',()=>{ if(!bar.hidden) place(); },{passive:true});
     new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    bar.querySelector('#gbBarX').addEventListener('click',()=>{ try{ sessionStorage.setItem('sachil_gbbar_x','1'); }catch(_){ } bar.remove(); });   /* sessionStorage: 앱(탭)을 완전히 닫았다가 다시 열면 다시 뜸, 새로고침으로는 안 뜸 */
+    bar.querySelector('#gbBarX').addEventListener('click',()=>{ try{ sessionStorage.setItem('sachil_gbbar_x','1'); localStorage.setItem('sachil_gbbar_day',new Date().toLocaleDateString('sv')); }catch(_){ } bar.remove(); });   /* sessionStorage: 앱(탭)을 완전히 닫았다가 다시 열면 다시 뜸, 새로고침으로는 안 뜸 */
     bar.addEventListener('submit',async e=>{ e.preventDefault(); const t=inp.value.trim(); if(!t){ inp.focus(); return; } if(go.disabled) return;
       go.disabled=true; go.textContent='남기는 중…';
       try{ const me=await api('/api/me',{tok:''}); const rid=me.ok&&me.j.room_guest; if(!rid) throw new Error('지금은 방명록을 쓸 수 없어요');
@@ -10894,7 +10897,10 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(matchMedia('(hover:hover)').matches) setTimeout(()=>{ const g=dim.querySelector('.go'); if(g) g.focus({preventScroll:true}); },60);   // 키보드 쓰는 PC만(폰에서 굵은 테두리 방지)
   }
   // 처음 접속: 사용법 안내가 열려 있으면 끝난 뒤에
-  function ask(k){ if(seen()||standalone()||installed||!k) return; const t=document.getElementById('tour'); if(t&&!t.hidden){ setTimeout(()=>ask(kind()),1500); return; } show(k); }
+  let inAt=0;   /* V293: 시작 캐릭터 화면 위에 겹쳐 뜨지 않게 — 들어온 뒤 6초 지나서 */
+  function ask(k){ if(seen()||standalone()||installed||!k) return; const t=document.getElementById('tour'); if(t&&!t.hidden){ setTimeout(()=>ask(kind()),1500); return; }
+    if(document.documentElement.classList.contains('st0')){ inAt=0; setTimeout(()=>ask(kind()),1200); return; }
+    if(!inAt) inAt=Date.now(); const w=6000-(Date.now()-inAt); if(w>0){ setTimeout(()=>ask(kind()),w); return; } show(k); }
   window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; syncMenu(); setTimeout(()=>ask('install'),1200); });
   window.addEventListener('appinstalled',()=>{ mark('installed'); installed=true; deferred=null; hide(); syncMenu(); });
   // 설치 신호(beforeinstallprompt)가 없는 브라우저: 3초 기다렸다가 따라 하기 안내. PC는 신호가 있을 때만 묻는다
