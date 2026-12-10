@@ -1,7 +1,7 @@
 # SACHIL:47 버전 기록 (V1 ~ V55)
 
 인천소방학교 지휘역량강화센터 교육 플랫폼 「SACHIL:47」의 버전별 수정 내용입니다.
-정리일: 2026-10-24 · 현재 배포본: **앱 V292 · 서버 15.69** (github.io + `server/SACHIL47-server-update.zip`)
+정리일: 2026-10-24 · 현재 배포본: **앱 V293 · 서버 15.70** (github.io + `server/SACHIL47-server-update.zip`)
 
 **근거 표기**
 - **패치**: 버전마다 남은 수정 스크립트·작업 기록 기준 (가장 정확)
@@ -225,6 +225,7 @@
 | V252 | ① 첫 화면 인트로: html.intro의 '다른 것 숨기기' 규칙과 intro-float 떠오르기 애니메이션 제거 → 메뉴가 보이는 첫 화면 위에서 빨간 펜이 47 획을 그림, 그리는 중 클릭은 막지 않고 그리기만 끝냄 ② 유해화학물질: HZM(지침 111~174 → 핸드북 쪽 64개, 키인포가이드 UN 101개, 핸드북 UN 목록 1,321개 — 2026-11 서버 PDF에서 추출) + hzLinkify(TreeWalker로 텍스트만, 'ERG 대응 지침번호 NNN'·'지침 NNN'·'UN번호 NNNN')가 핵심 요약·AI 답에 a.hzl(data-pdfv·data-page) 링크, 표에 없으면 /api/search로 찾아 openPdf ③ PDF 보기 찾기(#pvFind): 돋보기·Ctrl+F·F3, pdf.js getTextContent로 쪽 글자(띄어쓰기 무시) 캐시, 지금 쪽부터 찾아 첫 결과로 이동, 쪽 크기 % 기준 노란 표시(지금 자리 주황), Enter·Shift+Enter, Esc는 찾기만 닫음, 찾기 칸 입력 중엔 화살표·+/- 단축키 무시 · 서버 15.29(버전 번호만) | PR #244 |
 | V253 | 메뉴 창(#sheet) 배경(style#v253-menu-bg): img/menu-bg-m.webp(1024×1536)·menu-bg-pc.webp(1536×1024, 700px 이상 가로 화면) — OpenAI 이미지 API gpt-image-2(medium, webp)로 생성한 밝은 선화(모서리에만), 카드 rgba(255,255,255,.86)+blur 3px·옅은 그림자 · 서버 15.30(버전 번호만) | PR #245 |
 | V254 | AI assistant 대화창 배경(style#v254-ai-bg): test0 교안 301 11장 그림(assets/pt37-sech-3.jpg) → img/ai-bg-pc.webp(1600×900)·ai-bg-m.webp(740×1080, 사람·신호·로봇 부분을 세로로) — .botchat > .card 배경 + 어둡게 덮는 그라데이션(::before) + 흐르는 전기 신호(::after, SVG 물결 repeat-x 이동·깜빡임, mix-blend screen, 양끝 흐림), 어두운 배경 위 .t·.who·추천 질문 제목 밝게, 첫 화면 ai-hello 캐릭터는 visibility:hidden(자리 유지), prefers-reduced-motion이면 신호 멈춤 · 서버 15.31(버전 번호만) | PR #246 |
+| V293 | 첫 진입 화면 정리: 시작 화면·방명록 바 하루 1회, 설치 안내 겹침 수정 · 서버 15.70(버전 번호만) | PR #288 |
 | V292 | 전역 눌림 효과(누름 즉시 반응·물결 표시층·튕김·상태 변경 진동, 현장 모드/움직임 줄이기는 평면 표시) · 서버 15.69(버전 번호만) | PR #287 |
 | V291 | 카톡 공유 카드 클릭 시 뷰어 미표시 수정(카카오 그림 주소 http→https) · 서버 15.68(버전 번호만) | PR #286 |
 | V290 | 47망 카톡 공유 미리보기 창(휴대폰 터치 직후 실행 제한 대응) · 실패 이유 표시 · 서버 15.67(버전 번호만) | PR #285 |
