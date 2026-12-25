@@ -3134,6 +3134,168 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 @media (prefers-reduced-motion:reduce){ html.ui-g2 #panel .board .item.next::after,html.ui-g2 #peek::after,html.ui-g2 #replyBar::after,html.ui-g2 #composer::after,html.ui-g2 .full-ask::after,html.ui-g2 .done-card b{animation:none!important} }
 </style>
 </head><body>
+<style id="v294-eval">
+/* V294: ICTC 평가관 전용(선착대장 실기 평가 — 휴대폰 채점) · ICTC 대시보드(준비중) · 첫 페이지 '평가관' 버튼 */
+#st0 .gbs{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:max(16px,calc(var(--h) * .13));padding:0 16px}
+#st0 .gbs .gbb{margin-top:0}
+/* 채점 화면에서는 방명록 바·하단 탭·바닥글을 숨긴다(잘못 눌러 화면이 넘어가지 않게) */
+body[data-r^="ev-"] .gbbar,body[data-r="ictc-judge"] .gbbar{display:none!important}
+body.evscore .tabbar,body.evscore footer{display:none!important}
+/* 바탕(약한 규칙) */
+#panel .ev :where(h2,h3,h4,p,ul,ol){margin:0;padding:0;list-style:none}
+#panel .ev :where(button){font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#panel .ev :where(span){font:inherit;color:inherit;letter-spacing:inherit}   /* 현장 모드(html.field)의 옛 '.field span' 11px 규칙을 받지 않게 */
+/* 준비중 · 평가관 고르기 */
+#panel .ev-soon{margin:var(--sp-6) 0 var(--sp-2);text-align:center;font-size:var(--fs-title);font-weight:var(--fw-bold);color:var(--c-ink)}
+#panel .ev-soon + p{margin:0 0 var(--sp-4);text-align:center;font-size:var(--fs-sm);line-height:1.6;color:var(--c-sub);word-break:keep-all}
+#panel .card.ev-hub{padding:var(--sp-5) var(--sp-4) var(--sp-6);border-radius:var(--rad-m);border:1px solid var(--c-line);box-shadow:none}
+#panel .ev-hub .lab-gos{margin-top:0}
+@media (min-width:760px){ #panel .ev-hub .lab-gos{grid-template-columns:repeat(2,1fr)} }
+#panel .ev-hub .lab-go b{font-size:var(--fs-h2)}
+#panel .ev-hub .lab-go em,#panel .ev .ev-tag{display:inline-block;padding:3px 9px;border-radius:var(--rad-pill);background:var(--c-ember-soft);color:var(--c-ember-text);font-size:var(--fs-cap);font-style:normal;font-weight:var(--fw-bold);line-height:1.4;vertical-align:middle;white-space:nowrap}
+/* 틀 */
+#panel .ev{container-type:inline-size;container-name:ev;max-width:860px;margin:0 auto;padding-top:var(--sp-2);text-align:left;color:var(--c-ink);font-variant-numeric:tabular-nums}
+#panel .ev h3{font-size:var(--fs-h2);font-weight:var(--fw-bold);line-height:1.35}
+#panel .ev button:focus-visible,#panel .ev input:focus-visible,#panel .ev textarea:focus-visible{outline:3px solid var(--c-ocean);outline-offset:2px}
+#panel .ev input,#panel .ev textarea{width:100%;box-sizing:border-box;min-height:var(--tap-field);padding:11px 12px;border:1px solid var(--c-line-2);border-radius:12px;background:#fff;color:var(--c-ink);font:inherit;font-size:16px;line-height:1.5}
+#panel .ev textarea{display:block;resize:vertical;word-break:keep-all;overflow-wrap:anywhere}
+#panel .ev ::placeholder{color:var(--c-mute);font-weight:var(--fw-reg);opacity:1}
+#panel .ev .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border:1px solid var(--c-line-2);border-radius:12px;background:#fff;color:var(--c-ink);font-size:var(--fs-body);font-weight:var(--fw-bold);line-height:1.25}
+#panel .ev .btn.primary{border-color:var(--c-ember);background:var(--c-ember)}
+#panel .ev-box{margin:0 0 var(--sp-3);padding:var(--sp-4);border:1px solid var(--c-line);border-radius:16px;background:#fff}
+#panel .ev-hint{font-size:var(--fs-sub);line-height:1.55;color:var(--c-sub);word-break:keep-all}
+#panel .ev-warn{margin:0 0 var(--sp-3);padding:10px 12px;border-radius:12px;background:var(--c-danger-soft);color:#B42318;font-size:var(--fs-sm);font-weight:var(--fw-semi);line-height:1.5}
+#panel .ev-warn[hidden]{display:none}
+#panel .ev-ia{border-color:transparent;background:var(--c-ember-soft)}
+#panel .ev-ia p{font-size:var(--fs-sm);line-height:1.55;word-break:keep-all}
+#panel .ev-ia .btn{width:100%;margin-top:10px}
+/* 목록 */
+#panel .ev .pg-head{margin-bottom:var(--sp-4)}
+#panel .ev-f3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-3) var(--sp-2)}
+#panel .ev-f3 label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:var(--fs-sub);font-weight:var(--fw-semi);color:var(--c-sub)}
+#panel .ev-f3 label:first-child{grid-column:1/-1}
+#panel .ev-f3 label:first-child input{font-size:20px;font-weight:var(--fw-bold)}
+#panel .ev-new .btn{width:100%;min-height:54px;margin-top:var(--sp-4);font-size:var(--fs-h2)}
+#panel .ev-new .ev-hint{margin-top:var(--sp-3)}
+@container ev (max-width:299px){ #panel .ev-f3{grid-template-columns:minmax(0,1fr)} }
+@container ev (min-width:620px){ #panel .ev-f3{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)} #panel .ev-f3 label:first-child{grid-column:auto} #panel .ev-f3 label:first-child input{font-size:16px} }
+#panel .ev-lh{display:flex;align-items:baseline;gap:var(--sp-2);margin:var(--sp-6) 0 var(--sp-2)}
+#panel .ev-lh span{font-size:var(--fs-sub);color:var(--c-sub)}
+#panel .ev-li{display:grid;gap:var(--sp-2)}
+#panel .ev-li li{display:flex;align-items:stretch;border:1px solid var(--c-line);border-radius:14px;background:#fff;overflow:hidden}
+#panel .ev-op{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:2px 10px;min-height:64px;padding:10px 4px 10px 16px;border:0;background:transparent;text-align:left}
+#panel .ev-op b{font-size:var(--fs-h2);overflow-wrap:anywhere}
+#panel .ev-op small{grid-column:1;font-size:var(--fs-sub);color:var(--c-sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#panel .ev-op strong{grid-column:2;grid-row:1/3;font-size:20px;font-weight:var(--fw-bold);white-space:nowrap}
+#panel .ev-op .ev-tag{grid-column:3;grid-row:1/3}
+#panel .ev .ev-tag.ok{background:var(--c-ok-soft);color:var(--c-ok)}
+#panel .ev .ev-tag.no{background:var(--c-danger-soft);color:#B42318}
+#panel .ev-del{flex:none;display:grid;place-items:center;min-width:48px;padding:0 8px;border:0;background:transparent;color:var(--c-mute);font-size:var(--fs-sub);font-weight:var(--fw-bold)}
+#panel .ev-del svg{width:20px;height:20px}
+#panel .ev-del.arm{background:#B42318;color:#fff}
+/* 채점 화면 머리 */
+#panel .ev-top{display:flex;align-items:center;gap:var(--sp-1);margin:0 0 var(--sp-2)}
+#panel .ev-top .pg-back{margin:0 0 0 -12px;font-size:26px;line-height:1}
+#panel .ev-tt{flex:1;min-width:0}
+#panel .ev-tt h2{font-size:var(--fs-title);font-weight:var(--fw-bold);line-height:1.3;overflow-wrap:anywhere}
+#panel .ev-tt p{font-size:var(--fs-sub);line-height:1.45;color:var(--c-sub);overflow-wrap:anywhere}
+#panel .ev-top .ev-ed{flex:none;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--c-ocean);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+#panel .ev-info{margin-bottom:var(--sp-3)}
+#panel .ev-info[hidden]{display:none}
+/* 평가항목 바로가기(위에 고정) */
+#panel .ev-nav{position:sticky;top:calc(var(--hdr,56px) + var(--sat,0px));z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:0 -10px;padding:6px 10px 8px;background:var(--bg,#F3F4F6)}
+#panel .ev-nav button{display:grid;align-content:center;justify-items:center;gap:1px;min-height:48px;padding:4px 0;border:1px solid var(--c-line-2);border-radius:12px;background:#fff}
+#panel .ev-nav b{font-size:13px;font-weight:var(--fw-bold);line-height:1.3;letter-spacing:-.04em;white-space:nowrap}
+#panel .ev-nav small{font-size:var(--fs-cap);line-height:1.3;color:var(--c-sub)}
+#panel .ev-nav button.full{border-color:var(--c-ink);background:var(--c-ink);color:#fff}
+#panel .ev-nav button.full small{color:var(--c-ember)}
+/* 평가항목 · 행동지표 */
+#panel .ev-cat,#panel .ev-q,#panel .ev-fin{scroll-margin-top:calc(var(--hdr,56px) + var(--sat,0px) + 70px)}
+#panel .ev-cat{display:flex;align-items:baseline;gap:var(--sp-2);margin:var(--sp-5) 0 var(--sp-2)}
+#panel .ev-nav + .ev-cat{margin-top:var(--sp-2)}
+#panel .ev-cat span{margin-left:auto;font-size:var(--fs-sm);font-weight:var(--fw-semi);color:var(--c-sub)}
+#panel .ev-q{margin:0 0 10px;padding:14px;border:1px solid var(--c-line);border-radius:16px;background:#fff}
+#panel .ev-q.done{border-color:var(--c-ink)}
+#panel .ev-q.hit,#panel .ev-fin.hit{animation:evhit 1.3s ease-out}
+@keyframes evhit{0%,55%{box-shadow:0 0 0 4px rgba(253,208,0,.85)}100%{box-shadow:0 0 0 4px rgba(253,208,0,0)}}
+#panel .ev-qh{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:start;gap:0 10px}
+#panel .ev-no{display:grid;place-items:center;height:26px;border-radius:8px;background:var(--c-ink);color:var(--c-ember);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+#panel .ev-q h4{padding-top:1px;font-size:16px;font-weight:var(--fw-bold);line-height:1.45;word-break:keep-all}
+#panel .ev-pt{height:26px;min-width:58px;text-align:right;font-size:var(--fs-sub);line-height:26px;color:var(--c-sub);white-space:nowrap}
+#panel .ev-pt b{font-size:22px;font-weight:var(--fw-bold);color:var(--c-ink)}
+#panel .ev-ql{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;min-height:26px}
+#panel .ev-star{font-size:var(--fs-cap);font-weight:var(--fw-bold);color:var(--c-ember-text)}
+#panel .ev-star i{font-style:normal;color:#C79A00}
+#panel .ev-mo{margin:-9px -8px -9px auto;min-height:44px;padding:0 8px;border:0;background:transparent;color:var(--c-ocean);font-size:var(--fs-sub);font-weight:var(--fw-semi)}
+#panel .ev-c{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:42px;padding:9px 0;border:0;border-top:1px solid var(--c-line);background:transparent;text-align:left;font-size:var(--fs-body);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#panel .ev-c:first-child{border-top:0}
+#panel .ev-c i{flex:none;width:22px;height:22px;margin-top:0;border:2px solid #98A2B3;border-radius:7px;background:#fff center/16px no-repeat}
+#panel .ev-c[aria-pressed="true"] i{border-color:var(--c-ocean);background-color:var(--c-ocean);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+#panel .ev-c small{display:block;font-size:var(--fs-sub);line-height:1.45;color:var(--c-sub)}
+/* 평점: 같은 숫자는 늘 같은 자리(5칸 두 줄, 넓은 화면은 10칸 한 줄) */
+#panel .ev-sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
+#panel .ev-sc button{position:relative;display:grid;place-items:center;min-height:52px;padding:0;border:1.5px solid var(--c-line-2);border-radius:12px;background:var(--c-surface-2)}
+#panel .ev-sc b{font-size:20px;font-weight:var(--fw-bold);line-height:1}
+#panel .ev-sc small{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:var(--fs-micro);font-weight:var(--fw-semi);line-height:1.1;color:var(--c-sub)}
+#panel .ev-sc button:has(small) b{transform:translateY(-6px)}
+#panel .ev-sc button[aria-pressed="true"]{border-color:var(--c-ink);background:var(--c-ink);color:var(--c-ember)}
+#panel .ev-sc button[aria-pressed="true"] small{color:#fff}
+@media (hover:hover) and (pointer:fine){ #panel .ev-sc button:not([aria-pressed="true"]):hover{border-color:var(--c-ocean);background:var(--c-ocean-soft)} }
+@container ev (min-width:620px){ #panel .ev-sc{grid-template-columns:repeat(10,minmax(0,1fr))} }
+/* 비고(최고·최저점 사유) */
+#panel .ev-m{margin-top:10px;padding:12px;border-radius:12px;background:var(--c-surface-2)}
+#panel .ev-m[hidden]{display:none}
+#panel .ev-m.need{background:var(--c-ember-soft)}
+#panel .ev-m label{display:block;margin-bottom:var(--sp-2);font-size:var(--fs-sm);font-weight:var(--fw-bold)}
+#panel .ev-m label span{font-size:var(--fs-sub);font-weight:var(--fw-reg);color:var(--c-sub)}
+#panel .ev-hs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--sp-2)}
+#panel .ev-hs button{min-height:40px;padding:6px 12px;border:1px solid var(--c-line-2);border-radius:20px;background:#fff;text-align:left;font-size:var(--fs-sm);line-height:1.35;word-break:keep-all}
+#panel .ev-hs button[aria-pressed="true"]{border-color:var(--c-ocean);background:var(--c-ocean-soft);color:var(--c-ocean);font-weight:var(--fw-bold)}
+/* 종합 평가의견 · 마무리 */
+#panel .ev-fin{margin-top:var(--sp-5)}
+#panel .ev-fin .ev-hint{margin:4px 0 10px}
+#panel .ev-opr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:var(--sp-2) 0 var(--sp-4)}
+#panel .ev-opr span{font-size:var(--fs-sub);color:var(--c-sub)}
+#panel .ev-opr .btn{min-height:44px;font-size:var(--fs-sm)}
+#panel .ev-end{margin-bottom:10px;font-size:var(--fs-sm);line-height:1.55;color:var(--c-sub)}
+#panel .ev-fin > .btn{width:100%;min-height:54px}
+/* 아래에 따라다니는 합계 줄 — 70점 자리에 금 */
+#panel .ev-bar{position:sticky;bottom:calc(8px + var(--sab,0px));z-index:9;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;margin:var(--sp-3) 0 var(--sp-2);padding:10px 10px 10px 16px;border-radius:18px;background:var(--c-ink);color:#fff;box-shadow:var(--sh-2)}
+#panel .ev-bs{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-size:var(--fs-sub);color:#C9D2E3}
+#panel .ev-bs b{font-size:26px;font-weight:var(--fw-bold);line-height:1.15;color:#fff}
+#panel .ev-bs em{margin-left:6px;font-style:normal;font-weight:var(--fw-semi);overflow:hidden;text-overflow:ellipsis}
+#panel .ev-bs em.ok{color:#7CE0A9} #panel .ev-bs em.no{color:#FFB4AB}
+#panel .ev-tr{position:relative;display:block;height:6px;margin-top:5px;border-radius:3px;background:rgba(255,255,255,.2)}
+#panel .ev-tr i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--c-ember);transition:width .2s ease}
+#panel .ev-tr::after{content:"";position:absolute;left:70%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff}
+#panel .ev-bar .ev-nx{min-height:52px;padding:0 16px;border:0;border-radius:12px;background:var(--c-ember);color:var(--c-ink);font-size:var(--fs-body);font-weight:var(--fw-bold);white-space:nowrap}
+#panel .ev-bar .ev-nx:focus-visible{outline-color:#fff}
+@media (pointer:coarse){ #panel .ev.ev-ty .ev-bar{position:static} }
+@media (max-height:480px){ #panel .ev-nav{position:static} #panel .ev-cat,#panel .ev-q,#panel .ev-fin{scroll-margin-top:calc(var(--hdr,56px) + 12px)} #panel .ev-bar{padding:6px 8px 6px 14px} #panel .ev-bar .ev-nx{min-height:44px} }
+/* 결과 */
+#panel .ev-rs{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;background:var(--c-ink);border-color:var(--c-ink);color:#fff}
+#panel .ev-rn{font-size:var(--fs-h2);color:#C9D2E3}
+#panel .ev-rn b{margin-right:2px;font-size:52px;font-weight:var(--fw-bold);line-height:1.05;color:#fff}
+#panel .ev-rv{padding:8px 18px;border-radius:var(--rad-pill);font-size:20px;font-weight:var(--fw-bold)}
+#panel .ev-rs.ok .ev-rv{background:var(--c-ok-soft);color:var(--c-ok)}
+#panel .ev-rs.no .ev-rv{background:var(--c-danger-soft);color:#B42318}
+#panel .ev-rs .ev-tr{grid-column:1/-1;margin:14px 0 10px}
+#panel .ev-rs .ev-hint{grid-column:1/-1;color:#C9D2E3}
+#panel .ev-acts{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin:0 0 var(--sp-3)}
+#panel .ev-acts .btn.wide{grid-column:1/-1;min-height:54px;font-size:var(--fs-h2)}
+#panel .ev-keep{margin:0 4px var(--sp-4)}
+#panel .ev-tb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-top:1px solid var(--c-line);font-size:var(--fs-body);line-height:1.45;word-break:keep-all}
+#panel .ev-tb li b{font-weight:var(--fw-bold);white-space:nowrap}
+#panel .ev-tb li small{grid-column:1/-1;font-size:var(--fs-sub);color:var(--c-sub);overflow-wrap:anywhere}
+#panel .ev-tb li.h{margin-top:var(--sp-3);padding:8px 12px;border:0;border-radius:10px;background:var(--c-ocean-soft);font-weight:var(--fw-bold)}
+#panel .ev-tb li.h + li{border-top:0}
+#panel .ev-optx{margin-top:var(--sp-2);font-size:var(--fs-body);line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+#panel .ev-pv{display:grid;gap:10px;margin-top:10px}
+#panel .ev-pv button{display:block;width:100%;padding:0;border:1px solid var(--c-line-2);border-radius:8px;background:#fff;overflow:hidden}
+#panel .ev-pv canvas{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){ #panel .ev-q.hit,#panel .ev-fin.hit{animation:none;box-shadow:0 0 0 4px rgba(253,208,0,.85)} #panel .ev-tr i{transition:none} }
+html.field #panel .ev-tr i{transition:none}
+</style>
 <style id="v289-kshare">
 .shotov{position:fixed;inset:0;z-index:2147483200;display:flex;flex-direction:column;background:#0B1B3F;color:#fff}
 .shotov[hidden]{display:none}
@@ -3213,7 +3375,7 @@ html.ui-g2:not(.field) #panel .board .done-card b{background:linear-gradient(100
 /* V281: PC 전용 커서 — 기본은 남색 화살표, 누를 수 있는 곳은 노란 화살표. 글자 입력칸은 기본 I자 그대로. 화살표 끝(4,3)이 노란 점빛 중심 */
 @media (hover:hover) and (pointer:fine){
   html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23FDD000%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22%230B1B3F%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3,auto}
-  a[href],button:not(:disabled),[role="button"],[role="tab"],[role="link"],summary,label[for],select,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="submit"],input[type="button"],[data-q],[data-hub],[data-go],.chip,.ico,.hs-a,.gbb-t,.ai-jump,#st0Ch,#st0 .sig,#st0 .ver,#st0Gb{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23FDD000%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22%23FDD000%22%20stroke%3D%22%230B1B3F%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3,pointer!important}
+  a[href],button:not(:disabled),[role="button"],[role="tab"],[role="link"],summary,label[for],select,input[type="checkbox"],input[type="radio"],input[type="range"],input[type="submit"],input[type="button"],[data-q],[data-hub],[data-go],.chip,.ico,.hs-a,.gbb-t,.ai-jump,#st0Ch,#st0 .sig,#st0 .ver,#st0Gb,#st0Ev{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23FDD000%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22%23FDD000%22%20stroke%3D%22%230B1B3F%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3,pointer!important}
   input:not([type]),input[type="text"],input[type="search"],input[type="password"],input[type="number"],input[type="email"],input[type="tel"],input[type="url"],textarea,[contenteditable="true"]{cursor:text!important}
   #quick.g2mqq .mqv{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22none%22%20stroke%3D%22%23FDD000%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M4%203%20L4%2022%20L9%2017.5%20L12.5%2025%20L16%2023.4%20L12.6%2016%20L19.5%2016%20Z%22%20fill%3D%22%230B1B3F%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 4 3,grab}
   #quick.g2mqq.mqdrag .mqv{cursor:grabbing}
@@ -3371,14 +3533,14 @@ html.st0-out #st0 .ch{transform:scale(1.12);transition:transform .45s cubic-bezi
   <div class="ver">Ver. BETA</div>
   <img class="sig" id="st0Sig" alt="" width="356" height="90" draggable="false">
   <button type="button" class="ch" id="st0Ch" aria-label="SACHIL:47 들어가기"><span class="pad" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i></span><span class="bd"><img src="img/ai-agent-full.webp" alt="" width="369" height="720" draggable="false" fetchpriority="high"></span></button>
-  <button type="button" class="gbb" id="st0Gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>방명록</button>
+  <div class="gbs"><button type="button" class="gbb" id="st0Gb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>방명록</button><button type="button" class="gbb" id="st0Ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5H5.5v16h13v-16H16"/><path d="M8.5 3h7v3.5h-7z"/><path d="M8.8 13.6l2.3 2.3 4.2-4.6"/></svg>평가관</button></div>
 </div>
 <script>
 /* V271: 앱을 첫 화면(#hub)으로 열면 캐릭터 무대를 먼저 보임(다른 화면으로 바로 들어온 링크·알림은 생략). 47 그리기 인트로는 이때 건너뜀 */
 (function(){ var h=location.hash, root=document.documentElement;
   if(h&&h!=='#'&&h!=='#hub') return;
   /* V293: 하루 한 번만 — 같은 날 다시 열면 바로 첫 화면(47 그리기 인트로도 건너뜀) */
-  try{ var day=new Date().toLocaleDateString('sv'); if(localStorage.getItem('sachil_st0_day')===day){ sessionStorage.setItem('sachil_intro','1'); var s0=document.getElementById('st0'); if(s0) s0.remove(); return; } localStorage.setItem('sachil_st0_day',day); }catch(e){}
+  try{ var day=new Date().toLocaleDateString('sv')+' v294';   /* V294: 새 '평가관' 버튼이 바로 보이게, 이 버전을 처음 여는 날은 한 번 더 */ if(localStorage.getItem('sachil_st0_day')===day){ sessionStorage.setItem('sachil_intro','1'); var s0=document.getElementById('st0'); if(s0) s0.remove(); return; } localStorage.setItem('sachil_st0_day',day); }catch(e){}
   root.classList.add('st0'); try{ sessionStorage.setItem('sachil_intro','1'); }catch(e){}
   var st=document.getElementById('st0'), ch=document.getElementById('st0Ch'), done=false;
   var fill=function(){ var m=document.querySelector('.brand .mark-img'), s=document.getElementById('st0Sig'); if(m&&s&&!s.src) s.src=m.src; };
@@ -3386,10 +3548,12 @@ html.st0-out #st0 .ch{transform:scale(1.12);transition:transform .45s cubic-bezi
   var go=function(e){ if(done) return; done=true;
     if(e&&e.clientX!=null&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ var r=document.createElement('i'); r.className='rp'; r.style.left=e.clientX+'px'; r.style.top=e.clientY+'px'; st.appendChild(r); }
     root.classList.add('st0-out'); setTimeout(function(){ root.classList.remove('st0','st0-out'); if(st.parentNode) st.parentNode.removeChild(st); document.removeEventListener('keydown',key,true); },460); };
-  var key=function(e){ var gb=document.getElementById('st0Gb'); if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ if(e.target!==ch&&e.target!==gb){ e.preventDefault(); e.stopPropagation(); go(); } } else if(e.key==='Tab'){ e.preventDefault(); (document.activeElement===ch?gb:ch).focus(); } };
+  var bs=[ch,document.getElementById('st0Gb'),document.getElementById('st0Ev')];
+  var key=function(e){ if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ if(bs.indexOf(e.target)<0){ e.preventDefault(); e.stopPropagation(); go(); } } else if(e.key==='Tab'){ e.preventDefault(); var i=bs.indexOf(document.activeElement); bs[e.shiftKey?(i>0?i-1:bs.length-1):(i+1)%bs.length].focus(); } };
   ch.addEventListener('click',go); document.addEventListener('keydown',key,true);
   st.querySelectorAll('.sig,.ver').forEach(function(x){ x.addEventListener('click',go); });   /* V274: 시그니처·Ver. BETA를 눌러도 첫 화면으로 */
-  document.getElementById('st0Gb').addEventListener('click',function(e){ location.hash='#guest'; go(e); });
+  bs[1].addEventListener('click',function(e){ location.hash='#guest'; go(e); });
+  bs[2].addEventListener('click',function(e){ location.hash='#ev-first'; go(e); });   /* V294: 평가관 → 선착대장 실기 평가 */
   if(matchMedia('(hover: hover) and (pointer: fine)').matches){ var raf=0; st.addEventListener('pointermove',function(e){ if(raf) return; raf=requestAnimationFrame(function(){ raf=0; var x=e.clientX/innerWidth-.5, y=e.clientY/innerHeight-.5; ch.style.setProperty('--ty',(x*18).toFixed(1)+'deg'); ch.style.setProperty('--tx',(-y*8).toFixed(1)+'deg'); }); }); }
 })();
 </script>
@@ -4371,7 +4535,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v293</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v294</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -4391,7 +4555,7 @@ footer b{color:var(--muted);font-weight:600}
   <button type="button" class="grip" id="sheetGrip" aria-label="메뉴 크게 보기(위로 끌기)" aria-expanded="false"><i aria-hidden="true"></i></button>
   <header><h2 id="sheetTitle"><i class="sg sg-MENU" role="img" aria-label="메뉴"></i></h2><button type="button" class="close" id="sheetClose" aria-label="닫기">×</button></header>
   <div class="sheet-grid" id="sheetGrid"></div>
-  <div class="foot"><span id="sheetFoot">자료 14개 섹션</span><button type="button" class="inst-menu" id="instMenu" hidden>앱 설치</button><a href="#login" id="profLink">교수 로그인</a></div>
+  <div class="foot"><span id="sheetFoot">자료 12개 섹션</span><button type="button" class="inst-menu" id="instMenu" hidden>앱 설치</button><a href="#login" id="profLink">교수 로그인</a></div>
 </section>
 
 <div class="report" id="report" role="dialog" aria-modal="true" aria-labelledby="repTitle" hidden>
@@ -5336,8 +5500,8 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
 (function(){
   // ---------- 데이터 ----------
   const SECTIONS = [
-    {slug:'ictc-schedule', ab:'일정', title:'ICTC 교육일정', desc:'지휘역량강화센터 과정별 교육 일정과 기수 안내', kw:'교육 일정 기수 과정 입교 시간표 캘린더 주차'},
-    {slug:'ictc-eval',     ab:'평가', title:'ICTC 평가일정', desc:'실기평가·재평가 일정과 결과 안내, 이의신청 기간', kw:'평가 실기 재평가 결과 이의신청 점수 판정 평가표'},
+    {slug:'ictc-dash',     ab:'현황', title:'ICTC 대시보드', desc:'교육일정·평가일정을 한곳에서 — 준비중', kw:'교육 일정 교육일정 기수 과정 입교 시간표 캘린더 주차 평가 평가일정 실기 재평가 결과 이의신청', local:true},   /* V294: 교육일정 + 평가일정 */
+    {slug:'ictc-judge',    ab:'평가', title:'ICTC 평가관 전용', desc:'선착대장·지휘대장 실기 평가표 채점', kw:'평가관 채점 실기 실기평가 평가표 점수 배점 판정 합격 선착대장 지휘대장', local:true},
     {slug:'faq',           ab:'Q&A', title:'주요 질의응답', desc:'교육생이 자주 묻는 질문과 교관 답변', kw:'질문 답변 FAQ 문의'},
     {slug:'law',           ab:'법령', title:'관련법령', desc:'소방기본법·재난안전법 등 현장지휘와 관련된 조문', kw:'법령 조문 소방기본법 재난 및 안전관리 기본법 시행령 시행규칙 규정 강제처분 피난명령 소방활동구역'},
     {slug:'sop',           ab:'SOP', title:'SOP-현장지휘론', desc:'표준작전절차와 현장지휘 이론, 지휘권 이양 절차', kw:'SOP 표준작전절차 현장지휘 지휘권 이양 인수 도착보고 상황판단 전술 지휘위치'},
@@ -5381,11 +5545,10 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     {sec:'mci', type:'절차', title:'현장 응급의료소 설치 위치', hint:'작성 예정'},
     {sec:'drone', type:'절차', title:'드론 운용 절차와 영상 공유', hint:'작성 예정'},
     {sec:'cases', type:'사례', title:'공장·창고 화재 사례 복기 (샌드위치패널)', hint:'작성 예정'},
-    {sec:'faq', type:'Q&A', title:'실기평가 이의신청은 언제까지 가능한가', hint:'작성 예정'},
-    {sec:'ictc-eval', type:'안내', title:'실기평가표 항목과 배점', hint:'작성 예정'}
+    {sec:'faq', type:'Q&A', title:'실기평가 이의신청은 언제까지 가능한가', hint:'작성 예정'}
   ];
   const AS = (typeof ICTC_ASSETS==='object' && ICTC_ASSETS) || {sections:[]};
-  { const ORD=['ictc-schedule','ictc-eval','faq','law','sop','ersp','rit','water','safety','mci','drone','cases'];   // V154: 그림은 처음 12개 순서대로 — 섹션이 늘어도 이름으로 맞춘다
+  { const ORD=['ictc-dash','ictc-judge','faq','law','sop','ersp','rit','water','safety','mci','drone','cases'];   // V154: 그림은 처음 12개 순서대로 — 섹션이 늘어도 이름으로 맞춘다
     SECTIONS.forEach(s=>{ const i=ORD.indexOf(s.slug); s.icon = i>=0 ? (AS.sections[i]||'') : ''; }); }
   { const svg=b=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+b+'</svg>');
     const hz=SECTIONS.find(x=>x.slug==='hazmat'), fo=SECTIONS.find(x=>x.slug==='fobj');
@@ -5393,8 +5556,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V293', SRV_VER='15.70';
+  const APP_VER='V294', SRV_VER='15.71';
   const UPDATES=[
+    {v:'V294', d:'2026-12-25', t:['’ICTC 평가관 전용’ 메뉴 추가: 선착대장 실기 평가표(13개 지표·100점)를 휴대폰에서 눌러 채점합니다. 합계가 바로 계산되고 70점 이상이면 합격으로 알려 줍니다','최고·최저점 사유와 종합 평가의견을 적고, 평가표를 PDF로 저장·공유할 수 있습니다(채점 내용은 그 기기에만 저장)','첫 페이지(시작 화면)에 ’평가관’ 버튼 추가 — 누르면 선착대장 평가로 바로 들어갑니다','메뉴의 ICTC 교육일정·ICTC 평가일정을 ’ICTC 대시보드’ 하나로 합쳤습니다(준비중)']},
     {v:'V293', d:'2026-12-10', t:['시작 캐릭터 화면은 하루 한 번만 나옵니다(같은 날 다시 열면 바로 첫 화면)','방명록 바를 ×로 닫으면 그날은 다시 뜨지 않습니다','’앱 설치’ 안내가 시작 화면 위에 겹쳐 뜨던 문제 고침(들어온 뒤 잠시 지나서 한 번만)']},
     {v:'V292', d:'2026-12-10', t:['모든 버튼에 ’눌림 효과’ 추가: 누르는 순간 버튼이 살짝 들어가고, 누른 자리에서 물결이 퍼지며, 손을 떼면 톡 튀어 돌아옵니다','켜기/끄기처럼 상태가 바뀌는 버튼은 한 번 더 ’톡’ 커지고, 안드로이드에서는 짧게 진동합니다','현장 모드에서는 움직임 없이 버튼이 한 번 어두워지는 것으로만 알려 줍니다(스크롤할 때는 효과가 나오지 않음)']},
     {v:'V291', d:'2026-12-05', t:['카톡에서 공유 카드를 눌렀을 때 그림이 안 열리던 문제 고침(카카오가 http 주소로 준 그림도 열리게)']},
@@ -5993,7 +6157,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
 
   // ---------- 메뉴 시트 (12개 섹션) ----------
   const sheetGrid=$('#sheetGrid');
-  const SHEET_SEP={'ictc-schedule':'교육 · 법령', sop:'현장 대응', signature:'SACHIL'};   // V154: 위(일정·평가·질의응답·법령) / 가운데(현장 자료) / 아래(시그니처·방재실·업데이트) 구분선
+  const SHEET_SEP={'ictc-dash':'교육 · 법령', sop:'현장 대응', signature:'SACHIL'};   // V154: 위(일정·평가·질의응답·법령) / 가운데(현장 자료) / 아래(시그니처·방재실·업데이트) 구분선
   SECTIONS.forEach(s=>{
     if(SHEET_SEP[s.slug]){ const d=document.createElement('div'); d.className='sheet-sep pg-sec'; d.setAttribute('role','separator'); d.innerHTML=`<span>${esc(SHEET_SEP[s.slug])}</span>`; sheetGrid.appendChild(d); }
     const g=document.createElement('a'); g.href='#'+s.slug; g.dataset.slug=s.slug;
@@ -6008,8 +6172,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   { const hd=sheet.querySelector(':scope > header'), f=$('#sheetFoot'); if(hd&&window.pgHead){ const t=f?f.textContent:''; if(f) f.remove(); hd.outerHTML=pgHead({g:'MENU', tHtml:'<i class="sg sg-MENU" role="img" aria-label="메뉴"></i>', s:t, sid:'sheetFoot', s1:true, id:'sheetTitle', cls:'is-compact sheet-hd', act:'<div class="uigen" role="group" aria-label="화면 버전"><button type="button" data-ug="1" aria-pressed="false" title="G1 — 기본 화면(평면 아이콘, 배경 그림 없음)">G1</button><button type="button" data-ug="2" aria-pressed="false" title="G2 — 입체 화면(3D 글자·아이콘, 장면)">G2</button></div><button type="button" class="close" id="sheetClose" aria-label="닫기">×</button>'}); } }
   /* V255: UI gen1 ↔ gen2 — 섹션·AI 프로필·상태 아이콘은 그림 주소를 바꿔 끼우고(gen1 원래 그림은 보관), 기호(디브리핑·CP·소화전)는 두 벌을 넣어 CSS로 보이기 */
   const G3=k=>'img/3d/'+k+'.webp';
-  const G3_SEC=new Set(['ictc-schedule','ictc-eval','faq','law','sop','ersp','rit','water','safety','mci','drone','cases','hazmat','fobj','updates']);
-  SECTIONS.forEach(s=>{ s.icon1=s.icon; s.icon2=G3_SEC.has(s.slug)?G3(s.slug):s.icon==='icons/icon-96.png'?G3('47'):s.icon; });
+  const G3_IMG={'ictc-dash':'ictc-schedule','ictc-judge':'ictc-eval'};   // V294: 합친 메뉴도 입체 그림은 그대로 쓴다
+  const G3_SEC=new Set(['ictc-dash','ictc-judge','faq','law','sop','ersp','rit','water','safety','mci','drone','cases','hazmat','fobj','updates']);
+  SECTIONS.forEach(s=>{ s.icon1=s.icon; s.icon2=G3_SEC.has(s.slug)?G3(G3_IMG[s.slug]||s.slug):s.icon==='icons/icon-96.png'?G3('47'):s.icon; });
   const G3_AS={avatar:[AS.avatar,G3('ai-agent')], icAnon:[AS.icAnon,G3('icAnon')], icOffline:[AS.icOffline,G3('icOffline')], icBroken:[AS.icBroken,G3('icBroken')]};
   function uiGen(g,quiet){ g=g==='1'?'1':'2'; const two=g==='2';
     document.documentElement.classList.toggle('ui-g2',two); try{ localStorage.setItem('sachil_ui_gen',g); }catch(_){ }
@@ -6084,8 +6249,8 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && ae.type!=='checkbox' && String(ae.value||'').trim()) return true;
     return false;
   }
-  const NOSWIPE='input,textarea,select,[contenteditable],.pdfv,.lightbox,.report,.atts,video,canvas,.jump,.jgrid,#timerBar,.quick,.mapov,.bjov,.toast,.psheet,.pedit';
-  const NOSWIPE_TOUCH='select,[contenteditable],.pdfv,.lightbox,.report,.atts,video,canvas,.jump,.jgrid,#timerBar,.quick,.mapov,.bjov,.toast,.psheet,.pedit';   // 체크리스트 상단 고정 카드에서는 넘기지 않음(아래 항목에서는 넘김)
+  const NOSWIPE='input,textarea,select,[contenteditable],.pdfv,.lightbox,.report,.atts,video,canvas,.jump,.jgrid,#timerBar,.quick,.mapov,.bjov,.toast,.psheet,.pedit,.ev';
+  const NOSWIPE_TOUCH='select,[contenteditable],.pdfv,.lightbox,.report,.atts,video,canvas,.jump,.jgrid,#timerBar,.quick,.mapov,.bjov,.toast,.psheet,.pedit,.ev';   // 체크리스트 상단 고정 카드에서는 넘기지 않음(아래 항목에서는 넘김)
   // 마우스는 링크·버튼에서 시작하면 클릭/끌기와 겹치므로 제외. 글자 위에서 시작하면 글자 선택으로 본다.
   const NOSWIPE_MOUSE=NOSWIPE+',a,button,label,summary,img,.tabbar,.top';
   function onText(el,x,y){
@@ -6186,7 +6351,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   { const hdr=document.querySelector('.top'); const sync=()=>{ if(hdr) document.documentElement.style.setProperty('--hdr',Math.round(hdr.getBoundingClientRect().height)+'px'); };
     sync(); if(window.ResizeObserver&&hdr) new ResizeObserver(sync).observe(hdr); window.addEventListener('resize',sync); }
   function rootScrollTo(top,smooth){ const o={top:top,behavior:smooth?'smooth':'auto'}; const r=scrollRoot(); if(r) r.scrollTo(o); else window.scrollTo(o); }
+  const routeNow=r=>r==='ictc-schedule'||r==='ictc-eval'?'ictc-dash':r;   // V294: 합친 메뉴의 옛 주소(저장해 둔 링크)도 새 화면으로
   function go(route, query){
+    route=routeNow(route);
     if(query!==undefined){ state.query=query; try{ sessionStorage.setItem('sachil_lastq',String(query||'').slice(0,200)); }catch(_){ } }
     // 화면 이동은 방문 기록을 쌓지 않고 바꿔 끼운다(V60). 갤럭시 '<'(뒤로)는 아래 뒤로가기 처리가 맡는다 —
     // 열린 창 닫기 → 위로 스크롤 → 첫 화면 → '종료하려면 다시 누르세요'(인스타그램 방식)
@@ -6195,13 +6362,13 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     state.route=route; closeSheet(); render();
   }
   function routeFromHash(){
-    const h=(location.hash||'#hub').slice(1);
+    const h=routeNow((location.hash||'#hub').slice(1));
     if(h==='ai'||h==='chat-bot'){ chat.room='bot'; return 'ai'; }
     if(h==='hub') return 'hub';
     if(h==='debrief'){ chat.room=null; return 'debrief'; }
     if(h==='chat'||h.startsWith('chat-')){ chat.room = h.startsWith('chat-') ? h.slice(5) : null; return 'chat'; }
     if(h==='board'||h==='login'||h==='log') return h;
-    if(SECTIONS.some(s=>s.slug===h)) return h;
+    if(SECTIONS.some(s=>s.slug===h)||h==='ev-first'||h==='ev-cmd') return h;   // V294: 선착대장·지휘대장 평가관
     return 'search';
   }
   window.addEventListener('hashchange',()=>{ if(skipHash) return; state.route=routeFromHash(); closeSheet(); render(); });
@@ -6238,6 +6405,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(!$('#report').hidden){ closeReport(true); return true; }
     if(sheet.classList.contains('open')){ closeSheet(); return true; }
     const jg=document.getElementById('jgrid'); if(jg&&!jg.hidden){ const b=document.getElementById('jumpAll'); if(b) b.click(); return true; }
+    if(evClose()) return true;   // V294: 채점·결과 화면 → 평가 목록
     const sc=scrolledAway(); if(sc){ sc(); return true; }
     if(state.route!=='hub'){ go('hub'); rootScrollTo(0); return true; }
     return false;
@@ -6291,7 +6459,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     document.documentElement.classList.remove('boot-nosearch','boot-hub','boot-chat');   // V168: 미리 숨김 해제(이제 body 클래스가 대신)
     document.body.classList.toggle('home', r==='search' && !state.query.trim());
     document.body.classList.toggle('chatview', r==='ai' || ROOMS_R.includes(r)); document.body.classList.toggle('r-debrief', r==='debrief'); document.body.dataset.r=r;   /* V262: 화면별 머리 띠 장면(gen2) */ if(window.__g2nav) window.__g2nav(r);   /* V264: 탭 전환·카드 등장 효과 */
-    document.body.classList.toggle('hubview', r==='hub');
+    document.body.classList.toggle('hubview', r==='hub'); document.body.classList.remove('evscore');   // V294: 채점 화면이면 renderEval이 다시 붙인다
     if(r==='search'){ const qi=$('#q'); if(qi&&document.activeElement!==qi&&qi.value!==state.query){ qi.value=state.query; qi.closest('.search')&&qi.closest('.search').classList.toggle('has-text',!!qi.value); } }   // V184: 어느 길로 돌아와도 입력칸 = 보이는 결과
     if(r==='search' && focusSearchAfter){ focusSearchAfter=false; const qi=$('#q'); if(qi){ qi.focus(); qi.select(); } }
     document.querySelectorAll('#sheetGrid a').forEach(a=>{ if(a.dataset.slug===r) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
@@ -6305,6 +6473,8 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     else if(r==='chat') renderChat(panel,'net');
     else if(r==='debrief') renderChat(panel,'deb');
     else if(r==='login') renderProf(panel);
+    else if(r==='ev-first') renderEval(panel);
+    else if(r==='ev-cmd') renderEvCmd(panel);
     else renderPrep(panel, SECTIONS.find(s=>s.slug===r));
   }
 
@@ -6646,6 +6816,8 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(s.slug==='visits'){ renderVisits(panel,s); return; }
     if(s.slug==='bangjae'){ renderProf(panel); return; }   // 주소로 바로 열면 화면에(보통은 메뉴에서 떠 있는 창으로)
     if(s.slug==='lab'){ renderLab(panel,s); return; }
+    if(s.slug==='ictc-dash'){ renderDash(panel,s); return; }
+    if(s.slug==='ictc-judge'){ renderJudge(panel,s); return; }
     if(s.slug==='signature'){ renderSignature(panel,s); return; }   // 앱 안에 든 기록(서버 자료 폴더와 무관)
     if(SRV.on || SRV.libStatic){ renderLibSection(panel,s); return; }   // 정적 목록(lib/index.json)이 없으면 기존 안내 화면 유지
     const docs=DOCS.filter(d=>d.sec===s.slug);
@@ -6660,6 +6832,266 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
           <a class="btn ghost" href="#board">체크리스트 열기</a>
         </div>
       </div>`); secNavSync(panel);
+  }
+
+  // ---------- V294: ICTC 평가관 전용 · ICTC 대시보드 ----------
+  // 선착대장 실기 평가 — '선착대장 자격인증 실기 평가표'(행동지표 13개 · 100점)와 '표준해설서'(세부지표) 문구 그대로. 합계 70점 이상이면 합격.
+  // 채점 내용은 이 기기에만 저장한다(서버로 보내지 않음). 응시자는 이름 없이 응시번호로만 구분한다.
+  const EV_PASS=70, EV_KEY='sachil_ev_first', EV_CUR='sachil_ev_cur';
+  // k: 저장용 이름표(기록과 이어지므로 바꾸지 말 것) · t: 행동지표 · max: 배점 · star: 주요행동지표 · d: 세부지표 [문구, 작은 글씨] · p: 평가표에 찍을 줄 나눔
+  const EV_SHEET=[
+    {k:'a', t:'출동중 상황관리', s:'출동중', p:['출동중','상황관리'], q:[
+      {k:'a1', t:'출동중 정보수집 및 전파', max:7, d:[['상황실, 지령서 등 정보수집'],['구조대상자 및 위험요인 등 중요정보 전파']]}]},
+    {k:'b', t:'지휘권 확립', s:'지휘권', p:['지휘권 확립'], q:[
+      {k:'b1', t:'지휘권 선언', max:5, d:[['도착 즉시 지휘권 선언']]},
+      {k:'b2', t:'최초 상황평가 및 보고', max:10, star:1, d:[['화재현장주요요소 활용 상황평가'],['방면지정(예시: A·B·C·D)'],['지휘형태(고정, 이동, 전진)']]},
+      {k:'b3', t:'상황평가에 따른 전략 결정', max:5, d:[['전략 결정(공격, 방어, 병행)'],['상황변화에 따른 전략, 전술의 적절한 전환']]}]},
+    {k:'c', t:'대응활동', s:'대응활동', p:['대응활동'], q:[
+      {k:'c1', t:'전술 우선순위 관리 및 대응', max:10, star:1, d:[['전술 우선순위에 따른 대응','대원안전-인명구조-재산보호-사고안정화-환경보호']]},
+      {k:'c2', t:'소방력 배치 및 급수체계 운영', max:7, d:[['우선대응구역(발화층, 직상층) 소방력 배치'],['소방력 배치 3단계','위험구역-직전대기-자원대기소'],['대기단계 운영(1·2단계)'],['1선 펌프, 중요탱크 지정'],['소방용수 점령 및 급수체계 확립']]},
+      {k:'c3', t:'출동대 임무 지시 및 진행상황 관리', max:10, star:1, d:[['RECEO 기준 구체적 임무지시(조정)','생명보호-외부확대방지-내부확대방지-화재진압-점검·조사'],['출동대 대응활동 유효성 평가 및 조정']]},
+      {k:'c4', t:'추가 자원(소방력·유관기관) 요청', max:5, d:[['추가소방력·유관기관 지원요청 및 활용'],['필요 시 대응단계 발령 및 통제단 가동 건의']]},
+      {k:'c5', t:'위험성 평가 및 조치', max:7, d:[['지속적인 위험성 평가(내부, 외부) 및 대응'],['진입 금지 명령권 확행']]},
+      {k:'c6', t:'인명구조 적절성 및 대원 안전관리', max:10, star:1, d:[['구조대상자 정보 공유 및 전파'],['대원 비상탈출로 확보 및 RIT 운영'],['대원 안전 및 긴급탈출절차 준수']]}]},
+    {k:'d', t:'의사소통, 지휘권 이양', s:'의사소통', p:['의사소통,','지휘권 이양'], q:[
+      {k:'d1', t:'효율적 의사 소통 및 무전통제', max:7, d:[['무선교신원칙(간결, 명확 등) 및 절차 준수','호출-응답-송신-복창'],['무전 통제 및 불능시 조치'],['우선순위보고 조치']]},
+      {k:'d2', t:'지휘권 이양', max:7, d:[['지휘권 이양 절차 준수','구조대상자, 화재상황, 대응 활동 및 추가 소방력 현황, 위험요소 등']]}]},
+    {k:'e', t:'질의응답', s:'질의응답', p:['질의응답'], q:[
+      {k:'e1', t:'평가 전반에 관한 사항', max:10, d:[['지휘통제절차 등 평가 전반 질의']]}]}
+  ];
+  const EV_Q=EV_SHEET.flatMap(c=>c.q), EV_N=EV_Q.length, evQ=k=>EV_Q.find(q=>q.k===k), evMax=c=>c.q.reduce((n,q)=>n+q.max,0);
+  const evIcon=()=>{ const s=SECTIONS.find(x=>x.slug==='ictc-judge'); return s?s.icon:''; };
+
+  // 저장: 늘 '읽고 → 고치고 → 쓰기'. 저장이 막힌 브라우저면 이 화면이 열려 있는 동안만 들고 있고 그렇다고 알린다
+  // 같은 평가를 두 창(홈 화면 앱·새 탭)에서 열어도 옛 내용으로 덮어쓰지 않는다: 다른 창에서 바뀌면 다시 그리고(evSync), 그래도 어긋난 채로 쓰려 하면 쓰지 않고 새 내용을 불러온다(evPut)
+  let evMem=null, evDirty=null, evT=null, evRec=null, evSeen=''; const evY={};
+  function evRead(){ if(evMem) return evMem; let j=null; try{ j=JSON.parse(localStorage.getItem(EV_KEY)||'null'); }catch(_){ }
+    return j&&Array.isArray(j.list)?j:{v:1,who:'',list:[]}; }
+  function evWrite(fn){ const d=evRead(); fn(d); try{ localStorage.setItem(EV_KEY,JSON.stringify(d)); evMem=null; }catch(_){ evMem=d; }
+    document.querySelectorAll('#panel .ev-warn').forEach(x=>{ x.hidden=!evMem; }); }
+  function evPut(r){ if(evDirty===r){ evDirty=null; clearTimeout(evT); } let late=false;
+    evWrite(d=>{ const i=d.list.findIndex(x=>x.id===r.id); if(i>=0&&d.list[i].u!==r.u){ late=true; return; } r.u=Date.now(); if(i<0) d.list.push(r); else d.list[i]=r; });
+    if(late){ toast('다른 창에서 고친 내용을 불러왔어요. 방금 것은 다시 눌러 주세요'); evRedraw(); } return !late; }
+  const evLater=r=>{ evDirty=r; clearTimeout(evT); evT=setTimeout(evFlush,250); };   // 글 쓰는 동안은 잠깐 모아서
+  function evFlush(){ if(evDirty) evPut(evDirty); }
+  const evSig=l=>l.map(r=>r.id+r.u).join();
+  function evRedraw(){ if(state.route!=='ev-first') return; const s=scrollRoot(), y=s?s.scrollTop:window.scrollY; render(); rootScrollTo(y); }
+  function evSync(){ if(state.route!=='ev-first'||evMem) return; const l=evRead().list, n=l.find(x=>x.id===evCurId); if(evCurId?!(n&&evRec&&n.u===evRec.u):evSig(l)!==evSeen) evRedraw(); }
+  window.addEventListener('pagehide',evFlush); window.addEventListener('pageshow',evSync); window.addEventListener('storage',e=>{ if(!e.key||e.key===EV_KEY) evSync(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') evFlush(); else evSync(); });
+  // 보고 있는 평가: 새로고침하면 그 자리로, 앱을 새로 열면 목록부터
+  let evCurId=(()=>{ try{ return sessionStorage.getItem(EV_CUR)||''; }catch(_){ return ''; } })();
+  const evCur=id=>{ evCurId=id||''; try{ if(id) sessionStorage.setItem(EV_CUR,id); else sessionStorage.removeItem(EV_CUR); }catch(_){ } };
+
+  const evSum=r=>EV_Q.reduce((n,q)=>n+(r.s[q.k]||0),0), evCnt=r=>EV_Q.filter(q=>r.s[q.k]).length, evPass=r=>evSum(r)>=EV_PASS;
+  const evKind=(q,v)=>v===q.max?'max':v===1?'min':'';   // 최고점·최저점은 사유를 적는다(평가표 비고 칸)
+  const evNeed=r=>EV_Q.filter(q=>evKind(q,r.s[q.k])&&!String(r.m[q.k]||'').trim());
+  const evToday=()=>new Date().toLocaleDateString('sv'), evDay=d=>String(d||'').replace(/-/g,'.');
+  const evWarn=()=>`<p class="ev-warn" role="alert"${evMem?'':' hidden'}>이 브라우저에는 저장되지 않아요. 화면을 닫으면 채점이 사라지니 다른 브라우저로 열어 주세요.</p>`;
+  const EV_KAKAO=/KAKAOTALK/i.test(navigator.userAgent), EV_INAPP=EV_KAKAO||(!window.SachilNative&&/NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp|; wv\)/i.test(navigator.userAgent));   // 카카오톡 등 앱 속 브라우저(SACHIL:47 안드로이드 앱은 빼고): 파일 저장이 안 되기도 하고, 기록이 크롬·사파리와 이어지지 않는다
+  const evIa=()=>EV_INAPP?`<div class="ev-box ev-ia"><p>${EV_KAKAO?'카카오톡 안에서 열렸어요. 여기서는 평가표가 저장되지 않을 수 있으니, 채점하기 전에 크롬이나 사파리로 열어 주세요.':'다른 앱 안에서 열렸어요. 여기서는 평가표가 저장되지 않을 수 있으니, 채점하기 전에 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.'}</p>${EV_KAKAO?'<button type="button" class="btn" data-ev-ext>브라우저로 열기</button>':''}</div>`:'';
+  const evTrack=n=>`<span class="ev-tr" aria-hidden="true"><i style="width:${n}%"></i></span>`;
+  function evNextNo(list){   // 오늘 마지막 응시번호 다음 번호(이미 있으면 그다음)
+    const day=list.filter(r=>r.d===evToday()), l=day.slice().sort((a,b)=>b.t-a.t)[0]; let n=l?l.n:'';
+    for(let i=0;i<200;i++){ const m=String(n).match(/^(.*?)(\d{1,12})(\D*)$/); if(!m) return ''; n=m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]; if(!day.some(r=>r.n===n)) return n; }
+    return ''; }
+  const evSame=(d,n,w,id)=>evRead().list.find(x=>x.id!==id&&x.d===d&&x.n===n&&(x.w||'')===w);   // 같은 날짜·응시번호·평가관 = 같은 평가(한 기기를 같이 써도 평가관이 다르면 따로)
+  const evFields=(id,n,d,w)=>`<div class="ev-f3"><label for="${id}No">응시번호<input id="${id}No" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(n)}"></label><label for="${id}Dt">응시일자<input id="${id}Dt" type="date" value="${esc(d)}"></label><label for="${id}Wh">평가관<input id="${id}Wh" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="성명" value="${esc(w)}"></label></div>`;
+  const evTop=(r,edit)=>`<div class="ev-top"><button type="button" class="pg-back" data-ev-act="back" aria-label="평가 목록으로">‹</button><div class="ev-tt"><h2>응시번호 ${esc(r.n)}</h2><p>선착대장 · ${evDay(r.d)}${r.w?` · ${esc(r.w)}`:''}</p></div>${edit?'<button type="button" class="ev-ed" data-ev-act="info" aria-expanded="false">고치기</button>':''}</div>`;
+
+  function evOpen(id){ evCur(id); render(); rootScrollTo(evY[id]||0); }
+  function evClose(){ if(state.route!=='ev-first'||!evCurId) return false; evFlush(); const s=scrollRoot(); evY[evCurId]=s?s.scrollTop:window.scrollY; evCur(''); render(); rootScrollTo(0); return true; }   // 휴대폰 '뒤로'도 여기로: 채점 화면 → 평가 목록
+
+  function renderDash(panel,s){ panel.innerHTML=secShell(s,`<div class="card prep">${secHead(s)}<p class="ev-soon">-준비중-</p><p>교육일정과 평가일정을 이곳에 모아 보여 드릴 예정이에요.</p></div>`); secNavSync(panel); }
+  function renderJudge(panel,s){
+    const to=(r,t,d,b)=>`<a class="lab-go" href="#${r}"><span class="lab-tx"><b>${t}${b?` <em>${b}</em>`:''}</b><span>${d}</span></span><span class="lab-ar" aria-hidden="true">›</span></a>`;
+    panel.innerHTML=secShell(s,`<div class="card ev-hub">${secHead(s)}<div class="lab-gos">${to('ev-first','선착대장 평가관',`실기 평가표 채점 · ${EV_PASS}점 이상 합격`)}${to('ev-cmd','지휘대장 평가관','평가표가 정해지면 열려요','준비중')}</div></div>`); secNavSync(panel);
+  }
+  function renderEvCmd(panel){
+    panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'지휘대장 평가관', back:'#ictc-judge', backLabel:'ICTC 평가관 전용으로'})}<div class="ev-box"><p class="ev-soon">-준비중-</p><p>지휘대장 실기 평가표가 정해지면 선착대장과 같은 방식으로 열려요.</p></div></div>`;
+  }
+  function renderEval(panel){
+    evFlush(); const r=evRec=(evCurId&&evRead().list.find(x=>x.id===evCurId))||null;
+    document.body.classList.toggle('evscore',!!(r&&!r.f));
+    if(!r){ if(evCurId) evCur(''); evList(panel); } else if(r.f) evResult(panel,r); else evScore(panel,r);
+  }
+
+  // ── 평가 목록 ──
+  function evList(panel){
+    const d=evRead(), by=(a,b)=>b.d.localeCompare(a.d)||b.t-a.t, on=d.list.filter(r=>!r.f).sort(by), fin=d.list.filter(r=>r.f).sort(by), ok=fin.filter(evPass).length; evSeen=evSig(d.list);
+    const row=r=>{ const n=evSum(r); return `<li><button type="button" class="ev-op" data-ev-open="${esc(r.id)}"><b>응시번호 ${esc(r.n)}</b><small>${evDay(r.d)}${r.w?' · '+esc(r.w):''}</small><strong>${n}점</strong><span class="ev-tag ${r.f?(evPass(r)?'ok':'no'):''}">${r.f?(evPass(r)?'합격':'불합격'):`${evCnt(r)}/${EV_N}`}</span></button><button type="button" class="ev-del" data-ev-del="${esc(r.id)}" aria-label="응시번호 ${esc(r.n)} 평가 지우기">${pgIcon('del')}</button></li>`; };
+    panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'선착대장 평가관', s:`${EV_N}개 지표 · 100점 만점 · ${EV_PASS}점 이상 합격`, back:'#ictc-judge', backLabel:'ICTC 평가관 전용으로'})}${evWarn()}${evIa()}
+      <form class="ev-box ev-new" id="evNew" novalidate>${evFields('evn',evNextNo(d.list),evToday(),d.who||'')}<button type="submit" class="btn primary">채점 시작</button><p class="ev-hint">채점 내용은 누를 때마다 이 기기에만 저장돼요. 응시자 이름은 적지 마세요.</p></form>
+      ${on.length?`<div class="ev-lh"><h3>채점 중</h3><span>${on.length}명 · 누르면 이어서 채점</span></div><ul class="ev-li">${on.map(row).join('')}</ul>`:''}
+      ${fin.length?`<div class="ev-lh"><h3>평가 완료</h3><span>${fin.length}명 · 합격 ${ok} · 불합격 ${fin.length-ok}</span></div><ul class="ev-li">${fin.map(row).join('')}</ul>`:''}</div>`;
+    const no=$('#evnNo'), dt=$('#evnDt'), wh=$('#evnWh');
+    $('#evNew').addEventListener('submit',e=>{ e.preventDefault();
+      const n=no.value.trim().replace(/\s+/g,' '), day=dt.value||evToday(), w=wh.value.trim();
+      if(!n){ toast('응시번호를 적어 주세요'); no.focus(); return; }
+      const old=evSame(day,n,w);
+      if(old){ evOpen(old.id); toast(`이미 있는 응시번호예요 — ${n}번 평가를 열었어요`); return; }
+      const r={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), n, d:day, w, s:{}, c:{}, m:{}, op:'', t:Date.now(), u:Date.now(), f:0};
+      evWrite(x=>{ x.who=w; x.list.push(r); }); evOpen(r.id); });
+    panel.firstElementChild.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+      if(b.dataset.evOpen){ evOpen(b.dataset.evOpen); return; }
+      if('evExt' in b.dataset){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href); return; }
+      const id=b.dataset.evDel; if(!id) return;
+      if(!b.classList.contains('arm')){ const h=b.innerHTML; b.classList.add('arm'); b.textContent='지우기'; setTimeout(()=>{ if(b.isConnected){ b.classList.remove('arm'); b.innerHTML=h; } },3000); return; }   // 두 번 눌러야 지움
+      const gone=evRead().list.find(x=>x.id===id); evWrite(x=>{ x.list=x.list.filter(y=>y.id!==id); }); render();
+      toast('평가를 지웠어요',()=>{ if(gone) evWrite(x=>{ if(!x.list.some(y=>y.id===id)) x.list.push(gone); }); if(state.route==='ev-first'&&!evCurId) render(); }); });
+  }
+
+  // ── 채점 ──
+  function evScore(panel,r){
+    let no=0;
+    const phrase=(q,j)=>q.d[j][0].replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim(), tail={max:' 우수',min:' 미흡','':''};
+    const card=q=>`<section class="ev-q" data-ev-q="${q.k}" aria-labelledby="evt-${q.k}"><div class="ev-qh"><span class="ev-no" aria-hidden="true">${++no}</span><h4 id="evt-${q.k}">${esc(q.t)}</h4><output class="ev-pt" aria-live="off"></output><div class="ev-ql">${q.star?'<span class="ev-star"><i>★</i> 주요행동지표</span>':''}<button type="button" class="ev-mo" data-ev-mo aria-label="${esc(q.t)} 비고 쓰기">비고</button></div></div>
+      <div role="group" aria-label="세부지표">${q.d.map((d,j)=>`<button type="button" class="ev-c" data-ev-c="${j}" aria-pressed="false"><i aria-hidden="true"></i><span>${esc(d[0])}${d[1]?` <small>(${esc(d[1])})</small>`:''}</span></button>`).join('')}</div>
+      <div class="ev-sc" role="group" aria-label="평점, 배점 ${q.max}점">${Array.from({length:q.max},(_,i)=>i+1).map(n=>`<button type="button" data-ev-s="${n}" aria-pressed="false" aria-label="${n}점"><b>${n}</b>${n===1?'<small>최저</small>':n===q.max?'<small>최고</small>':''}</button>`).join('')}</div>
+      <div class="ev-m" hidden><label for="evm-${q.k}"><b></b> <span>누르면 문구가 들어가요</span></label><div class="ev-hs">${q.d.map((_,j)=>`<button type="button" data-ev-h="${j}" aria-pressed="false"></button>`).join('')}</div><textarea id="evm-${q.k}" rows="2" maxlength="200" placeholder="직접 적어도 돼요"></textarea></div></section>`;
+    panel.innerHTML=`<div class="ev">${evTop(r,true)}${evWarn()}<div class="ev-box ev-info" hidden>${evFields('evi',r.n,r.d,r.w)}</div>
+      <nav class="ev-nav" aria-label="평가항목 바로가기">${EV_SHEET.map(c=>`<button type="button" data-ev-cat="${c.k}"><b>${c.s}</b><small></small></button>`).join('')}</nav>
+      ${EV_SHEET.map(c=>`<div class="ev-cat" id="evc-${c.k}"><h3>${esc(c.t)}</h3><span></span></div>${c.q.map(card).join('')}`).join('')}
+      <section class="ev-box ev-fin" aria-labelledby="evOpT"><h3 id="evOpT">종합 평가의견</h3><p class="ev-hint">전체적으로 잘한 점과 부족한 점을 적어 주세요. 개인별 평가 결과를 통보할 때 주요 의견으로 들어가요.</p>
+        <textarea id="evOp" rows="6" maxlength="1000" aria-labelledby="evOpT"></textarea><div class="ev-opr"><button type="button" class="btn" data-ev-act="draft">채점 내용으로 초안 넣기</button><span></span></div>
+        <p class="ev-end" role="status"></p><button type="button" class="btn" data-ev-act="done"></button></section>
+      <div class="ev-bar" role="region" aria-label="채점 현황"><div><p class="ev-bs"><b></b><span>/100점</span><em></em></p>${evTrack(0)}</div><button type="button" class="ev-nx" data-ev-act="next"></button></div></div>`;
+    const root=panel.firstElementChild, el=k=>root.querySelector(`[data-ev-q="${k}"]`), op=$('#evOp'), memo=new Set(), last={k:'',t:0};
+    op.value=r.op||''; EV_Q.forEach(q=>{ $('#evm-'+q.k).value=r.m[q.k]||''; });
+
+    function paintMemo(q){ const x=el(q.k), kd=evKind(q,r.s[q.k]), m=r.m[q.k]||'', box=x.querySelector('.ev-m');
+      box.hidden=!(kd||m||memo.has(q.k)); box.classList.toggle('need',!!kd&&!m.trim());
+      box.querySelector('label b').textContent=kd==='max'?'최고점 사유':kd==='min'?'최저점 사유':'비고';
+      box.querySelectorAll('[data-ev-h]').forEach(b=>{ const t=phrase(q,+b.dataset.evH)+tail[kd]; b.textContent=t; b.setAttribute('aria-pressed',String(seg(t).test(m))); }); }
+    function paint(q){ const x=el(q.k), v=r.s[q.k]||0; x.classList.toggle('done',!!v);
+      x.querySelector('.ev-pt').innerHTML=v?`<b>${v}</b> / ${q.max}점`:`배점 ${q.max}점`;
+      x.querySelectorAll('[data-ev-s]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.evS===v)));
+      x.querySelectorAll('[data-ev-c]').forEach(b=>b.setAttribute('aria-pressed',String(!!r.c[q.k+'-'+b.dataset.evC])));
+      paintMemo(q); }
+    function paintSum(){ const n=evSum(r), k=evCnt(r), all=k===EV_N, need=evNeed(r).length, say=!!(r.op||'').trim(), em=root.querySelector('.ev-bs em');
+      EV_SHEET.forEach(c=>{ const g=c.q.filter(q=>r.s[q.k]).length, p=c.q.reduce((a,q)=>a+(r.s[q.k]||0),0), b=root.querySelector(`[data-ev-cat="${c.k}"]`);
+        b.querySelector('small').textContent=`${g}/${c.q.length}`; b.classList.toggle('full',g===c.q.length); b.setAttribute('aria-label',`${c.t}, ${c.q.length}개 중 ${g}개 채점`);
+        root.querySelector(`#evc-${c.k} span`).textContent=g?`${p} / ${evMax(c)}점`:`${evMax(c)}점`; });
+      root.querySelector('.ev-bs b').textContent=n; root.querySelector('.ev-bar .ev-tr i').style.width=n+'%';
+      em.textContent=!all?'':evPass(r)?'합격':'불합격'; em.className=evPass(r)?'ok':'no';
+      root.querySelector('.ev-nx').textContent=!all?`미채점 ${EV_N-k}개 ›`:need?'사유 쓰기 ›':!say?'의견 쓰기 ›':'평가 완료';
+      root.querySelector('.ev-end').textContent=!all?`아직 채점하지 않은 지표가 ${EV_N-k}개 있어요.`:need?`최고·최저점 사유가 ${need}개 비어 있어요.`:!say?'종합 평가의견이 비어 있어요.':`${EV_N}개 지표를 모두 채점했어요.`;
+      root.querySelector('[data-ev-act="done"]').textContent=all&&(need||!say)?'이대로 평가 완료':'평가 완료';
+      root.querySelector('.ev-opr span').textContent=`${op.value.length}/1000`; }
+    const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('field');
+    const jump=x=>{ if(!x) return; x.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'}); x.classList.remove('hit'); void x.offsetWidth; x.classList.add('hit'); setTimeout(()=>x.classList.remove('hit'),1400); };
+    const after=list=>{ const lim=root.querySelector('.ev-nav').getBoundingClientRect().bottom+24; return list.find(q=>el(q.k).getBoundingClientRect().top>lim)||list[0]; };   // 지금 보는 곳 다음부터 찾고, 없으면 처음부터
+    function next(){ const un=EV_Q.filter(q=>!r.s[q.k]), need=evNeed(r);
+      if(un.length) jump(el(after(un).k)); else if(need.length) jump(el(after(need).k)); else if(!(r.op||'').trim()) jump(root.querySelector('.ev-fin')); else finish(); }
+    function finish(){ if(evCnt(r)<EV_N){ toast(`아직 채점하지 않은 지표가 ${EV_N-evCnt(r)}개 있어요`); jump(el(EV_Q.find(q=>!r.s[q.k]).k)); return; }
+      r.f=Date.now(); evPut(r); delete evY[r.id]; render(); rootScrollTo(0); }
+    const kept={}, gone=q=>`점수를 지웠어요 — ${q.t}`;
+    function score(q,v){ const old=r.s[q.k]||0, now=Date.now(), was=evKind(q,old), off=old===v, m0=r.m[q.k];
+      if(off&&last.k===q.k&&now-last.t<700) return;   // 빠르게 두 번 눌린 것은 한 번으로
+      if(off) delete r.s[q.k]; else { r.s[q.k]=v; const t=$('#toast'); if(t&&t.textContent.startsWith(gone(q))) t.classList.remove('on','act'); }   // 점수를 새로 주면 앞의 '되돌리기'는 거둔다
+      last.k=q.k; last.t=now; reason(q,was); const m1=r.m[q.k];
+      if(!evPut(r)) return; paint(q); paintSum();
+      if(off) toast(gone(q),()=>{ const c=root.isConnected?r:evRead().list.find(x=>x.id===r.id); if(!c||c.s[q.k]) return;   // 목록으로 나갔거나 다시 연 뒤라면 저장된 평가를 고치고 새로 그린다
+        c.s[q.k]=v; if(m0&&c.m[q.k]===m1) c.m[q.k]=m0; delete kept[q.k]; if(!evPut(c)) return;
+        if(root.isConnected){ $('#evm-'+q.k).value=c.m[q.k]||''; paint(q); paintSum(); } else evRedraw(); }); }
+    function reason(q,was){ const kd=evKind(q,r.s[q.k]), m=r.m[q.k]||'', k=kept[q.k]; if(was===kd) return;   // 최고·최저점이 아니게 되면 자동으로 넣은 문구만 걷어 내고(직접 쓴 글은 그대로), 그 점수로 되돌아오면 되살린다
+      if(was&&m){ const n=q.d.reduce((s,_,j)=>cut(s,phrase(q,j)+tail[was]),m); if(n!==m){ kept[q.k]={kd:was,m,n}; setMemo(q,n); } }
+      if(kd&&k&&k.kd===kd&&(r.m[q.k]||'')===k.n){ delete kept[q.k]; setMemo(q,k.m); } }
+    const seg=t=>new RegExp('(^|[,\\n])[^\\S\\n]*'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=[^\\S\\n]*(?:[,\\n]|$))');   // 쉼표·줄로 나뉜 한 토막이 문구와 똑같을 때만 자동 문구로 본다(이어 쓴 글은 건드리지 않게)
+    const cut=(s,t)=>{ const n=s.replace(seg(t),''); return n===s?s:n.replace(/^[\s,]+|[\s,]+$/g,''); };
+    function setMemo(q,s){ s=s.slice(0,200); if(s.trim()) r.m[q.k]=s; else delete r.m[q.k]; $('#evm-'+q.k).value=s; }
+    function draft(){ const a=EV_Q.filter(q=>r.s[q.k]).map(q=>({q,p:r.s[q.k]/q.max})), say=x=>x.q.t+(r.m[x.q.k]?`(${r.m[x.q.k].trim()})`:'');
+      const hi=a.filter(x=>x.p>=.9).sort((x,y)=>y.p-x.p).slice(0,4), lo=a.filter(x=>x.p<.7).sort((x,y)=>x.p-y.p).slice(0,4);
+      const t=[hi.length?'잘한 점: '+hi.map(say).join(', '):'', lo.length?'부족한 점: '+lo.map(say).join(', '):''].filter(Boolean).join('\n');
+      if(!t){ toast(a.length?'뚜렷하게 높거나 낮은 지표가 없어요. 직접 적어 주세요':'먼저 지표를 채점해 주세요'); return; }
+      op.value=((op.value.trim()?op.value.trimEnd()+'\n':'')+t).slice(0,1000); r.op=op.value; evPut(r); paintSum(); }
+
+    root.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const x=b.closest('[data-ev-q]'), q=x&&evQ(x.dataset.evQ), d=b.dataset;
+      if(d.evS) score(q,+d.evS);
+      else if(d.evC){ const k=q.k+'-'+d.evC; if(r.c[k]) delete r.c[k]; else r.c[k]=1; evPut(r); b.setAttribute('aria-pressed',String(!!r.c[k])); }
+      else if(d.evH){ const t=b.textContent, m=r.m[q.k]||''; delete kept[q.k]; setMemo(q,seg(t).test(m)?cut(m,t):(m.trim()?m.replace(/[\s,]+$/,'')+', ':'')+t); evPut(r); paintMemo(q); paintSum(); }
+      else if('evMo' in d){ const show=x.querySelector('.ev-m').hidden; if(show) memo.add(q.k); else memo.delete(q.k); paintMemo(q); if(show) $('#evm-'+q.k).focus(); }
+      else if(d.evCat) jump($('#evc-'+d.evCat));
+      else if(d.evAct==='back') evClose();
+      else if(d.evAct==='next') next();
+      else if(d.evAct==='done') finish();
+      else if(d.evAct==='draft') draft();
+      else if(d.evAct==='info'){ const f=root.querySelector('.ev-info'); f.hidden=!f.hidden; b.setAttribute('aria-expanded',String(!f.hidden)); b.textContent=f.hidden?'고치기':'닫기'; } });
+    root.addEventListener('input',e=>{ const t=e.target; if(t.closest('.ev-info')){ saveInfo(true); return; }   // 적는 대로 저장(뒤로 가기로 나가도 남게)
+      if(t===op){ r.op=op.value; evLater(r); paintSum(); }
+      else if(t.id.startsWith('evm-')){ const q=evQ(t.id.slice(4)); if(t.value.trim()) r.m[q.k]=t.value; else delete r.m[q.k]; delete kept[q.k]; memo.add(q.k); evLater(r); paintMemo(q); paintSum(); } });
+    const iv=['No','Dt','Wh'].map(x=>$('#evi'+x));
+    function saveInfo(quiet){ const n=iv[0].value.trim().replace(/\s+/g,' '), day=iv[1].value, w=iv[2].value.trim(); if(n===r.n&&day===r.d&&w===r.w) return;
+      if(!n||!day||evSame(day,n,w,r.id)){ if(quiet) return; toast(!n?'응시번호를 적어 주세요':!day?'응시일자를 골라 주세요':'이미 있는 응시번호예요'); iv[0].value=r.n; iv[1].value=r.d; iv[2].value=r.w; return; }
+      r.n=n; r.d=day; r.w=w; if(!evPut(r)) return; if(w) evWrite(y=>{ y.who=w; });
+      const h=document.createElement('div'); h.innerHTML=evTop(r,true); root.querySelector('.ev-tt').replaceWith(h.querySelector('.ev-tt')); }
+    root.addEventListener('change',e=>{ if(e.target.closest('.ev-info')) saveInfo(); else evFlush(); });
+    let ty=0;   // 휴대폰 글자판이 올라와 있는 동안은 합계 줄이 입력칸을 가리지 않게 내려 둔다. 되돌리는 건 조금 늦게(글을 쓰다 바로 누른 점수 위로 줄이 끼어들지 않게)
+    root.addEventListener('focusin',e=>{ if(e.target.matches('textarea,input')){ clearTimeout(ty); root.classList.add('ev-ty'); } });
+    root.addEventListener('focusout',()=>{ clearTimeout(ty); ty=setTimeout(()=>root.classList.remove('ev-ty'),300); });
+    EV_Q.forEach(paint); paintSum();
+  }
+
+  // ── 결과 ──
+  const EV_SHFIRST=EV_INAPP||/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);   // 아이폰·앱 속 브라우저는 내려받기 대신 공유 시트의 '파일에 저장'
+  function evResult(panel,r){
+    const n=evSum(r), ok=evPass(r);
+    panel.innerHTML=`<div class="ev">${evTop(r)}${evWarn()}
+      <section class="ev-box ev-rs ${ok?'ok':'no'}" aria-label="평가 결과"><p class="ev-rn"><b>${n}</b>/ 100점</p><p class="ev-rv">${ok?'합격':'불합격'}</p>${evTrack(n)}<p class="ev-hint">${EV_PASS}점 이상 합격 · 평가관 1명이 매긴 점수 기준</p></section>
+      <div class="ev-acts"><button type="button" class="btn primary wide" data-ev-act="new">다음 응시자 채점</button><button type="button" class="btn" data-ev-act="pdf">평가표 PDF 저장</button><button type="button" class="btn" data-ev-act="share">평가표 공유</button><button type="button" class="btn" data-ev-act="copy">글로 복사</button><button type="button" class="btn" data-ev-act="edit">점수 고치기</button></div>
+      <p class="ev-hint ev-keep">채점 내용은 이 기기에만 있고, 오래 두면 지워질 수 있어요. 제출하거나 보관할 평가표는 PDF로 저장해 두세요.</p>
+      <section class="ev-box ev-tb"><h3>항목별 점수</h3><ul>${EV_SHEET.map(c=>`<li class="h"><span>${esc(c.t)}</span><b>${c.q.reduce((a,q)=>a+(r.s[q.k]||0),0)} / ${evMax(c)}</b></li>${c.q.map(q=>`<li><span>${q.star?'★ ':''}${esc(q.t)}</span><b>${r.s[q.k]||0} / ${q.max}</b>${r.m[q.k]?`<small>${esc(r.m[q.k])}</small>`:''}</li>`).join('')}`).join('')}</ul></section>
+      <section class="ev-box"><h3>종합 평가의견</h3><p class="ev-optx">${(r.op||'').trim()?esc(r.op.trim()):'적은 의견이 없어요.'}</p></section>
+      <section class="ev-box"><h3>평가표 미리보기</h3><div class="ev-pv"><p class="ev-hint">만드는 중…</p></div></section></div>`;
+    const root=panel.firstElementChild, pv=root.querySelector('.ev-pv'), done=evSheet(r);   // PDF는 미리 만들어 둔다(공유 단추를 누르면 바로 열리게)
+    done.then(s=>{ if(!pv.isConnected) return; pv.innerHTML=''; s.pages.forEach((c,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',`평가표 ${i+1}쪽 크게 보기`); b.appendChild(c); b.addEventListener('click',()=>openLightbox(c.toDataURL('image/png'),`평가표 ${i+1}/${s.pages.length}쪽`)); pv.appendChild(b); }); },
+      ()=>{ if(pv.isConnected) pv.innerHTML='<p class="ev-hint">평가표를 그리지 못했어요. 글로 복사를 써 주세요.</p>'; });
+    root.addEventListener('click',async e=>{ const b=e.target.closest('[data-ev-act]'); if(!b) return; const a=b.dataset.evAct;
+      if(a==='back'||a==='new') evClose();
+      else if(a==='edit'){ r.f=0; evPut(r); render(); rootScrollTo(0); }
+      else if(a==='copy') copyPlain(evText(r));
+      else if(a==='pdf'||a==='share'){ let s; try{ s=await done; }catch(_){ toast('PDF를 만들지 못했어요. 글로 복사를 써 주세요'); return; }
+        if((a==='share'||EV_SHFIRST)&&navigator.canShare&&navigator.canShare({files:[s.file]})){ try{ await navigator.share({files:[s.file]}); }catch(er){ if(er&&er.name!=='AbortError') toast('준비됐어요 — 한 번 더 눌러 주세요'); } return; }
+        dlFile(s.file); toast(EV_INAPP?'저장된 파일이 안 보이면 ‘글로 복사’를 써 주세요':a==='share'?'이 기기는 공유를 지원하지 않아 PDF로 저장했어요':'평가표 PDF를 저장했어요'); } });
+  }
+  function evText(r){ const n=evSum(r), m=EV_Q.filter(q=>r.m[q.k]);
+    return ['[선착대장 자격인증 실기 평가]',`응시번호 ${r.n} · 응시일자 ${evDay(r.d)}${r.w?` · 평가관 ${r.w}`:''}`,`합계 ${n}점 / 100점 — ${evPass(r)?'합격':'불합격'}(${EV_PASS}점 이상 합격)`,'',
+      ...EV_SHEET.flatMap(c=>[`${c.t} ${c.q.reduce((a,q)=>a+(r.s[q.k]||0),0)}/${evMax(c)}`,...c.q.map(q=>`- ${q.t} ${r.s[q.k]||0}/${q.max}`)]),
+      ...(m.length?['','비고',...m.map(q=>`- ${q.t}(${r.s[q.k]||0}점): ${r.m[q.k].trim()}`)]:[]), ...((r.op||'').trim()?['','종합 평가의견',r.op.trim()]:[])].join('\n'); }
+
+  // 평가표 A4 한 장 — '선착대장 자격인증 실기 평가표' 양식 그대로(글이 길면 글자를 줄이고, 그래도 넘치면 다음 쪽으로)
+  async function evSheet(r){
+    try{ if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,sleep(1500)]); }catch(_){ }
+    const K=2, W=1240, H=1754, X=[100,246,640,712,798,1140], TOP=92, END=1662, TH=122, HH=62, SH=62, FF='"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+    const F=(w,s)=>`${w} ${s}px ${FF}`, mg=document.createElement('canvas').getContext('2d');
+    const wrap=(t,font,w)=>{ mg.font=font; const out=[]; String(t||'').trim().split('\n').forEach(p=>{ let s=p.trim(); if(!s){ out.push(''); return; }
+      while(s){ let n=s.length; if(mg.measureText(s).width>w){ n=1; while(n<s.length&&mg.measureText(s.slice(0,n+1)).width<=w) n++; const sp=s.lastIndexOf(' ',n); if(sp>n*.5) n=sp; } out.push(s.slice(0,n).trim()); s=s.slice(n).trim(); } }); return out.length===1&&!out[0]?[]:out; };
+    const make=f=>{ const L={nf:F(400,18*f), nl:25*f, of:F(400,20*f), ol:31*f};
+      L.rows=EV_SHEET.flatMap(c=>c.q.map(q=>{ const nm=wrap((q.star?'★ ':'')+q.t,F(q.star?700:400,20),X[2]-X[1]-48), nt=wrap(r.m[q.k],L.nf,X[5]-X[4]-24); return {c,q,nm,nt,h:Math.max(72,nm.length*27+18,nt.length*L.nl+20)}; }));
+      EV_SHEET.forEach(c=>{ const a=L.rows.filter(x=>x.c===c), more=(c.p.length+1)*28+24-a.reduce((n,x)=>n+x.h,0); if(more>0) a.forEach(x=>{ x.h+=more/a.length; }); });   // 왼쪽 평가항목 글이 다 들어가게
+      L.op=wrap(r.op,L.of,X[5]-X[1]-40); L.oh=Math.max(190,L.op.length*L.ol+44); L.all=TH+HH+SH+L.oh+L.rows.reduce((a,x)=>a+x.h,0); return L; };
+    let L; for(const f of [1,.94,.88,.82]){ L=make(f); if(L.all<=END-TOP) break; } if(L.all>END-TOP) L=make(.9);
+    const pg=[]; let p, y; const open=top=>{ p={top,rows:[],sum:0,op:0}; pg.push(p); y=TOP+(top?TH:0)+HH; }; open(true);
+    L.rows.forEach(x=>{ if(y+x.h>END) open(false); p.rows.push(x); y+=x.h; }); if(y+SH>END) open(false); p.sum=1; y+=SH; if(y+L.oh>END) open(false); p.op=1;
+    const pages=pg.map((p,pi)=>{ const cv=document.createElement('canvas'); cv.width=W*K; cv.height=H*K; const g=cv.getContext('2d'); g.scale(K,K); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.textBaseline='middle';
+      const tx=(s,x,y,font,al)=>{ g.font=font; g.fillStyle='#111'; g.textAlign=al||'center'; g.fillText(s,x,y); }, ln=(x1,y1,x2,y2,w)=>{ g.strokeStyle='#111'; g.lineWidth=w||1.2; g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); };
+      const many=(a,x,cy,font,lh,al)=>a.forEach((s,i)=>tx(s,x,cy+(i-(a.length-1)/2)*lh,font,al)), gray=(x1,y1,x2,y2)=>{ g.fillStyle='#F1F2F4'; g.fillRect(x1,y1,x2-x1,y2-y1); };
+      let y=TOP; const mid=(a,b)=>(X[a]+X[b])/2;
+      if(p.top){ tx('선착대장 자격인증 실기 평가표',W/2,y+42,F(700,36)); const [Y,Mo,D]=String(r.d).split('-'); tx(`응시일자 :  ${Y}년  ${+Mo}월  ${+D}일`,X[0]+14,y+95,F(700,20),'left'); tx(`응시번호 :  ${r.n}`,X[2]+4,y+95,F(700,20),'left'); y+=TH; ln(X[0],y,X[5],y,2.4); }
+      if(p.rows.length||p.sum){ gray(X[0],y,X[5],y+HH); tx('평가항목',mid(0,1),y+HH/2,F(700,20)); tx('행동지표',mid(1,2),y+22,F(700,20)); tx('( ★ : 주요행동지표 )',mid(1,2),y+45,F(400,16)); tx('배점',mid(2,3),y+HH/2,F(700,20)); tx('평점',mid(3,4),y+HH/2,F(700,20)); tx('비고 (배점별 최고·최저점 사유)',mid(4,5),y+HH/2,F(700,19));
+        const y0=y; y+=HH; ln(X[0],y,X[5],y,2.4); let cy=y;
+        p.rows.forEach((x,i)=>{ const nx=p.rows[i+1], end=!nx||nx.c!==x.c, m=y+x.h/2;
+          tx('□',X[1]+24,m-(x.nm.length-1)*13.5,F(400,20)); many(x.nm,X[1]+40,m,F(x.q.star?700:400,20),27,'left'); tx(String(x.q.max),mid(2,3),m,F(400,20)); if(r.s[x.q.k]) tx(String(r.s[x.q.k]),mid(3,4),m,F(700,24)); many(x.nt,X[4]+12,m,L.nf,L.nl,'left');
+          y+=x.h; if(end){ many([...x.c.p,`(${evMax(x.c)}점)`],mid(0,1),(cy+y)/2,F(700,20),28); cy=y; ln(X[0],y,X[5],y,2.4); } else ln(X[1],y,X[5],y); });
+        [1,2,3,4].forEach(i=>ln(X[i],y0,X[i],y,i===1?2:1.2));
+        if(p.sum){ gray(X[0],y,X[5],y+SH); tx('합계점수(배점 100점)',mid(0,2),y+SH/2,F(700,21)); tx(`${evSum(r)} 점`,X[4]-16,y+SH/2,F(700,24),'right'); tx(`평가관 :  ${r.w||''}`,X[4]+14,y+SH/2,F(700,20),'left'); tx('(서명)',X[5]-16,y+SH/2,F(700,20),'right'); ln(X[2],y,X[2],y+SH); ln(X[4],y,X[4],y+SH); y+=SH; ln(X[0],y,X[5],y,2.4); } }
+      if(p.op){ const h=Math.max(L.oh,p.top?END-y:0); gray(X[0],y,X[1],y+h); many(['종합','평가의견'],mid(0,1),y+h/2,F(700,20),28); L.op.forEach((s,i)=>tx(s,X[1]+20,y+22+L.ol*(i+.5),L.of,'left')); ln(X[1],y,X[1],y+h); y+=h; }
+      g.strokeStyle='#111'; g.lineWidth=3; g.strokeRect(X[0],TOP,X[5]-X[0],y-TOP);
+      tx(`합격 기준: 합계 ${EV_PASS}점 이상`,X[0],H-60,F(400,16),'left'); if(pg.length>1) tx(`응시번호 ${r.n} · ${pi+1}/${pg.length}쪽`,X[5],H-60,F(400,16),'right');
+      return cv; });
+    const jpg=await Promise.all(pages.map(async c=>({w:c.width,h:c.height,data:new Uint8Array(await (await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.9))).arrayBuffer())})));
+    const safe=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,'-');
+    return {pages, file:new File([pdfFromJpegs(jpg)],`선착대장_실기평가표_${r.d}_응시번호${safe(r.n)}${r.w?'_'+safe(r.w):''}.pdf`,{type:'application/pdf'})};
   }
 
   // ---------- 교수 로그인(V79): 관리자 코드로 들어와 메뉴 자료 올리기·지우기, 질의응답 답변 ----------
@@ -8581,8 +9013,8 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(has('보고서','리포트','report')) return {text:'체크리스트 화면의 "보고서 작성"을 누르면 체크한 항목·발생개요·화재 개요·피해 현황·조치 사항·향후 전망·시각 기록으로 보고서 초안이 바로 만들어지고 AI 작성본이 이어서 나와요. 만든 보고서는 IL 상황 보고서 탭에 모이고, 두 본문 모두 직접 고칠 수 있어요. 교관 확인 전 자료예요.', cards:[{title:'체크리스트 열기',slug:'board',type:'이동'},{title:'상황 보고서 보기',slug:'log',type:'이동'}]};
     if(has('상황판','체크리스트','타이머')) return {text:'체크리스트로 안내할게요. 첫 항목을 체크하면 경과 시간이 자동으로 시작되고, 체크한 시각이 남고 사고일시가 자동으로 채워져요.', cards:[{title:'체크리스트 열기',slug:'board',type:'이동'}]};
     if(has('차이','범위','역할') && has('선착대장','지휘대장')) return {text:'초안 기준 역할 경계예요. 확정 기준은 교관 승인 뒤 반영돼요.\n· 선착대장 — 도착 보고, 초기 상황판단, 선착대 전술(진입·배연·용수), 대원 안전, 지휘권 이양 준비까지.\n· 지휘대장 — 지휘권 인수, 상황 재평가, 대응단계 판단·건의, 자원 요청·배치, 안전관리, 지휘소 운영, 통제단 전환 직전까지.\n· 통제단장 — 이 플랫폼 범위 밖(중앙소방학교).', cards:[{title:'SOP-현장지휘론',slug:'sop',type:'섹션'}]};
-    if(has('이의신청','평가 일정','평가일정','재평가')) return {text:'평가·이의신청 일정은 아직 준비 중이에요. 열리면 ICTC 평가일정에서 기수별로 확인할 수 있어요.', cards:[{title:'ICTC 평가일정',slug:'ictc-eval',type:'섹션'},{title:'실기평가 이의신청은 언제까지 가능한가',slug:'faq',type:'Q&A'}]};
-    if(has('교육 일정','교육일정','입교','기수')) return {text:'교육 일정은 준비 중이에요. ICTC 교육일정 섹션에 기수별 시간표가 올라가요.', cards:[{title:'ICTC 교육일정',slug:'ictc-schedule',type:'섹션'}]};
+    if(has('이의신청','평가 일정','평가일정','재평가')) return {text:'평가·이의신청 일정은 아직 준비 중이에요. 열리면 ICTC 대시보드에서 기수별로 확인할 수 있어요.', cards:[{title:'ICTC 대시보드',slug:'ictc-dash',type:'섹션'},{title:'실기평가 이의신청은 언제까지 가능한가',slug:'faq',type:'Q&A'}]};
+    if(has('교육 일정','교육일정','입교','기수')) return {text:'교육 일정은 준비 중이에요. ICTC 대시보드에 기수별 시간표가 올라가요.', cards:[{title:'ICTC 대시보드',slug:'ictc-dash',type:'섹션'}]};
     // 검색 인덱스
     const terms=lq.split(/\s+/).filter(Boolean);
     const score=(hay,title)=>terms.reduce((n,t)=>n+(title.toLowerCase().includes(t)?3:0)+(hay.includes(t)?1:0),0);
@@ -10900,6 +11332,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   let inAt=0;   /* V293: 시작 캐릭터 화면 위에 겹쳐 뜨지 않게 — 들어온 뒤 6초 지나서 */
   function ask(k){ if(seen()||standalone()||installed||!k) return; const t=document.getElementById('tour'); if(t&&!t.hidden){ setTimeout(()=>ask(kind()),1500); return; }
     if(document.documentElement.classList.contains('st0')){ inAt=0; setTimeout(()=>ask(kind()),1200); return; }
+    if(/^ev-/.test(document.body.dataset.r||'')){ inAt=0; setTimeout(()=>ask(kind()),3000); return; }   /* V294: 평가 화면에서는 묻지 않고, 다른 화면으로 나간 뒤에 */
     if(!inAt) inAt=Date.now(); const w=6000-(Date.now()-inAt); if(w>0){ setTimeout(()=>ask(kind()),w); return; } show(k); }
   window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; syncMenu(); setTimeout(()=>ask('install'),1200); });
   window.addEventListener('appinstalled',()=>{ mark('installed'); installed=true; deferred=null; hide(); syncMenu(); });
@@ -11274,7 +11707,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
      d:['초과근무를 <b>시작</b>하면 정한 간격(기본 50분 · 30분 · 직접 입력)마다 소리·진동·알림으로 확인할 때를 알려 줘요. <b>확인했어요</b>를 누르면 다음 확인까지 시간을 다시 재요. 바로 못 하면 <b>5분 뒤 다시</b>.','진행 중이면 버튼에 남은 분이 보여요. 화면이 꺼지면 늦게 울릴 수 있어 꼭 울려야 하면 <b>캘린더 알림</b>을 추가하세요.'],
      n:'기록은 이 기기에만 남는 개인 메모예요. 공식 등록은 소속 시스템에서 해 주세요.'},
     {k:'MENU', t:'메뉴 · 자료와 설치', get:()=>[pick('#menuBtn')],
-     d:['교육일정·SOP·긴급구조대응계획·RIT 등 <b>섹션 자료</b>를 열어요. PDF는 앱 안에서 쪽 맞춤·확대로 봐요.','<b>앱 설치</b>(홈 화면 바로가기), 교수 로그인, 맨 끝 <b>업데이트 내역</b>도 여기 있어요.']},
+     d:['SOP·긴급구조대응계획·RIT 등 <b>섹션 자료</b>를 열어요. PDF는 앱 안에서 쪽 맞춤·확대로 봐요. 평가관은 <b>ICTC 평가관 전용</b>에서 실기 평가표를 채점해요.','<b>앱 설치</b>(홈 화면 바로가기), 교수 로그인, 맨 끝 <b>업데이트 내역</b>도 여기 있어요.']},
     {k:'?', t:'다시 보기', get:()=>[pick('#helpBtn')],
      d:['이 안내는 <b>?</b> 버튼으로 언제든 다시 볼 수 있어요.','현장에서 바로 쓰려면 메뉴 → <b>앱 설치</b>로 홈 화면에 추가해 두세요.']}
   ];
