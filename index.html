@@ -4535,7 +4535,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v295</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v296</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5556,8 +5556,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V295', SRV_VER='15.72';
+  const APP_VER='V296', SRV_VER='15.73';
   const UPDATES=[
+    {v:'V296', d:'2026-12-26', t:['평가관 전용 화면은 로그인해야 들어갑니다. 관리자가 평가관마다 접속코드를 따로 정합니다(한 번 로그인하면 인터넷이 끊겨도 채점 가능)','다른 평가관의 채점은 보기만 할 수 있고, 고치기·지우기는 본인과 관리자만 합니다','최종 합격은 평가관 3명 평균 70점 이상입니다. 3명이 모두 완료해야 결과가 나오고, 전체 결과·결과표 PDF·엑셀에 응시자 한 명이 한 줄로 나옵니다']},
     {v:'V295', d:'2026-12-25', t:['평가관 채점이 모든 기기에 함께 저장됩니다: 평가 목록 위 \'모든 기기에 함께 저장\'에 평가관 접속코드를 넣으면 다른 평가관 휴대폰·PC에서 채점·결과가 같이 보입니다(인터넷이 끊겨도 이 기기에 모아 두었다가 연결되면 보냄)','같은 평가를 두 기기에서 동시에 고치면 먼저 저장된 쪽으로 맞추고 알려 줍니다','\'전체 결과 보기\' 추가: 평가 완료한 응시자를 한 표로(응시번호·평가관·합계·합격 여부·항목별 점수), 응시일자로 거르기, 같은 응시자를 여러 평가관이 채점하면 평균 줄','최종 결과 출력: 결과표 PDF(가로 A4)·평가표 모아 PDF·엑셀(CSV)']},
     {v:'V294', d:'2026-12-25', t:['’ICTC 평가관 전용’ 메뉴 추가: 선착대장 실기 평가표(13개 지표·100점)를 휴대폰에서 눌러 채점합니다. 합계가 바로 계산되고 70점 이상이면 합격으로 알려 줍니다','최고·최저점 사유와 종합 평가의견을 적고, 평가표를 PDF로 저장·공유할 수 있습니다(채점 내용은 그 기기에만 저장)','첫 페이지(시작 화면)에 ’평가관’ 버튼 추가 — 누르면 선착대장 평가로 바로 들어갑니다','메뉴의 ICTC 교육일정·ICTC 평가일정을 ’ICTC 대시보드’ 하나로 합쳤습니다(준비중)']},
     {v:'V293', d:'2026-12-10', t:['시작 캐릭터 화면은 하루 한 번만 나옵니다(같은 날 다시 열면 바로 첫 화면)','방명록 바를 ×로 닫으면 그날은 다시 뜨지 않습니다','’앱 설치’ 안내가 시작 화면 위에 겹쳐 뜨던 문제 고침(들어온 뒤 잠시 지나서 한 번만)']},
@@ -6836,9 +6837,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   }
 
   // ---------- V294: ICTC 평가관 전용 · ICTC 대시보드 ----------
-  // 선착대장 실기 평가 — '선착대장 자격인증 실기 평가표'(행동지표 13개 · 100점)와 '표준해설서'(세부지표) 문구 그대로. 합계 70점 이상이면 합격.
-  // 채점 내용은 이 기기에만 저장한다(서버로 보내지 않음). 응시자는 이름 없이 응시번호로만 구분한다.
-  const EV_PASS=70, EV_KEY='sachil_ev_first', EV_CUR='sachil_ev_cur';
+  // 선착대장 실기 평가 — '선착대장 자격인증 실기 평가표'(행동지표 13개 · 100점)와 '표준해설서'(세부지표) 문구 그대로. 평가관 3명 평균 70점 이상이면 합격(V296).
+  // V296: 평가관마다 접속코드로 로그인해야 채점한다. 다른 평가관의 채점은 보기만(고치기·지우기는 본인과 관리자) — 서버도 똑같이 막는다. 응시자는 이름 없이 응시번호로만 구분한다.
+  const EV_PASS=70, EV_PANEL=3, EV_RULE=`평가관 ${EV_PANEL}명 평균 ${EV_PASS}점 이상 합격`, EV_KEY='sachil_ev_first', EV_CUR='sachil_ev_cur';
   // k: 저장용 이름표(기록과 이어지므로 바꾸지 말 것) · t: 행동지표 · max: 배점 · star: 주요행동지표 · d: 세부지표 [문구, 작은 글씨] · p: 평가표에 찍을 줄 나눔
   const EV_SHEET=[
     {k:'a', t:'출동중 상황관리', s:'출동중', p:['출동중','상황관리'], q:[
@@ -6870,14 +6871,14 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     return j&&Array.isArray(j.list)?j:{v:1,who:'',list:[]}; }
   function evWrite(fn){ const d=evRead(); fn(d); try{ localStorage.setItem(EV_KEY,JSON.stringify(d)); evMem=null; }catch(_){ evMem=d; }
     document.querySelectorAll('#panel .ev-warn').forEach(x=>{ x.hidden=!evMem; }); evSoon(); }
-  function evPut(r){ if(evDirty===r){ evDirty=null; clearTimeout(evT); } let late=false;
-    evWrite(d=>{ const i=d.list.findIndex(x=>x.id===r.id); if(i>=0&&d.list[i].u!==r.u){ late=true; return; } r.u=Date.now(); r.p=1; if(i>=0) r.su=Math.max(r.su||0,d.list[i].su||0); if(i<0) d.list.push(r); else d.list[i]=r; });   // V295: p = 아직 서버에 안 보냄, su = 서버가 매긴 고친 시각
+  function evPut(r){ if(!evMine(r)){ if(evDirty===r) evDirty=null; toast(evTok()?'다른 평가관의 채점은 고칠 수 없어요':'로그인한 뒤에 채점할 수 있어요'); return false; } if(evDirty===r){ evDirty=null; clearTimeout(evT); } let late=false;
+    evWrite(d=>{ const i=d.list.findIndex(x=>x.id===r.id); if(i>=0&&d.list[i].u!==r.u){ late=true; return; } r.u=Date.now(); r.p=1; if(i>=0){ r.su=Math.max(r.su||0,d.list[i].su||0); if(d.list[i].o!=null) r.o=d.list[i].o; } if(i<0) d.list.push(r); else d.list[i]=r; });   // V295: p = 아직 서버에 안 보냄, su = 서버가 매긴 고친 시각
     if(late){ toast('다른 창에서 고친 내용을 불러왔어요. 방금 것은 다시 눌러 주세요'); evRedraw(); } return !late; }
   const evLater=r=>{ evDirty=r; clearTimeout(evT); evT=setTimeout(evFlush,250); };   // 글 쓰는 동안은 잠깐 모아서
   function evFlush(){ if(evDirty) evPut(evDirty); }
   const evSig=l=>l.map(r=>r.id+r.u).join();
   function evRedraw(){ if(state.route!=='ev-first') return; const s=scrollRoot(), y=s?s.scrollTop:window.scrollY; render(); rootScrollTo(y); }
-  function evSync(){ if(state.route!=='ev-first'||evMem) return; const l=evRead().list, n=l.find(x=>x.id===evCurId); if(evCurId==='@all'){ if(evSig(l)!==evSeen) evRedraw(); return; } if(evCurId?!(n&&evRec&&n.u===evRec.u):evSig(l)!==evSeen) evRedraw(); }
+  function evSync(){ if(state.route!=='ev-first'||evMem) return; const l=evRead().list, n=l.find(x=>x.id===evCurId); if(evCurId==='@users'||!evTok()) return; if(evCurId==='@all'){ if(evSig(l)!==evSeen) evRedraw(); return; } if(n&&n.f&&evSig(evTeam(n))!==evGSeen){ evRedraw(); return; } if(evCurId?!(n&&evRec&&n.u===evRec.u):evSig(l)!==evSeen) evRedraw(); }
   window.addEventListener('pagehide',evFlush); window.addEventListener('pageshow',evSync); window.addEventListener('storage',e=>{ if(!e.key||e.key===EV_KEY) evSync(); });
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') evFlush(); else evSync(); });
 
@@ -6886,53 +6887,75 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
      같은 평가를 두 기기가 고치면 서버가 먼저 받은 쪽을 남기고(409), 나중 기기는 그 내용을 불러온 뒤 알린다. */
   const evTokKey=()=>'sachil_ev_tok:'+(SRVBASE||location.origin);
   const evTok=()=>{ try{ return localStorage.getItem(evTokKey())||''; }catch(_){ return ''; } };
-  const EVS={net:'', last:0, admin:false, has:false, busy:false, again:false, pullAt:0, err:''};
+  const EVS={net:'', last:0, busy:false, again:false, pullAt:0, err:''};
   let evPT=0; function evSoon(){ if(!evTok()) return; clearTimeout(evPT); evPT=setTimeout(evPush,400); }
-  const evClean=r=>{ const o=Object.assign({},r); delete o.p; delete o.su; return o; };
-  function evAdopt(it){ let mine=null; evWrite(d=>{ const i=d.list.findIndex(x=>x.id===it.id); if(it.del){ if(i>=0) d.list.splice(i,1); } else { const n=Object.assign({},it.rec,{su:it.u}); delete n.p; if(i>=0) d.list[i]=n; else d.list.push(n); } mine=it; }); return mine; }
-  function evLogout(quiet){ try{ localStorage.removeItem(evTokKey()); }catch(_){ } EVS.net=''; if(!quiet) toast('평가관 로그인이 풀렸어요. 다시 접속코드를 넣어 주세요'); evPaintSync(); }
+  // V296: 로그인한 평가관. o = 서버가 적은 주인(평가관 번호, 관리자가 올린 것은 0)
+  const EV_ME='sachil_ev_me', evMe=()=>{ try{ return JSON.parse(localStorage.getItem(EV_ME)||'null')||{}; }catch(_){ return {}; } };
+  const evSetMe=j=>{ try{ localStorage.setItem(EV_ME,JSON.stringify({uid:j.uid||0,who:j.who||'',admin:!!j.admin})); }catch(_){ } };
+  const evMine=r=>{ if(!evTok()) return false; const m=evMe(); return !!m.admin||(r.o!=null?r.o===m.uid:(!r.w||r.w===m.who)); };
+  const evList0=()=>evRead().list.filter(r=>r.su||evMine(r));   // 화면에 보이는 채점: 서버에 있는 것 + 내 것(이 기기에만 남은 다른 이름의 채점은 뺀다)
+  const evTeam=r=>evList0().filter(x=>x.f&&x.d===r.d&&x.n===r.n); let evGSeen='';
+  const evClean=r=>{ const o=Object.assign({},r); delete o.p; delete o.su; delete o.o; return o; };
+  function evAdopt(it){ let mine=null; evWrite(d=>{ const i=d.list.findIndex(x=>x.id===it.id); if(it.del){ if(i>=0) d.list.splice(i,1); } else { const n=Object.assign({},it.rec,{su:it.u,o:it.uid||0}); delete n.p; if(i>=0) d.list[i]=n; else d.list.push(n); } mine=it; }); return mine; }
+  function evLogout(quiet){ evFlush(); try{ localStorage.removeItem(evTokKey()); if(quiet) localStorage.removeItem(EV_ME); }catch(_){ } EVS.net=''; if(quiet){ evWrite(d=>{ d.list=d.list.filter(x=>x.p||!x.su); d.since=0; }); evCur(''); } else toast('평가관 로그인이 풀렸어요. 다시 접속코드를 넣어 주세요');
+    if(state.route==='ev-first') render(); }   // 스스로 로그아웃하면 서버에 있는 채점은 이 기기에서 치운다(아직 못 보낸 것은 남김)
+  async function evOut0(){ evFlush(); await evPush(); const n=evPend(); if(n&&!confirm(`아직 서버로 보내지 못한 채점이 ${n}개 있어요. 이 기기에 남겨 두고, 같은 평가관이 다시 로그인하면 보냅니다. 로그아웃할까요?`)) return; const t=evTok(); evLogout(true); if(t) api('/api/ev/logout',{json:{},tok:t}); toast('로그아웃했어요'); }
   async function evPush(){ const tok=evTok(); if(!tok) return; if(EVS.busy){ EVS.again=true; return; } EVS.busy=true; let conflict=0;
     try{ const d=evRead();
       for(const g of (d.gone||[]).slice()){ const r=g.su?await api('/api/ev/put',{json:{id:g.id,base:g.su,del:1},tok}):{ok:true};
-        if(r.status===401){ evLogout(); return; } if(!r.ok&&r.status!==409){ EVS.net='off'; return; }
-        evWrite(x=>{ x.gone=(x.gone||[]).filter(y=>y.id!==g.id); }); if(r.status===409&&r.j.cur&&!r.j.cur.del){ evAdopt(r.j.cur); conflict++; } }
-      for(const rec of evRead().list.filter(x=>x.p)){ let r=await api('/api/ev/put',{json:{rec:evClean(rec),base:rec.su||0},tok});
+        if(r.status===401){ evLogout(); return; } if(!r.ok&&r.status!==409&&r.status!==403){ EVS.net='off'; return; }
+        evWrite(x=>{ x.gone=(x.gone||[]).filter(y=>y.id!==g.id); }); if((r.status===409||r.status===403)&&r.j.cur&&!r.j.cur.del){ evAdopt(r.j.cur); conflict++; } }
+      for(const rec of evRead().list.filter(x=>x.p&&evMine(x))){ let r=await api('/api/ev/put',{json:{rec:evClean(rec),base:rec.su||0},tok});
         if(r.status===409&&r.j.cur&&r.j.cur.del) r=await api('/api/ev/put',{json:{rec:evClean(rec),base:r.j.cur.u},tok});   // 다른 기기가 지운 평가를 이 기기가 고쳤으면 되살린다(채점을 잃지 않게)
         if(r.status===401){ evLogout(); return; } if(r.status===0){ EVS.net='off'; return; }
-        if(r.ok) evWrite(x=>{ const i=x.list.find(y=>y.id===rec.id); if(!i) return; i.su=r.j.u; if(i.u===rec.u) delete i.p; });
-        else if(r.status===409&&r.j.cur){ evAdopt(r.j.cur); conflict++; }
+        if(r.ok) evWrite(x=>{ const i=x.list.find(y=>y.id===rec.id); if(!i) return; i.su=r.j.u; i.o=r.j.uid||0; if(r.j.w) i.w=r.j.w; if(i.u===rec.u) delete i.p; });
+        else if((r.status===409||r.status===403)&&r.j.cur){ evAdopt(r.j.cur); conflict++; }
         else { EVS.err=(r.j&&r.j.error)||'보내지 못했어요'; } }
       EVS.net='ok'; EVS.last=Date.now();
-    } finally { EVS.busy=false; evPaintSync(); if(conflict){ toast(`다른 기기에서 먼저 고친 평가 ${conflict}개를 그 내용으로 맞췄어요`); evSync(); } if(EVS.again){ EVS.again=false; evSoon(); } } }
+    } finally { EVS.busy=false; evPaintSync(); if(conflict){ toast(`서버에 먼저 저장된 평가 ${conflict}개를 그 내용으로 맞췄어요`); evSync(); } if(EVS.again){ EVS.again=false; evSoon(); } } }
   async function evPull(force){ const tok=evTok(); if(!tok||EVS.busy) return; const now=Date.now(); if(!force&&now-EVS.pullAt<4000) return; EVS.pullAt=now;
     const r=await api('/api/ev/list?since='+(evRead().since||0),{tok});
     if(r.status===401){ evLogout(); return; } if(!r.ok){ EVS.net='off'; evPaintSync(); return; }
-    EVS.net='ok'; EVS.last=Date.now(); EVS.admin=!!r.j.admin; EVS.has=!!r.j.has_code; let ch=0;
+    EVS.net='ok'; EVS.last=Date.now(); evSetMe(r.j); let ch=0;
     if(r.j.list&&r.j.list.length) evWrite(d=>{ d.gone=d.gone||[];
       r.j.list.forEach(it=>{ const i=d.list.findIndex(x=>x.id===it.id), l=i>=0?d.list[i]:null;
         if(l&&(l.su||0)>=it.u) return; if(l&&l.p) return;   // 이 기기에서 고치고 아직 못 보낸 것은 보낼 때 서버와 맞춘다
         if(it.del){ if(l){ d.list.splice(i,1); ch++; } return; }
         if(d.gone.some(g=>g.id===it.id)) return;
-        const n=Object.assign({},it.rec,{su:it.u}); delete n.p; if(l) d.list[i]=n; else d.list.push(n); ch++; });
+        const n=Object.assign({},it.rec,{su:it.u,o:it.uid||0}); delete n.p; if(l) d.list[i]=n; else d.list.push(n); ch++; });
       d.since=Math.max(d.since||0,r.j.max||0); });
     else evWrite(d=>{ d.since=Math.max(d.since||0,r.j.max||0); });
     evPaintSync(); if(ch) evSync(); }
-  setInterval(()=>{ if(state.route==='ev-first'&&evTok()&&document.visibilityState==='visible'){ evPull(); if(evRead().list.some(x=>x.p)) evSoon(); } },15000);
+  setInterval(()=>{ if(state.route==='ev-first'&&evTok()&&document.visibilityState==='visible'){ evPull(); if(evPend()) evSoon(); } },15000);
   window.addEventListener('online',()=>{ if(evTok()){ evSoon(); evPull(true); } });
-  const evPend=()=>{ const d=evRead(); return d.list.filter(x=>x.p).length+(d.gone||[]).length; };
+  const evPend=()=>{ const d=evRead(); return d.list.filter(x=>x.p&&evMine(x)).length+(d.gone||[]).length; };
   function evSyncBox(){ const tok=evTok(), n=evPend(), t=EVS.last?new Date(EVS.last).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}):'';
-    if(!tok) return `<form class="ev-box ev-sync off" id="evLog" novalidate><p><b>모든 기기에 함께 저장</b><span>평가관 접속코드를 넣으면 다른 평가관 기기와 채점·결과가 함께 보여요. 넣지 않으면 이 기기에만 저장돼요.</span></p><div class="ev-lg"><label class="sr-only" for="evCode">평가관 접속코드</label><input id="evCode" type="password" autocomplete="off" placeholder="평가관 접속코드" enterkeyhint="go"><button type="submit" class="btn primary">로그인</button></div></form>`;
-    const st=EVS.net==='off'?'<i class="dot off"></i>서버에 연결되지 않아 이 기기에 모아 두는 중':`<i class="dot"></i>모든 기기와 함께 저장 중${t?` · ${t} 맞춤`:''}`;
-    return `<div class="ev-box ev-sync on" role="status"><p>${st}${n?` · <b>보낼 평가 ${n}개</b>`:''}</p><div class="ev-sa">${EVS.admin?`<button type="button" class="btn ghost" data-ev-act="code">접속코드 ${EVS.has?'바꾸기':'정하기'}</button>`:''}<button type="button" class="btn ghost" data-ev-act="out">로그아웃</button></div></div>`; }
-  function evPaintSync(){ const x=document.querySelector('#panel .ev-sync'); if(!x||x.id==='evLog') { if(x&&evTok()) evRedraw(); return; } const h=document.createElement('div'); h.innerHTML=evSyncBox(); x.replaceWith(h.firstElementChild);
-    const k=document.querySelector('#panel .ev-keep'); if(k) k.textContent=evKeepTx(); }
-  const evKeepTx=()=>evTok()?'채점은 이 기기와 서버에 함께 저장돼요. 제출할 평가표는 PDF로도 저장해 두세요.':'채점 내용은 이 기기에만 있고, 오래 두면 지워질 수 있어요. 제출하거나 보관할 평가표는 PDF로 저장해 두세요.';
-  async function evLogin(code){ const r=await api('/api/ev/login',{json:{code,who:evRead().who||''},tok:''});
-    if(!r.ok){ toast(r.status===0?'서버에 연결할 수 없어요':(r.j.error||'로그인하지 못했어요')); return false; }
+    if(!tok) return '';
+    const m=evMe(), st=EVS.net==='off'?'<i class="dot off"></i>서버에 연결되지 않아 이 기기에 모아 두는 중':`<i class="dot"></i>모든 기기와 함께 저장 중${t?` · ${t} 맞춤`:''}`;
+    return `<div class="ev-box ev-sync on" role="status"><p><b>${esc(m.who||'평가관')}</b> 로그인<br>${st}${n?` · <b>보낼 평가 ${n}개</b>`:''}</p><div class="ev-sa">${m.admin?'<button type="button" class="btn ghost" data-ev-act="users">평가관 관리</button>':''}<button type="button" class="btn ghost" data-ev-act="out">로그아웃</button></div></div>`; }
+  function evPaintSync(){ const x=document.querySelector('#panel .ev-sync.on'); if(!x||!evTok()) return; const h=document.createElement('div'); h.innerHTML=evSyncBox(); x.replaceWith(h.firstElementChild); }
+  const evKeepTx=()=>'채점은 이 기기와 서버에 함께 저장돼요. 제출할 평가표는 PDF로도 저장해 두세요.';
+  async function evLogin(code){ const r=await api('/api/ev/login',{json:{code},tok:''});
+    if(!r.ok||!r.j.token){ const er=r.j.error||''; toast(r.status===0?'서버에 연결할 수 없어요. 인터넷을 확인해 주세요':/접속코드|잠겼/.test(er)?er:'서버가 아직 새 버전이 아니에요. 관리자에게 알려 주세요'); return false; }
     try{ localStorage.setItem(evTokKey(),r.j.token); }catch(_){ toast('이 브라우저에는 로그인을 저장할 수 없어요'); return false; }
-    EVS.admin=!!r.j.admin; EVS.has=!!r.j.has_code;
-    evWrite(d=>{ d.list.forEach(x=>{ if(!x.su) x.p=1; }); });   // 이 기기에만 있던 채점도 올린다
-    await evPull(true); evSoon(); toast('평가관으로 로그인했어요 — 이제 모든 기기에 함께 저장돼요'); return true; }
+    evSetMe(r.j); evWrite(d=>{ d.since=0; d.list.forEach(x=>{ if(!x.su&&evMine(x)) x.p=1; }); });   // 이 기기에만 있던 내 채점도 올린다
+    await evPull(true); evSoon(); toast(`${r.j.who} 님으로 로그인했어요`); return true; }
+  function evGate(panel){ const n=evRead().list.filter(x=>x.p||!x.su).length;
+    panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'선착대장 평가관', s:'평가관만 들어올 수 있어요', back:'#ictc-judge', backLabel:'ICTC 평가관 전용으로'})}${evIa()}
+      <form class="ev-box ev-gate" id="evLog" novalidate><h3>평가관 로그인</h3><p class="ev-hint">관리자에게 받은 본인 접속코드를 넣어 주세요. 한 번 로그인하면 인터넷이 끊겨도 채점할 수 있어요.</p><label class="sr-only" for="evCode">평가관 접속코드</label><input id="evCode" type="password" autocomplete="off" placeholder="평가관 접속코드" enterkeyhint="go"><button type="submit" class="btn primary">로그인</button>${n?`<p class="ev-hint">이 기기에 아직 서버로 보내지 않은 채점이 ${n}개 있어요. 채점한 평가관이 로그인하면 이어서 볼 수 있어요.</p>`:''}</form></div>`;
+    const lg=$('#evLog'), c=$('#evCode'), bt=lg.querySelector('button');
+    lg.addEventListener('submit',async e=>{ e.preventDefault(); const v=c.value.trim(); if(!v){ c.focus(); return; } bt.disabled=true; bt.textContent='확인 중…'; const ok=await evLogin(v); bt.disabled=false; bt.textContent='로그인'; if(ok){ if(state.route==='ev-first') render(); } else c.select(); });
+    panel.firstElementChild.addEventListener('click',e=>{ if(e.target.closest('[data-ev-ext]')) location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href); }); }
+  // 평가관 관리(관리자): 사람마다 코드 하나. 코드는 서버에 해시로만 남아 다시 볼 수 없다 → 잊으면 같은 이름으로 새 코드를 정한다
+  async function evUsers(panel){ const rnd=()=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return String(a[0]%1e8).padStart(8,'0'); };
+    panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'평가관 관리', s:'사람마다 접속코드를 따로 정해요', back:'#ev-first', backLabel:'평가 목록으로'})}
+      <form class="ev-box ev-gate" id="evUf" novalidate><h3>평가관 등록</h3><label for="evUn">이름</label><input id="evUn" maxlength="20" autocomplete="off" placeholder="성명"><label for="evUc">접속코드 (6자 이상)</label><input id="evUc" maxlength="40" autocomplete="off" value="${rnd()}"><button type="submit" class="btn primary">등록</button><p class="ev-hint">코드를 잊었으면 같은 이름으로 다시 등록하세요. 새 코드로 바뀌고, 채점은 그대로 이어져요.</p><p class="ev-new-code" role="status" hidden></p></form>
+      <div class="ev-lh"><h3>등록된 평가관</h3></div><ul class="ev-ul"><li>불러오는 중…</li></ul></div>`;
+    const ul=panel.querySelector('.ev-ul'), show=l=>{ if(ul.isConnected) ul.innerHTML=l.length?l.map(x=>`<li><b>${esc(x.name)}</b><button type="button" class="btn ghost" data-uid="${x.id}" data-un="${esc(x.name)}">빼기</button></li>`).join(''):'<li>아직 등록된 평가관이 없어요.</li>'; };
+    $('#evUf').addEventListener('submit',async e=>{ e.preventDefault(); const n=$('#evUn'), c=$('#evUc'), out=panel.querySelector('.ev-new-code'), name=n.value.trim(), code=c.value.trim();
+      const r=await api('/api/ev/user',{json:{name,code},tok:evTok()}); if(!r.ok){ toast(r.j.error||'등록하지 못했어요'); return; } show(r.j.users); out.hidden=false; out.textContent=`${name} · 접속코드 ${code} — 지금만 보여요. 본인에게만 알려 주세요.`; n.value=''; c.value=rnd(); });
+    ul.addEventListener('click',async e=>{ const b=e.target.closest('[data-uid]'); if(!b||!confirm(`${b.dataset.un} 평가관을 뺄까요? 채점한 것은 남고, 로그인만 할 수 없게 돼요.`)) return; const r=await api('/api/ev/user-del',{json:{id:+b.dataset.uid},tok:evTok()}); if(r.ok) show(r.j.users); else toast(r.j.error||'빼지 못했어요'); });
+    const r=await api('/api/ev/users',{tok:evTok()}); if(r.ok) show(r.j.users); else if(ul.isConnected) ul.innerHTML=`<li>${esc(r.j.error||'불러오지 못했어요')}</li>`; }
   // 지운 평가: 서버에도 지웠다고 알린다(되돌리기를 누르면 다시 올림)
   function evTomb(r){ evWrite(x=>{ x.gone=(x.gone||[]).filter(y=>y.id!==r.id); if(r.su) x.gone.push({id:r.id,su:r.su}); }); }
   function evUntomb(id){ evWrite(x=>{ x.gone=(x.gone||[]).filter(y=>y.id!==id); const i=x.list.find(y=>y.id===id); if(i) i.p=1; }); }
@@ -6940,7 +6963,16 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   let evCurId=(()=>{ try{ return sessionStorage.getItem(EV_CUR)||''; }catch(_){ return ''; } })();
   const evCur=id=>{ evCurId=id||''; try{ if(id) sessionStorage.setItem(EV_CUR,id); else sessionStorage.removeItem(EV_CUR); }catch(_){ } };
 
-  const evSum=r=>EV_Q.reduce((n,q)=>n+(r.s[q.k]||0),0), evCnt=r=>EV_Q.filter(q=>r.s[q.k]).length, evPass=r=>evSum(r)>=EV_PASS;
+  const evSum=r=>EV_Q.reduce((n,q)=>n+(r.s[q.k]||0),0), evCnt=r=>EV_Q.filter(q=>r.s[q.k]).length, evNoTx=n=>Number.isInteger(n)?String(n):n.toFixed(2);
+  // 최종 판정(V296): 같은 응시일자·응시번호를 서로 다른 평가관 3명이 모두 완료했을 때만 평균으로 정한다. 모자라거나 겹치면 판정하지 않는다
+  function evVerdict(g){ const names=new Set(g.map(r=>r.w||'')), k=names.size, avg=g.reduce((a,r)=>a+evSum(r),0)/(g.length||1);
+    if(k<g.length||names.has('')) return {k:'chk',t:'중복 확인',tip:'같은 평가관의 채점이 둘 이상이거나 평가관 이름이 비어 있어요'};
+    if(k>EV_PANEL) return {k:'chk',t:`${k}명 확인`,tip:`평가관이 ${EV_PANEL}명보다 많아요`};
+    if(k<EV_PANEL) return {k:'wait',t:`평가 ${k}/${EV_PANEL}`,tip:`평가관 ${EV_PANEL}명이 모두 완료하면 정해져요`};
+    const ok=g.reduce((a,r)=>a+evSum(r),0)>=EV_PASS*EV_PANEL; return {k:ok?'ok':'no',t:ok?'합격':'불합격',avg,tip:`평가관 ${EV_PANEL}명 평균 ${evNoTx(avg)}점`}; }
+  const evTag=v=>`<span class="ev-tag ${v.k==='ok'||v.k==='no'?v.k:''}">${v.t}</span>`;
+  const evTally=gs=>{ const v=gs.map(evVerdict), n=k=>v.filter(x=>x.k===k).length; return {ok:n('ok'),no:n('no'),wait:n('wait'),chk:n('chk')}; };
+  const evTallyTx=(t,gs)=>`응시자 ${gs.length}명 · 합격 ${t.ok} · 불합격 ${t.no}${t.wait?` · 평가 대기 ${t.wait}`:''}${t.chk?` · 확인 필요 ${t.chk}`:''}`;
   const evKind=(q,v)=>v===q.max?'max':v===1?'min':'';   // 최고점·최저점은 사유를 적는다(평가표 비고 칸)
   const evNeed=r=>EV_Q.filter(q=>evKind(q,r.s[q.k])&&!String(r.m[q.k]||'').trim());
   const evToday=()=>new Date().toLocaleDateString('sv'), evDay=d=>String(d||'').replace(/-/g,'.');
@@ -6953,7 +6985,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     for(let i=0;i<200;i++){ const m=String(n).match(/^(.*?)(\d{1,12})(\D*)$/); if(!m) return ''; n=m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]; if(!day.some(r=>r.n===n)) return n; }
     return ''; }
   const evSame=(d,n,w,id)=>evRead().list.find(x=>x.id!==id&&x.d===d&&x.n===n&&(x.w||'')===w);   // 같은 날짜·응시번호·평가관 = 같은 평가(한 기기를 같이 써도 평가관이 다르면 따로)
-  const evFields=(id,n,d,w)=>`<div class="ev-f3"><label for="${id}No">응시번호<input id="${id}No" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(n)}"></label><label for="${id}Dt">응시일자<input id="${id}Dt" type="date" value="${esc(d)}"></label><label for="${id}Wh">평가관<input id="${id}Wh" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="성명" value="${esc(w)}"></label></div>`;
+  const evFields=(id,n,d,w,lock)=>`<div class="ev-f3"><label for="${id}No">응시번호<input id="${id}No" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${esc(n)}"></label><label for="${id}Dt">응시일자<input id="${id}Dt" type="date" value="${esc(d)}"></label><label for="${id}Wh">평가관<input id="${id}Wh" maxlength="20" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="성명" value="${esc(w)}"${lock?' readonly':''}></label></div>`;
   const evTop=(r,edit)=>`<div class="ev-top"><button type="button" class="pg-back" data-ev-act="back" aria-label="평가 목록으로">‹</button><div class="ev-tt"><h2>응시번호 ${esc(r.n)}</h2><p>선착대장 · ${evDay(r.d)}${r.w?` · ${esc(r.w)}`:''}</p></div>${edit?'<button type="button" class="ev-ed" data-ev-act="info" aria-expanded="false">고치기</button>':''}</div>`;
 
   let evFrom='';   // V295: 전체 결과에서 연 평가는 뒤로 가면 전체 결과로
@@ -6963,42 +6995,43 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   function renderDash(panel,s){ panel.innerHTML=secShell(s,`<div class="card prep">${secHead(s)}<p class="ev-soon">-준비중-</p><p>교육일정과 평가일정을 이곳에 모아 보여 드릴 예정이에요.</p></div>`); secNavSync(panel); }
   function renderJudge(panel,s){
     const to=(r,t,d,b)=>`<a class="lab-go" href="#${r}"><span class="lab-tx"><b>${t}${b?` <em>${b}</em>`:''}</b><span>${d}</span></span><span class="lab-ar" aria-hidden="true">›</span></a>`;
-    panel.innerHTML=secShell(s,`<div class="card ev-hub">${secHead(s)}<div class="lab-gos">${to('ev-first','선착대장 평가관',`실기 평가표 채점 · ${EV_PASS}점 이상 합격`)}${to('ev-cmd','지휘대장 평가관','평가표가 정해지면 열려요','준비중')}</div></div>`); secNavSync(panel);
+    panel.innerHTML=secShell(s,`<div class="card ev-hub">${secHead(s)}<div class="lab-gos">${to('ev-first','선착대장 평가관',`실기 평가표 채점 · ${EV_RULE}`)}${to('ev-cmd','지휘대장 평가관','평가표가 정해지면 열려요','준비중')}</div></div>`); secNavSync(panel);
   }
   function renderEvCmd(panel){
     panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'지휘대장 평가관', back:'#ictc-judge', backLabel:'ICTC 평가관 전용으로'})}<div class="ev-box"><p class="ev-soon">-준비중-</p><p>지휘대장 실기 평가표가 정해지면 선착대장과 같은 방식으로 열려요.</p></div></div>`;
   }
   function renderEval(panel){
-    evFlush(); evPull();
+    evFlush(); if(!evTok()){ evRec=null; document.body.classList.remove('evscore'); evGate(panel); return; } evPull();
+    if(evCurId==='@users'){ evRec=null; document.body.classList.remove('evscore'); if(evMe().admin){ evUsers(panel); return; } evCur(''); }
     if(evCurId==='@all'){ evRec=null; document.body.classList.remove('evscore'); evAll(panel); return; }
-    const r=evRec=(evCurId&&evRead().list.find(x=>x.id===evCurId))||null;
+    const r=evRec=(evCurId&&evList0().find(x=>x.id===evCurId&&(x.f||evMine(x))))||null;   // 다른 평가관이 채점 중인 것은 열지 않는다
     document.body.classList.toggle('evscore',!!(r&&!r.f));
     if(!r){ if(evCurId) evCur(''); evList(panel); } else if(r.f) evResult(panel,r); else evScore(panel,r);
   }
 
   // ── 평가 목록 ──
   function evList(panel){
-    const d=evRead(), by=(a,b)=>b.d.localeCompare(a.d)||b.t-a.t, on=d.list.filter(r=>!r.f).sort(by), fin=d.list.filter(r=>r.f).sort(by), ok=fin.filter(evPass).length; evSeen=evSig(d.list);
-    const row=r=>{ const n=evSum(r); return `<li><button type="button" class="ev-op" data-ev-open="${esc(r.id)}"><b>응시번호 ${esc(r.n)}</b><small>${evDay(r.d)}${r.w?' · '+esc(r.w):''}</small><strong>${n}점</strong><span class="ev-tag ${r.f?(evPass(r)?'ok':'no'):''}">${r.f?(evPass(r)?'합격':'불합격'):`${evCnt(r)}/${EV_N}`}</span></button><button type="button" class="ev-del" data-ev-del="${esc(r.id)}" aria-label="응시번호 ${esc(r.n)} 평가 지우기">${pgIcon('del')}</button></li>`; };
-    panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'선착대장 평가관', s:`${EV_N}개 지표 · 100점 만점 · ${EV_PASS}점 이상 합격`, back:'#ictc-judge', backLabel:'ICTC 평가관 전용으로'})}${evWarn()}${evIa()}${evSyncBox()}
-      ${fin.length?`<button type="button" class="ev-box ev-allgo" data-ev-act="all"><span><b>전체 결과 보기</b><small>평가 완료 ${fin.length}명 · 합격 ${ok} · 불합격 ${fin.length-ok} · 결과표 PDF·엑셀 출력</small></span><i aria-hidden="true">›</i></button>`:''}
-      <form class="ev-box ev-new" id="evNew" novalidate>${evFields('evn',evNextNo(d.list),evToday(),d.who||'')}<button type="submit" class="btn primary">채점 시작</button><p class="ev-hint">${evTok()?'채점 내용은 누를 때마다 이 기기와 서버에 함께 저장돼요':'채점 내용은 누를 때마다 이 기기에만 저장돼요'}. 응시자 이름은 적지 마세요.</p></form>
-      ${on.length?`<div class="ev-lh"><h3>채점 중</h3><span>${on.length}명 · 누르면 이어서 채점</span></div><ul class="ev-li">${on.map(row).join('')}</ul>`:''}
-      ${fin.length?`<div class="ev-lh"><h3>평가 완료</h3><span>${fin.length}명 · 합격 ${ok} · 불합격 ${fin.length-ok}</span></div><ul class="ev-li">${fin.map(row).join('')}</ul>`:''}</div>`;
+    const d=evRead(), me=evMe(), list=evList0(), by=(a,b)=>b.d.localeCompare(a.d)||b.t-a.t, on=list.filter(r=>!r.f).sort(by), fin=list.filter(r=>r.f).sort(by), gs=evGroups(fin), tx=evTallyTx(evTally(gs),gs), left=d.list.length-list.length; evSeen=evSig(d.list);
+    const row=r=>{ const n=evSum(r); return `<li><button type="button" class="ev-op" data-ev-open="${esc(r.id)}"><b>응시번호 ${esc(r.n)}</b><small>${evDay(r.d)}${r.w?' · '+esc(r.w):''}</small><strong>${n}점</strong>${r.f?evTag(evVerdict(evTeam(r))):`<span class="ev-tag">${evCnt(r)}/${EV_N}</span>`}</button>${evMine(r)?`<button type="button" class="ev-del" data-ev-del="${esc(r.id)}" aria-label="응시번호 ${esc(r.n)} 평가 지우기">${pgIcon('del')}</button>`:''}</li>`; };
+    panel.innerHTML=`<div class="ev">${pgHead({img:evIcon(), t:'선착대장 평가관', s:`${EV_N}개 지표 · 100점 만점 · ${EV_RULE}`, back:'#ictc-judge', backLabel:'ICTC 평가관 전용으로'})}${evWarn()}${evIa()}${evSyncBox()}
+      ${fin.length?`<button type="button" class="ev-box ev-allgo" data-ev-act="all"><span><b>전체 결과 보기</b><small>${tx} · 결과표 PDF·엑셀 출력</small></span><i aria-hidden="true">›</i></button>`:''}
+      <form class="ev-box ev-new" id="evNew" novalidate>${evFields('evn',evNextNo(d.list),evToday(),me.admin?d.who||'':me.who,!me.admin)}<button type="submit" class="btn primary">채점 시작</button><p class="ev-hint">채점 내용은 누를 때마다 이 기기와 서버에 함께 저장돼요. 응시자 이름은 적지 마세요.</p></form>${left?`<p class="ev-hint">이 기기에 다른 이름으로 채점한 것이 ${left}개 남아 있어요. 그 평가관이 로그인하면 서버로 올라가요.</p>`:''}
+      ${on.length?`<div class="ev-lh"><h3>채점 중</h3><span>${on.length}건 · 내 채점은 누르면 이어서</span></div><ul class="ev-li">${on.map(row).join('')}</ul>`:''}
+      ${fin.length?`<div class="ev-lh"><h3>평가 완료</h3><span>채점 ${fin.length}건</span></div><ul class="ev-li">${fin.map(row).join('')}</ul>`:''}</div>`;
     const no=$('#evnNo'), dt=$('#evnDt'), wh=$('#evnWh');
     $('#evNew').addEventListener('submit',e=>{ e.preventDefault();
       const n=no.value.trim().replace(/\s+/g,' '), day=dt.value||evToday(), w=wh.value.trim();
       if(!n){ toast('응시번호를 적어 주세요'); no.focus(); return; }
+      if(!w||w==='관리자'){ toast('평가관 성명을 적어 주세요'); wh.focus(); return; }
       const old=evSame(day,n,w);
       if(old){ evOpen(old.id); toast(`이미 있는 응시번호예요 — ${n}번 평가를 열었어요`); return; }
       const r={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), n, d:day, w, s:{}, c:{}, m:{}, op:'', t:Date.now(), u:Date.now(), f:0, p:1};
       evWrite(x=>{ x.who=w; x.list.push(r); }); evOpen(r.id); });
-    const lg=$('#evLog'); if(lg) lg.addEventListener('submit',async e=>{ e.preventDefault(); const c=$('#evCode'), v=c.value.trim(), bt=lg.querySelector('button'); if(!v){ c.focus(); return; } bt.disabled=true; bt.textContent='확인 중…'; const ok=await evLogin(v); bt.disabled=false; bt.textContent='로그인'; if(ok&&state.route==='ev-first'&&!evCurId) render(); else if(!ok){ c.select(); } });
     panel.firstElementChild.addEventListener('click',async e=>{ const b=e.target.closest('button'); if(!b) return;
-      if(b.dataset.evOpen){ evOpen(b.dataset.evOpen); return; }
+      if(b.dataset.evOpen){ const x=list.find(y=>y.id===b.dataset.evOpen); if(x&&!x.f&&!evMine(x)){ toast('다른 평가관이 채점 중이에요. 완료하면 볼 수 있어요'); return; } evOpen(b.dataset.evOpen); return; }
       if(b.dataset.evAct==='all'){ evOpen('@all'); return; }
-      if(b.dataset.evAct==='out'){ const t=evTok(); evLogout(true); if(t) api('/api/ev/logout',{json:{},tok:t}); toast('로그아웃했어요 — 이제 이 기기에만 저장돼요'); render(); return; }
-      if(b.dataset.evAct==='code'){ const v=prompt('새 평가관 접속코드(4자 이상). 비우면 관리자 코드로만 들어와요.\n바꾸면 다른 평가관은 새 코드로 다시 로그인해야 해요.',''); if(v===null) return; const r=await api('/api/ev/code',{json:{code:v.trim()},tok:evTok()}); if(r.ok){ EVS.has=!!r.j.has_code; evPaintSync(); toast(r.j.has_code?'평가관 접속코드를 정했어요':'접속코드를 지웠어요(관리자 코드로만 입장)'); } else toast(r.j.error||'바꾸지 못했어요'); return; }
+      if(b.dataset.evAct==='users'){ evOpen('@users'); return; }
+      if(b.dataset.evAct==='out'){ evOut0(); return; }
       if('evExt' in b.dataset){ location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href); return; }
       const id=b.dataset.evDel; if(!id) return;
       if(!b.classList.contains('arm')){ const h=b.innerHTML; b.classList.add('arm'); b.textContent='지우기'; setTimeout(()=>{ if(b.isConnected){ b.classList.remove('arm'); b.innerHTML=h; } },3000); return; }   // 두 번 눌러야 지움
@@ -7006,64 +7039,60 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       toast('평가를 지웠어요',()=>{ if(gone) evWrite(x=>{ if(!x.list.some(y=>y.id===id)) x.list.push(gone); }); evUntomb(id); if(state.route==='ev-first'&&!evCurId) render(); }); });
   }
 
-  // ── 전체 결과(V295) — 평가 완료한 응시자를 한 표로. 응시일자로 거르고, 결과표 PDF·평가표 모아 PDF·엑셀(CSV)로 낸다 ──
+  // ── 전체 결과(V295) — 응시자 한 명이 한 줄(V296: 평가관 3명 평균으로 최종 판정). 응시일자로 거르고, 결과표 PDF·평가표 모아 PDF·엑셀(CSV)로 낸다 ──
   let evAllDay='';
-  const evCatSum=(r,c)=>c.q.reduce((a,q)=>a+(r.s[q.k]||0),0), evNoCmp=(a,b)=>String(a).localeCompare(String(b),'ko',{numeric:true});
-  function evAllRows(day){ const fin=evRead().list.filter(r=>r.f); return fin.filter(r=>day==='all'||r.d===day).sort((a,b)=>a.d.localeCompare(b.d)||evNoCmp(a.n,b.n)||(a.w||'').localeCompare(b.w||'','ko')); }
+  const evCatSum=(r,c)=>c.q.reduce((a,q)=>a+(r.s[q.k]||0),0), evCatAvg=(g,c)=>g.reduce((a,r)=>a+evCatSum(r,c),0)/g.length, evNoCmp=(a,b)=>String(a).localeCompare(String(b),'ko',{numeric:true});
+  function evAllRows(day){ const fin=evList0().filter(r=>r.f); return fin.filter(r=>day==='all'||r.d===day).sort((a,b)=>a.d.localeCompare(b.d)||evNoCmp(a.n,b.n)||(a.w||'').localeCompare(b.w||'','ko')); }
   function evGroups(rows){ const m=new Map(); rows.forEach(r=>{ const k=r.d+'\u0000'+r.n; if(!m.has(k)) m.set(k,[]); m.get(k).push(r); }); return [...m.values()]; }
   function evAll(panel){
-    const d=evRead(), fin=d.list.filter(r=>r.f), days=[...new Set(fin.map(r=>r.d))].sort().reverse(); evSeen=evSig(d.list);
+    const list=evList0(), fin=list.filter(r=>r.f), days=[...new Set(fin.map(r=>r.d))].sort().reverse(); evSeen=evSig(evRead().list);
     let day=evAllDay; if(day!=='all'&&!days.includes(day)) day=days[0]||'all'; evAllDay=day;
-    const rows=evAllRows(day), groups=evGroups(rows), ok=rows.filter(evPass).length, avg=rows.length?(rows.reduce((a,r)=>a+evSum(r),0)/rows.length):0;
-    const wip=d.list.filter(r=>!r.f&&(day==='all'||r.d===day)).length, all=day==='all';
-    const tr=(r,i,g)=>`<tr data-ev-open="${esc(r.id)}" tabindex="0" class="${g.length>1&&i>0?'sub':''}">${all?`<td>${evDay(r.d)}</td>`:''}<th scope="row">${i===0?esc(r.n):''}</th><td>${esc(r.w||'-')}</td><td class="sum">${evSum(r)}</td><td><span class="ev-tag ${evPass(r)?'ok':'no'}">${evPass(r)?'합격':'불합격'}</span></td>${EV_SHEET.map(c=>`<td>${evCatSum(r,c)}</td>`).join('')}</tr>`;
-    const avgRow=g=>{ const a=g.reduce((x,r)=>x+evSum(r),0)/g.length; return `<tr class="avg">${all?'<td></td>':''}<th scope="row"></th><td>평균 (${g.length}명)</td><td class="sum">${a.toFixed(1)}</td><td><small>${a>=EV_PASS?'70 이상':'70 미만'}</small></td>${EV_SHEET.map(c=>`<td>${(g.reduce((x,r)=>x+evCatSum(r,c),0)/g.length).toFixed(1)}</td>`).join('')}</tr>`; };
-    panel.innerHTML=`<div class="ev ev-allv">${pgHead({img:evIcon(), t:'전체 결과', s:'선착대장 실기 평가 · 평가 완료한 응시자', back:'#ev-first', backLabel:'평가 목록으로'})}${evSyncBox()}
+    const rows=evAllRows(day), groups=evGroups(rows), t=evTally(groups), wip=list.filter(r=>!r.f&&(day==='all'||r.d===day)).length, all=day==='all';
+    const tr=g=>{ const r=g[0], v=evVerdict(g), done=v.avg!=null; return `<tr>${all?`<td>${evDay(r.d)}</td>`:''}<th scope="row">${esc(r.n)}</th><td class="sum">${done?evNoTx(v.avg):'-'}</td><td>${evTag(v)}</td><td class="ev-who">${g.map(x=>`<button type="button" data-ev-open="${esc(x.id)}" aria-label="${esc(x.w||'이름 없음')} ${evSum(x)}점 평가 열기">${esc(x.w||'-')} <b>${evSum(x)}</b></button>`).join('')}</td>${EV_SHEET.map(c=>`<td>${done?evNoTx(evCatAvg(g,c)):'-'}</td>`).join('')}</tr>`; };
+    panel.innerHTML=`<div class="ev ev-allv">${pgHead({img:evIcon(), t:'전체 결과', s:EV_RULE, back:'#ev-first', backLabel:'평가 목록으로'})}${evSyncBox()}
       <div class="ev-box ev-af"><label for="evDay">응시일자</label><select id="evDay">${days.map(x=>`<option value="${x}"${x===day?' selected':''}>${evDay(x)}</option>`).join('')}<option value="all"${all?' selected':''}>전체 날짜</option></select>
-        <p class="ev-as"><b>${rows.length}</b>건 · 합격 <b class="ok">${ok}</b> · 불합격 <b class="no">${rows.length-ok}</b>${rows.length?` · 평균 <b>${avg.toFixed(1)}</b>점`:''}</p>${wip?`<p class="ev-hint">채점 중인 ${wip}건은 표에 넣지 않았어요(평가 완료를 누르면 들어가요).</p>`:''}</div>
+        <p class="ev-as">응시자 <b>${groups.length}</b>명 · 합격 <b class="ok">${t.ok}</b> · 불합격 <b class="no">${t.no}</b>${t.wait?` · 평가 대기 <b>${t.wait}</b>`:''}${t.chk?` · 확인 필요 <b>${t.chk}</b>`:''}</p>${t.chk?'<p class="ev-hint">확인 필요: 같은 평가관이 두 번 채점했거나 평가관이 3명보다 많아 판정하지 않았어요. 잘못 만든 채점을 지워 주세요.</p>':''}${wip?`<p class="ev-hint">채점 중인 ${wip}건은 표에 넣지 않았어요(평가 완료를 누르면 들어가요).</p>`:''}</div>
       ${rows.length?`<div class="ev-acts ev-outs"><button type="button" class="btn primary" data-ev-act="sum-pdf">결과표 PDF</button><button type="button" class="btn" data-ev-act="all-pdf">평가표 모아 PDF</button><button type="button" class="btn" data-ev-act="csv">엑셀(CSV)</button></div>
-      <div class="ev-atw" role="region" aria-label="전체 결과 표 (옆으로 밀어 보기)" tabindex="0"><table class="ev-at${all?' all':''}"><thead><tr>${all?'<th scope="col">응시일자</th>':''}<th scope="col">응시번호</th><th scope="col">평가관</th><th scope="col">합계<small>100</small></th><th scope="col">결과</th>${EV_SHEET.map(c=>`<th scope="col">${esc(c.s)}<small>${evMax(c)}</small></th>`).join('')}</tr></thead>
-      <tbody>${groups.map(g=>g.map((r,i)=>tr(r,i,g)).join('')+(g.length>1?avgRow(g):'')).join('')}</tbody></table></div><p class="ev-hint">줄을 누르면 그 평가가 열려요. 같은 응시자를 평가관 여러 명이 채점하면 평균 줄이 함께 나와요(참고용).</p>`:`<div class="ev-box"><p class="ev-hint">아직 평가 완료한 응시자가 없어요.</p></div>`}</div>`;
+      <div class="ev-atw" role="region" aria-label="전체 결과 표 (옆으로 밀어 보기)" tabindex="0"><table class="ev-at${all?' all':''}"><thead><tr>${all?'<th scope="col">응시일자</th>':''}<th scope="col">응시번호</th><th scope="col">평균<small>100</small></th><th scope="col">최종</th><th scope="col">평가관 점수</th>${EV_SHEET.map(c=>`<th scope="col">${esc(c.s)}<small>평균/${evMax(c)}</small></th>`).join('')}</tr></thead>
+      <tbody>${groups.map(tr).join('')}</tbody></table></div><p class="ev-hint">평가관 이름을 누르면 그 평가가 열려요. 평가관 ${EV_PANEL}명이 모두 완료해야 평균과 최종 결과가 나와요.</p>`:`<div class="ev-box"><p class="ev-hint">아직 평가 완료한 응시자가 없어요.</p></div>`}</div>`;
     const root=panel.firstElementChild;
     $('#evDay').addEventListener('change',e=>{ evAllDay=e.target.value; render(); });
-    const open=t=>{ const x=t.closest('tr[data-ev-open]'); if(x) evOpen(x.dataset.evOpen); };
-    root.querySelector('.ev-at')&&root.querySelector('.ev-at').addEventListener('click',e=>open(e.target));
-    root.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.matches('tr[data-ev-open]')) open(e.target); });
-    root.addEventListener('click',async e=>{ const b=e.target.closest('[data-ev-act]'); if(!b) return; const a=b.dataset.evAct;
-      if(a==='out'){ const t=evTok(); evLogout(true); if(t) api('/api/ev/logout',{json:{},tok:t}); render(); return; }
+    root.addEventListener('click',async e=>{ const o=e.target.closest('[data-ev-open]'); if(o){ evOpen(o.dataset.evOpen); return; } const b=e.target.closest('[data-ev-act]'); if(!b) return; const a=b.dataset.evAct;
+      if(a==='users'){ evOpen('@users'); return; } if(a==='out'){ evOut0(); return; }
       if(a!=='sum-pdf'&&a!=='all-pdf'&&a!=='csv') return; if(b.disabled) return;
       const tag=day==='all'?'전체':day;
-      if(a==='csv'){ evOut(new File(['\ufeff'+evCsv(rows)],`선착대장_실기평가_결과_${tag}.csv`,{type:'text/csv'}),'엑셀(CSV) 파일'); return; }
+      if(a==='csv'){ evOut(new File(['\ufeff'+evCsv(groups)],`선착대장_실기평가_결과_${tag}.csv`,{type:'text/csv'}),'엑셀(CSV) 파일'); return; }
       const t0=b.textContent; b.disabled=true;
-      try{ const f=a==='sum-pdf'?await evSumPdf(rows,day):await evAllPdf(rows,tag,n=>{ b.textContent=`만드는 중 ${n}/${rows.length}`; }); await evOut(f,a==='sum-pdf'?'결과표 PDF':'평가표 PDF'); }
+      try{ const f=a==='sum-pdf'?await evSumPdf(groups,day):await evAllPdf(rows,tag,n=>{ b.textContent=`만드는 중 ${n}/${rows.length}`; }); await evOut(f,a==='sum-pdf'?'결과표 PDF':'평가표 PDF'); }
       catch(er){ console.warn(er); toast('PDF를 만들지 못했어요. 엑셀(CSV)을 써 주세요'); }
       finally{ b.disabled=false; b.textContent=t0; } });
   }
   async function evOut(file,what){
     if(EV_SHFIRST&&navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); return; }catch(er){ if(er&&er.name==='AbortError') return; } }
     dlFile(file); toast(EV_INAPP?'저장된 파일이 안 보이면 크롬·사파리로 열어 주세요':`${what}을 저장했어요`); }
-  function evCsv(rows){ const q=v=>{ const t=String(v==null?'':v); return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
-    const head=['응시일자','응시번호','평가관',...EV_SHEET.map(c=>`${c.t}(${evMax(c)})`),...EV_Q.map(q=>`${q.t}(${q.max})`),'합계(100)','결과','종합 평가의견'];
-    return [head,...rows.map(r=>[r.d,r.n,r.w||'',...EV_SHEET.map(c=>evCatSum(r,c)),...EV_Q.map(q=>r.s[q.k]||0),evSum(r),evPass(r)?'합격':'불합격',(r.op||'').trim()])].map(l=>l.map(q).join(',')).join('\r\n'); }
+  function evCsv(gs){ const q=v=>{ let t=String(v==null?'':v); if(/^[=+\-@]/.test(t)) t="'"+t; return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t; };
+    const m=Math.max(EV_PANEL,...gs.map(g=>g.length)), ix=Array.from({length:m},(_,i)=>i);
+    const head=['응시일자','응시번호','최종 결과','평균(100)',...ix.flatMap(i=>[`평가관${i+1}`,`평가관${i+1} 점수`]),...EV_SHEET.map(c=>`${c.t} 평균(${evMax(c)})`),...EV_Q.map(x=>`${x.t} 평균(${x.max})`),...ix.map(i=>`평가관${i+1} 종합의견`)];
+    return [head,...gs.map(g=>{ const v=evVerdict(g), done=v.avg!=null; return [g[0].d,g[0].n,v.t.replace('/',' / '),done?evNoTx(v.avg):'',...ix.flatMap(i=>g[i]?[g[i].w||'',evSum(g[i])]:['','']),...EV_SHEET.map(c=>done?evNoTx(evCatAvg(g,c)):''),...EV_Q.map(x=>done?evNoTx(g.reduce((a,r)=>a+(r.s[x.k]||0),0)/g.length):''),...ix.map(i=>g[i]?(g[i].op||'').trim():'')]; })].map(l=>l.map(q).join(',')).join('\r\n'); }
   const evJpg=async cs=>Promise.all(cs.map(async c=>({w:c.width,h:c.height,data:new Uint8Array(await (await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.9))).arrayBuffer())})));
   async function evAllPdf(rows,tag,step){ const out=[]; for(let i=0;i<rows.length;i++){ step&&step(i+1); const sh=await evSheet(rows[i]); out.push(...await evJpg(sh.pages)); sh.pages.forEach(c=>{ c.width=c.height=0; }); }
-    return new File([pdfFromJpegs(out)],`선착대장_실기평가표_모음_${tag}_${rows.length}명.pdf`,{type:'application/pdf'}); }
-  // 결과표: 가로 A4, 한 쪽에 22줄 — 응시일자·응시번호·평가관·항목별 점수·합계·결과
-  async function evSumPdf(rows,day){
+    return new File([pdfFromJpegs(out)],`선착대장_실기평가표_모음_${tag}_${evGroups(rows).length}명_${rows.length}건.pdf`,{type:'application/pdf'}); }
+  // 결과표: 가로 A4, 응시자 한 명이 한 줄 — 평가관 3명 점수·항목별 평균·평균·최종 결과
+  async function evSumPdf(gs,day){
     try{ if(document.fonts&&document.fonts.ready) await Promise.race([document.fonts.ready,sleep(1500)]); }catch(_){ }
     const K=2, W=1754, H=1240, M=70, FF='"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif', F=(w,z)=>`${w} ${z}px ${FF}`;
-    const cols=[['순번',70],['응시일자',150],['응시번호',170],['평가관',170],...EV_SHEET.map(c=>[`${c.s}(${evMax(c)})`,150]),['합계(100)',140],['결과',120]];
+    const cols=[['순번',60],['응시일자',130],['응시번호',140],...Array.from({length:EV_PANEL},(_,i)=>[`평가관${i+1}`,165]),...EV_SHEET.map(c=>[`${c.s}(${evMax(c)})`,132]),['평균(100)',120],['최종',125]];
     const tot=cols.reduce((a,c)=>a+c[1],0), sc=(W-2*M)/tot; cols.forEach(c=>{ c[1]*=sc; });
-    const RH=40, HH=52, TOP=200, per=Math.floor((H-TOP-HH-90)/RH), np=Math.max(1,Math.ceil(rows.length/per)), ok=rows.filter(evPass).length;
-    const avg=rows.length?(rows.reduce((a,r)=>a+evSum(r),0)/rows.length).toFixed(1):'0', made=new Date().toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
+    const RH=40, HH=52, TOP=200, per=Math.floor((H-TOP-HH-90)/RH), np=Math.max(1,Math.ceil(gs.length/per));
+    const made=new Date().toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'});
     const pages=[]; for(let p=0;p<np;p++){ const cv=document.createElement('canvas'); cv.width=W*K; cv.height=H*K; const g=cv.getContext('2d'); g.scale(K,K); g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.textBaseline='middle';
-      const tx=(t,x,y,f,al,col)=>{ g.font=f; g.fillStyle=col||'#111'; g.textAlign=al||'center'; g.fillText(t,x,y); };
+      const tx=(t,x,y,f,al,col,mw)=>{ g.font=f; g.fillStyle=col||'#111'; g.textAlign=al||'center'; mw?g.fillText(t,x,y,mw):g.fillText(t,x,y); };
       tx('선착대장 자격인증 실기 평가 결과',W/2,M+30,F(700,34));
-      tx(`응시일자: ${day==='all'?'전체':evDay(day)}   ·   ${rows.length}명 평가   ·   합격 ${ok}명 · 불합격 ${rows.length-ok}명   ·   평균 ${avg}점   ·   ${EV_PASS}점 이상 합격`,W/2,M+80,F(400,20));
+      tx(`응시일자: ${day==='all'?'전체':evDay(day)}   ·   ${evTallyTx(evTally(gs),gs)}   ·   ${EV_RULE}`,W/2,M+80,F(400,20));
       let y=TOP; g.fillStyle='#F1F2F4'; g.fillRect(M,y,W-2*M,HH); let x=M; cols.forEach(c=>{ tx(c[0],x+c[1]/2,y+HH/2,F(700,18)); x+=c[1]; }); y+=HH;
-      rows.slice(p*per,(p+1)*per).forEach((r,i)=>{ const n=p*per+i+1, v=[String(n),evDay(r.d),r.n,r.w||'',...EV_SHEET.map(c=>String(evCatSum(r,c))),String(evSum(r)),evPass(r)?'합격':'불합격'];
+      gs.slice(p*per,(p+1)*per).forEach((m,i)=>{ const n=p*per+i+1, r=m[0], z=evVerdict(m), done=z.avg!=null, who=Array.from({length:EV_PANEL},(_,j)=>m[j]?`${m[j].w||'-'} ${evSum(m[j])}${j===EV_PANEL-1&&m.length>EV_PANEL?` 외 ${m.length-EV_PANEL}`:''}`:'-'), v=[String(n),evDay(r.d),r.n,...who,...EV_SHEET.map(c=>done?evNoTx(evCatAvg(m,c)):'-'),done?evNoTx(z.avg):'-',z.t];
         if(i%2) { g.fillStyle='#FAFAFB'; g.fillRect(M,y,W-2*M,RH); }
-        let x=M; v.forEach((t,j)=>{ const last=j===v.length-1; tx(t,x+cols[j][1]/2,y+RH/2,F(j===v.length-2||last?700:400,18),'center',last?(evPass(r)?'#067647':'#B42318'):'#111'); x+=cols[j][1]; });
+        let x=M; v.forEach((t,j)=>{ const last=j===v.length-1; tx(t,x+cols[j][1]/2,y+RH/2,F(j===v.length-2||last?700:400,18),'center',last?(z.k==='ok'?'#067647':z.k==='no'?'#B42318':'#93590B'):'#111',cols[j][1]-12); x+=cols[j][1]; });
         g.strokeStyle='#D0D3D9'; g.lineWidth=1; g.beginPath(); g.moveTo(M,y+RH); g.lineTo(W-M,y+RH); g.stroke(); y+=RH; });
       g.strokeStyle='#111'; g.lineWidth=2; g.strokeRect(M,TOP,W-2*M,y-TOP); let cx=M; cols.slice(0,-1).forEach(c=>{ cx+=c[1]; g.lineWidth=1; g.beginPath(); g.moveTo(cx,TOP); g.lineTo(cx,y); g.stroke(); });
       tx(`만든 시각 ${made}`,M,H-50,F(400,16),'left','#555'); tx(`${p+1} / ${np}쪽`,W-M,H-50,F(400,16),'right','#555');
@@ -7078,13 +7107,13 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       <div role="group" aria-label="세부지표">${q.d.map((d,j)=>`<button type="button" class="ev-c" data-ev-c="${j}" aria-pressed="false"><i aria-hidden="true"></i><span>${esc(d[0])}${d[1]?` <small>(${esc(d[1])})</small>`:''}</span></button>`).join('')}</div>
       <div class="ev-sc" role="group" aria-label="평점, 배점 ${q.max}점">${Array.from({length:q.max},(_,i)=>i+1).map(n=>`<button type="button" data-ev-s="${n}" aria-pressed="false" aria-label="${n}점"><b>${n}</b>${n===1?'<small>최저</small>':n===q.max?'<small>최고</small>':''}</button>`).join('')}</div>
       <div class="ev-m" hidden><label for="evm-${q.k}"><b></b> <span>누르면 문구가 들어가요</span></label><div class="ev-hs">${q.d.map((_,j)=>`<button type="button" data-ev-h="${j}" aria-pressed="false"></button>`).join('')}</div><textarea id="evm-${q.k}" rows="2" maxlength="200" placeholder="직접 적어도 돼요"></textarea></div></section>`;
-    panel.innerHTML=`<div class="ev">${evTop(r,true)}${evWarn()}<div class="ev-box ev-info" hidden>${evFields('evi',r.n,r.d,r.w)}</div>
+    panel.innerHTML=`<div class="ev">${evTop(r,true)}${evWarn()}<div class="ev-box ev-info" hidden>${evFields('evi',r.n,r.d,r.w||evMe().who||'',!evMe().admin)}</div>
       <nav class="ev-nav" aria-label="평가항목 바로가기">${EV_SHEET.map(c=>`<button type="button" data-ev-cat="${c.k}"><b>${c.s}</b><small></small></button>`).join('')}</nav>
       ${EV_SHEET.map(c=>`<div class="ev-cat" id="evc-${c.k}"><h3>${esc(c.t)}</h3><span></span></div>${c.q.map(card).join('')}`).join('')}
       <section class="ev-box ev-fin" aria-labelledby="evOpT"><h3 id="evOpT">종합 평가의견</h3><p class="ev-hint">전체적으로 잘한 점과 부족한 점을 적어 주세요. 개인별 평가 결과를 통보할 때 주요 의견으로 들어가요.</p>
         <textarea id="evOp" rows="6" maxlength="1000" aria-labelledby="evOpT"></textarea><div class="ev-opr"><button type="button" class="btn" data-ev-act="draft">채점 내용으로 초안 넣기</button><span></span></div>
         <p class="ev-end" role="status"></p><button type="button" class="btn" data-ev-act="done"></button></section>
-      <div class="ev-bar" role="region" aria-label="채점 현황"><div><p class="ev-bs"><b></b><span>/100점</span><em></em></p>${evTrack(0)}</div><button type="button" class="ev-nx" data-ev-act="next"></button></div></div>`;
+      <div class="ev-bar" role="region" aria-label="채점 현황"><div><p class="ev-bs"><b></b><span>/100점</span></p>${evTrack(0)}</div><button type="button" class="ev-nx" data-ev-act="next"></button></div></div>`;
     const root=panel.firstElementChild, el=k=>root.querySelector(`[data-ev-q="${k}"]`), op=$('#evOp'), memo=new Set(), last={k:'',t:0};
     op.value=r.op||''; EV_Q.forEach(q=>{ $('#evm-'+q.k).value=r.m[q.k]||''; });
 
@@ -7097,12 +7126,11 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       x.querySelectorAll('[data-ev-s]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.evS===v)));
       x.querySelectorAll('[data-ev-c]').forEach(b=>b.setAttribute('aria-pressed',String(!!r.c[q.k+'-'+b.dataset.evC])));
       paintMemo(q); }
-    function paintSum(){ const n=evSum(r), k=evCnt(r), all=k===EV_N, need=evNeed(r).length, say=!!(r.op||'').trim(), em=root.querySelector('.ev-bs em');
+    function paintSum(){ const n=evSum(r), k=evCnt(r), all=k===EV_N, need=evNeed(r).length, say=!!(r.op||'').trim();
       EV_SHEET.forEach(c=>{ const g=c.q.filter(q=>r.s[q.k]).length, p=c.q.reduce((a,q)=>a+(r.s[q.k]||0),0), b=root.querySelector(`[data-ev-cat="${c.k}"]`);
         b.querySelector('small').textContent=`${g}/${c.q.length}`; b.classList.toggle('full',g===c.q.length); b.setAttribute('aria-label',`${c.t}, ${c.q.length}개 중 ${g}개 채점`);
         root.querySelector(`#evc-${c.k} span`).textContent=g?`${p} / ${evMax(c)}점`:`${evMax(c)}점`; });
       root.querySelector('.ev-bs b').textContent=n; root.querySelector('.ev-bar .ev-tr i').style.width=n+'%';
-      em.textContent=!all?'':evPass(r)?'합격':'불합격'; em.className=evPass(r)?'ok':'no';
       root.querySelector('.ev-nx').textContent=!all?`미채점 ${EV_N-k}개 ›`:need?'사유 쓰기 ›':!say?'의견 쓰기 ›':'평가 완료';
       root.querySelector('.ev-end').textContent=!all?`아직 채점하지 않은 지표가 ${EV_N-k}개 있어요.`:need?`최고·최저점 사유가 ${need}개 비어 있어요.`:!say?'종합 평가의견이 비어 있어요.':`${EV_N}개 지표를 모두 채점했어요.`;
       root.querySelector('[data-ev-act="done"]').textContent=all&&(need||!say)?'이대로 평가 완료':'평가 완료';
@@ -7164,10 +7192,10 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   // ── 결과 ──
   const EV_SHFIRST=EV_INAPP||/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);   // 아이폰·앱 속 브라우저는 내려받기 대신 공유 시트의 '파일에 저장'
   function evResult(panel,r){
-    const n=evSum(r), ok=evPass(r);
+    const n=evSum(r), team=evTeam(r), v=evVerdict(team), mine=evMine(r); evGSeen=evSig(team);
     panel.innerHTML=`<div class="ev">${evTop(r)}${evWarn()}
-      <section class="ev-box ev-rs ${ok?'ok':'no'}" aria-label="평가 결과"><p class="ev-rn"><b>${n}</b>/ 100점</p><p class="ev-rv">${ok?'합격':'불합격'}</p>${evTrack(n)}<p class="ev-hint">${EV_PASS}점 이상 합격 · 평가관 1명이 매긴 점수 기준</p></section>
-      <div class="ev-acts"><button type="button" class="btn primary wide" data-ev-act="new">다음 응시자 채점</button><button type="button" class="btn" data-ev-act="pdf">평가표 PDF 저장</button><button type="button" class="btn" data-ev-act="share">평가표 공유</button><button type="button" class="btn" data-ev-act="copy">글로 복사</button><button type="button" class="btn" data-ev-act="edit">점수 고치기</button></div>
+      <section class="ev-box ev-rs ${v.k==='ok'||v.k==='no'?v.k:''}" aria-label="평가 결과"><p class="ev-hint">${mine&&!evMe().admin?'내가 매긴 점수':`${esc(r.w||'평가관')} 점수`}</p><p class="ev-rn"><b>${n}</b>/ 100점</p>${evTrack(n)}<p class="ev-rv">최종 ${v.t}</p><p class="ev-hint">${v.tip}<br>${EV_RULE}</p></section>
+      <div class="ev-acts"><button type="button" class="btn primary wide" data-ev-act="new">다음 응시자 채점</button><button type="button" class="btn" data-ev-act="pdf">평가표 PDF 저장</button><button type="button" class="btn" data-ev-act="share">평가표 공유</button><button type="button" class="btn" data-ev-act="copy">글로 복사</button>${mine?'<button type="button" class="btn" data-ev-act="edit">점수 고치기</button>':''}</div>
       <p class="ev-hint ev-keep">${evKeepTx()}</p>
       <section class="ev-box ev-tb"><h3>항목별 점수</h3><ul>${EV_SHEET.map(c=>`<li class="h"><span>${esc(c.t)}</span><b>${c.q.reduce((a,q)=>a+(r.s[q.k]||0),0)} / ${evMax(c)}</b></li>${c.q.map(q=>`<li><span>${q.star?'★ ':''}${esc(q.t)}</span><b>${r.s[q.k]||0} / ${q.max}</b>${r.m[q.k]?`<small>${esc(r.m[q.k])}</small>`:''}</li>`).join('')}`).join('')}</ul></section>
       <section class="ev-box"><h3>종합 평가의견</h3><p class="ev-optx">${(r.op||'').trim()?esc(r.op.trim()):'적은 의견이 없어요.'}</p></section>
@@ -7177,14 +7205,14 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
       ()=>{ if(pv.isConnected) pv.innerHTML='<p class="ev-hint">평가표를 그리지 못했어요. 글로 복사를 써 주세요.</p>'; });
     root.addEventListener('click',async e=>{ const b=e.target.closest('[data-ev-act]'); if(!b) return; const a=b.dataset.evAct;
       if(a==='back'||a==='new') evClose();
-      else if(a==='edit'){ r.f=0; evPut(r); render(); rootScrollTo(0); }
+      else if(a==='edit'){ if(!evMine(r)) return; r.f=0; evPut(r); render(); rootScrollTo(0); }
       else if(a==='copy') copyPlain(evText(r));
       else if(a==='pdf'||a==='share'){ let s; try{ s=await done; }catch(_){ toast('PDF를 만들지 못했어요. 글로 복사를 써 주세요'); return; }
         if((a==='share'||EV_SHFIRST)&&navigator.canShare&&navigator.canShare({files:[s.file]})){ try{ await navigator.share({files:[s.file]}); }catch(er){ if(er&&er.name!=='AbortError') toast('준비됐어요 — 한 번 더 눌러 주세요'); } return; }
         dlFile(s.file); toast(EV_INAPP?'저장된 파일이 안 보이면 ‘글로 복사’를 써 주세요':a==='share'?'이 기기는 공유를 지원하지 않아 PDF로 저장했어요':'평가표 PDF를 저장했어요'); } });
   }
-  function evText(r){ const n=evSum(r), m=EV_Q.filter(q=>r.m[q.k]);
-    return ['[선착대장 자격인증 실기 평가]',`응시번호 ${r.n} · 응시일자 ${evDay(r.d)}${r.w?` · 평가관 ${r.w}`:''}`,`합계 ${n}점 / 100점 — ${evPass(r)?'합격':'불합격'}(${EV_PASS}점 이상 합격)`,'',
+  function evText(r){ const n=evSum(r), v=evVerdict(evTeam(r)), m=EV_Q.filter(q=>r.m[q.k]);
+    return ['[선착대장 자격인증 실기 평가]',`응시번호 ${r.n} · 응시일자 ${evDay(r.d)}${r.w?` · 평가관 ${r.w}`:''}`,`이 평가관 점수 ${n}점 / 100점`,`최종 ${v.t} — ${v.tip}(${EV_RULE})`,'',
       ...EV_SHEET.flatMap(c=>[`${c.t} ${c.q.reduce((a,q)=>a+(r.s[q.k]||0),0)}/${evMax(c)}`,...c.q.map(q=>`- ${q.t} ${r.s[q.k]||0}/${q.max}`)]),
       ...(m.length?['','비고',...m.map(q=>`- ${q.t}(${r.s[q.k]||0}점): ${r.m[q.k].trim()}`)]:[]), ...((r.op||'').trim()?['','종합 평가의견',r.op.trim()]:[])].join('\n'); }
 
@@ -7216,7 +7244,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
         if(p.sum){ gray(X[0],y,X[5],y+SH); tx('합계점수(배점 100점)',mid(0,2),y+SH/2,F(700,21)); tx(`${evSum(r)} 점`,X[4]-16,y+SH/2,F(700,24),'right'); tx(`평가관 :  ${r.w||''}`,X[4]+14,y+SH/2,F(700,20),'left'); tx('(서명)',X[5]-16,y+SH/2,F(700,20),'right'); ln(X[2],y,X[2],y+SH); ln(X[4],y,X[4],y+SH); y+=SH; ln(X[0],y,X[5],y,2.4); } }
       if(p.op){ const h=Math.max(L.oh,p.top?END-y:0); gray(X[0],y,X[1],y+h); many(['종합','평가의견'],mid(0,1),y+h/2,F(700,20),28); L.op.forEach((s,i)=>tx(s,X[1]+20,y+22+L.ol*(i+.5),L.of,'left')); ln(X[1],y,X[1],y+h); y+=h; }
       g.strokeStyle='#111'; g.lineWidth=3; g.strokeRect(X[0],TOP,X[5]-X[0],y-TOP);
-      tx(`합격 기준: 합계 ${EV_PASS}점 이상`,X[0],H-60,F(400,16),'left'); if(pg.length>1) tx(`응시번호 ${r.n} · ${pi+1}/${pg.length}쪽`,X[5],H-60,F(400,16),'right');
+      tx(`합격 기준: 평가관 ${EV_PANEL}명 평균 ${EV_PASS}점 이상`,X[0],H-60,F(400,16),'left'); if(pg.length>1) tx(`응시번호 ${r.n} · ${pi+1}/${pg.length}쪽`,X[5],H-60,F(400,16),'right');
       return cv; });
     const jpg=await Promise.all(pages.map(async c=>({w:c.width,h:c.height,data:new Uint8Array(await (await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.9))).arrayBuffer())})));
     const safe=s=>String(s).replace(/[\\/:*?"<>|\s]+/g,'-');
@@ -12084,6 +12112,18 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
 .ev-as .ok{color:var(--c-ok)} .ev-as .no{color:#B42318}
 .ev-outs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--sp-3)}
 .ev-outs .btn{flex:1 1 140px;min-height:50px}
+.ev-gate{display:flex;flex-direction:column;gap:10px}
+.ev-gate h3{margin:0}
+.ev-gate .ev-hint{margin:0}
+.ev-gate input{width:100%;height:50px;padding:0 14px;border:1px solid var(--c-line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+.ev-gate .btn{min-height:50px}
+.ev-new-code{margin:0;padding:12px;border-radius:12px;background:#ECFDF3;color:#05603A;font-weight:700;word-break:keep-all}
+.ev-ul{list-style:none;margin:0;padding:0}
+.ev-ul li{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:6px 14px;margin-bottom:8px;border:1px solid var(--c-line);border-radius:14px;background:#fff}
+.ev-f3 input[readonly]{background:#F4F5F7;color:var(--c-sub)}
+.ev-at td.ev-who{text-align:left}
+.ev-rs .ev-rv{justify-self:start;align-self:flex-start}
+.ev-at .ev-who button{min-height:44px;margin:0 3px;padding:0 10px;border:1px solid var(--c-line);border-radius:10px;background:#fff;font:inherit;color:inherit;cursor:pointer}
 .ev-atw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--c-line);border-radius:14px;background:#fff;margin-bottom:8px}
 .ev-at{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ev-at th,.ev-at td{padding:11px 10px;text-align:center;border-bottom:1px solid var(--c-line)}
