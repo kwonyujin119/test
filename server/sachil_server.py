@@ -46,8 +46,8 @@ LIB_TYPES = {  # 확장자: (MIME, 브라우저에서 바로 열기)
     '.xls': ('application/vnd.ms-excel', False), '.xlsx': ('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', False),
     '.zip': ('application/zip', False), '.csv': ('text/csv; charset=utf-8', False),   # 15.12: CSV(엑셀에서 저장한 표)
 }
-VERSION = '15.72'
-APP_VERSION = 'V295'
+VERSION = '15.73'
+APP_VERSION = 'V296'
 
 CATS = ['디브리핑']   # 구분은 V17에서 없앰(내부 호환용 값 하나만 유지)
 MAX_UPLOAD = 500 * 1024 * 1024         # 15.19: 47망·디브리핑룸 파일 1개 500MB(config chat_max_mb) — 48MB 조각으로 받아 디스크에 바로 씀(예전 10MB, 통째로 메모리)
@@ -135,7 +135,6 @@ def load_conf():
         'ai_assist_model': 'claude-haiku-5-5',   # AI 도우미 전용 모델(가장 저렴). 보고서는 ai_model
         'ai_code': '',                  # AI 도우미 입장코드. 비우면 코드 없이 누구나 사용(V124부터 기본 공개)
         'allowed_origins': ['https://kwonyujin119.github.io'],   # 이 서버에 접속을 허용할 외부 앱 주소(github.io)
-        'eval_code_hash': '',   # 15.72(V295): ICTC 평가관 접속코드(해시로만 저장). 비우면 관리자 코드로만 입장. 바꾸기: --set-eval-code 새코드(또는 평가관 화면에서 관리자가)
         'album_code_hash': ALBUM_HASH_DEFAULT,   # 15.8: 사진 앨범 접속코드(해시로만 저장). 비우면 관리자 코드로만 입장. 바꾸기: --set-album-code 새코드(또는 앨범 화면 ⋯ 메뉴)
         'album_max_mb': 20480,          # 15.8: 사진 앨범 저장 총량(MB, 기본 20GB)
         'album_url': 'https://kwonyujin119.github.io/test3/',   # 15.8: 사진 앨범 화면 주소(저장소 kwonyujin119/test3). 안내 문구에만 씀
@@ -226,10 +225,10 @@ def conf_disk(key):
     return CONF.get(key)
 
 
-def is_eval_code(code):
-    """15.72: 평가관 접속코드(config eval_code_hash). 비어 있으면 False — 그때는 관리자 코드로만 들어온다."""
-    h = str(conf_disk('eval_code_hash') or '')
-    return bool(h) and bool(norm_code(code)) and secrets.compare_digest(admin_hash(code), h)
+def eval_user(code):
+    """15.73(V296): 접속코드의 주인(평가관). 평가관마다 코드가 따로다 — 없으면 None."""
+    c = norm_code(code)
+    return q('SELECT * FROM ev_users WHERE hash=? AND del=0', (admin_hash(c),), one=True) if c else None
 
 
 def is_album_code(code):
@@ -258,6 +257,7 @@ CREATE TABLE IF NOT EXISTS album(id TEXT PRIMARY KEY, who TEXT, name TEXT, mime 
 CREATE INDEX IF NOT EXISTS ix_album_taken ON album(taken);
 CREATE TABLE IF NOT EXISTS visits(day TEXT, dev TEXT, n INTEGER DEFAULT 1, first REAL, PRIMARY KEY(day, dev));   -- 15.64(V287): 하루 접속자(기기 해시)·앱 연 횟수
 CREATE TABLE IF NOT EXISTS evals(id TEXT PRIMARY KEY, data TEXT, u INTEGER, del INTEGER DEFAULT 0, who TEXT, ts REAL);   -- 15.72(V295): 평가관 채점(모든 기기에서 같이 봄)
+CREATE TABLE IF NOT EXISTS ev_users(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, hash TEXT, created REAL, del INTEGER DEFAULT 0);   -- 15.73(V296): 평가관(사람마다 접속코드, 해시로만)
 CREATE TABLE IF NOT EXISTS ev_sessions(token TEXT PRIMARY KEY, who TEXT, admin INTEGER, created REAL, seen REAL, ip TEXT);
 CREATE TABLE IF NOT EXISTS album_sessions(token TEXT PRIMARY KEY, who TEXT, admin INTEGER, created REAL, seen REAL, ip TEXT);
 INSERT OR IGNORE INTO members SELECT room, user, seen FROM reads;
@@ -266,6 +266,11 @@ try:   # 예전 DB에 답장 칸 추가
     DB.execute('ALTER TABLE messages ADD COLUMN reply TEXT')
 except sqlite3.OperationalError:
     pass
+for _t in ('evals', 'ev_sessions'):   # 15.73: 채점·로그인의 주인(ev_users.id, 관리자는 0)
+    try:
+        DB.execute('ALTER TABLE ' + _t + ' ADD COLUMN uid INTEGER DEFAULT 0')
+    except sqlite3.OperationalError:
+        pass
 for _col in ('dev TEXT', 'kind TEXT'):   # V91: 기기(해시)·방 종류 — 같은 기기·같은 방은 마지막 대화명만 유효
     try:
         DB.execute('ALTER TABLE sessions ADD COLUMN ' + _col)
@@ -2824,8 +2829,9 @@ class H(BaseHTTPRequestHandler):
         self.user = {'id': 0, 'name': '앨범' + ('·' + who if who else ''), 'role': 'album'}
         return self.send(200, {'ok': True, 'token': token, 'who': who, 'admin': admin, 'has_code': bool(CONF.get('album_code_hash'))})
 
-    # --- 평가관 채점(15.72, V295): 선착대장 실기 평가를 모든 기기에서 같이 보게 서버에 둔다. 앨범처럼 별도 암호(eval_code_hash 또는 관리자 코드)와 토큰.
-    #     한 평가 = evals 한 줄(data = 앱이 만든 JSON 그대로). u = 서버가 매긴 고친 시각(ms) — 앱은 자기가 본 u를 base로 보내고, 그사이 다른 기기가 고쳤으면 409로 최신을 돌려준다.
+    # --- 평가관 채점(15.72 V295 · 15.73 V296): 선착대장 실기 평가를 모든 기기에서 같이 본다. 평가관마다 접속코드가 따로(ev_users)이고, 관리자 코드로도 들어온다.
+    #     한 평가 = evals 한 줄(data = 앱이 만든 JSON). uid = 채점한 평가관 — 다른 평가관은 보기만 하고, 고치기·지우기는 본인과 관리자만.
+    #     u = 서버가 매긴 고친 시각(ms) — 앱은 자기가 본 u를 base로 보내고, 그사이 다른 기기가 고쳤으면 409로 최신을 돌려준다.
     def ev_auth(self):
         a = re.fullmatch(r'Bearer ([A-Za-z0-9_\-]{20,})', (self.headers.get('Authorization') or '').strip())
         if not a:
@@ -2833,14 +2839,17 @@ class H(BaseHTTPRequestHandler):
         r = q('SELECT * FROM ev_sessions WHERE token=?', (th(a.group(1)),), one=True)
         if not r:
             return None
-        now = time.time()
-        if now - (r['seen'] or 0) > ALBUM_DAYS * 86400:
+        now, name, uid, admin = time.time(), '관리자', r['uid'] or 0, bool(r['admin'])
+        if not admin:
+            p = q('SELECT * FROM ev_users WHERE id=? AND del=0', (uid,), one=True)
+            name = p['name'] if p else ''
+        if not name or now - (r['seen'] or 0) > ALBUM_DAYS * 86400:
             q('DELETE FROM ev_sessions WHERE token=?', (r['token'],), commit=True)
             return None
         if now - (r['seen'] or 0) > 600:
             q('UPDATE ev_sessions SET seen=? WHERE token=?', (now, r['token']), commit=True)
-        self.user = {'id': 0, 'name': '평가관' + ('·' + r['who'] if r['who'] else ''), 'role': 'eval'}
-        return {'who': r['who'] or '', 'admin': bool(r['admin']), 'token': r['token']}
+        self.user = {'id': 0, 'name': '평가관·' + name, 'role': 'eval'}
+        return {'uid': 0 if admin else uid, 'who': name, 'admin': admin, 'token': r['token']}
 
     @staticmethod
     def ev_row(r):
@@ -2848,19 +2857,27 @@ class H(BaseHTTPRequestHandler):
             d = json.loads(r['data'] or '{}')
         except ValueError:
             d = {}
-        return {'id': r['id'], 'u': r['u'], 'del': 1 if r['del'] else 0, 'rec': d}
+        return {'id': r['id'], 'u': r['u'], 'del': 1 if r['del'] else 0, 'uid': r['uid'] or 0, 'rec': d}
+
+    @staticmethod
+    def ev_people():
+        return [{'id': r['id'], 'name': r['name']} for r in q('SELECT id,name FROM ev_users WHERE del=0 ORDER BY name')]
 
     def ev_get(self, path, args):
         if path == '/api/ev/ping':
-            return self.send(200, {'ok': True, 'version': VERSION, 'has_code': bool(conf_disk('eval_code_hash'))}, log=False)
+            return self.send(200, {'ok': True, 'version': VERSION, 'personal': True}, log=False)
         u = self.ev_auth()
         if not u:
             return self.err(401, '평가관 로그인이 필요합니다')
         if path == '/api/ev/list':   # since(ms) 뒤에 바뀐 것만(지운 것 포함). 처음엔 전부
             since = to_int((args.get('since') or ['0'])[0], 0, 0, 10 ** 14)
             rows = q('SELECT * FROM evals WHERE u>? ORDER BY u LIMIT 5000', (since,))
-            mx = q('SELECT COALESCE(MAX(u),0) m FROM evals', one=True)['m']
-            return self.send(200, {'ok': True, 'list': [self.ev_row(r) for r in rows], 'max': mx, 'who': u['who'], 'admin': u['admin'], 'has_code': bool(CONF.get('eval_code_hash'))}, log=False)
+            mx = rows[-1]['u'] if rows else since
+            return self.send(200, {'ok': True, 'list': [self.ev_row(r) for r in rows], 'max': mx, 'uid': u['uid'], 'who': u['who'], 'admin': u['admin']}, log=False)
+        if path == '/api/ev/users':
+            if not u['admin']:
+                return self.err(403, '관리자만 볼 수 있습니다')
+            return self.send(200, {'ok': True, 'users': self.ev_people()}, log=False)
         return self.err(404, '없는 주소입니다')
 
     def ev_post(self, path):
@@ -2872,19 +2889,18 @@ class H(BaseHTTPRequestHandler):
                 FAILS[key] = lst
                 if len(lst) >= LOGIN_FAILS:
                     return self.err(429, '여러 번 틀려 10분간 잠겼습니다. 잠시 후 다시 시도하세요')
-            b = self.body_json()
-            code = str(b.get('code') or '')
-            who = re.sub(r'[\x00-\x1f\x7f<>]', '', str(b.get('who') or '')).strip()[:20]
+            code = str(self.body_json().get('code') or '')
             admin = bool(norm_code(code)) and is_admin_code(code)
-            if not admin and not is_eval_code(code):
+            p = None if admin else eval_user(code)
+            if not admin and not p:
                 with FAILS_LOCK:
                     FAILS.setdefault(key, []).append(now)
                 self.alog(401, 'ev-login-fail')
                 return self.send(401, {'ok': False, 'error': '접속코드가 맞지 않습니다'}, log=False)
-            token = secrets.token_urlsafe(32)
-            q('INSERT INTO ev_sessions(token,who,admin,created,seen,ip) VALUES(?,?,?,?,?,?)', (th(token), who, 1 if admin else 0, now, now, ip), commit=True)
+            token, uid, who = secrets.token_urlsafe(32), 0 if admin else p['id'], '관리자' if admin else p['name']
+            q('INSERT INTO ev_sessions(token,who,admin,created,seen,ip,uid) VALUES(?,?,?,?,?,?,?)', (th(token), who, 1 if admin else 0, now, now, ip, uid), commit=True)
             q('DELETE FROM ev_sessions WHERE seen<?', (now - ALBUM_DAYS * 86400,), commit=True)
-            return self.send(200, {'ok': True, 'token': token, 'admin': admin, 'has_code': bool(CONF.get('eval_code_hash'))})
+            return self.send(200, {'ok': True, 'token': token, 'admin': admin, 'uid': uid, 'who': who})
         u = self.ev_auth()
         if not u:
             return self.err(401, '평가관 로그인이 필요합니다')
@@ -2899,32 +2915,59 @@ class H(BaseHTTPRequestHandler):
                 return self.err(400, '평가 번호가 올바르지 않습니다')
             base = to_int(str(b.get('base') or 0), 0, 0, 10 ** 14)
             dele = 1 if b.get('del') else 0
-            data = json.dumps(rec, ensure_ascii=False, separators=(',', ':')) if rec else None
-            if data and len(data) > 64000:
-                return self.err(413, '평가 내용이 너무 깁니다')
             with DB_LOCK:
                 cur = DB.execute('SELECT * FROM evals WHERE id=?', (rid,)).fetchone()
+                if cur and not u['admin'] and (cur['uid'] or 0) != u['uid']:
+                    return self.send(403, {'ok': False, 'code': 'owner', 'error': '다른 평가관의 채점은 고칠 수 없습니다', 'cur': self.ev_row(cur)}, log=False)
                 if cur and cur['u'] != base:
                     return self.send(409, {'ok': False, 'code': 'conflict', 'error': '다른 기기에서 먼저 고쳤습니다', 'cur': self.ev_row(cur)}, log=False)
-                if not cur and not data:
+                if not cur and not rec:
                     return self.send(200, {'ok': True, 'u': 0})
-                nu = max(int(time.time() * 1000), (cur['u'] + 1) if cur else 0)
+                uid = u['uid']
+                if rec is not None:   # 평가관 이름은 로그인한 사람으로 서버가 정한다(남의 이름으로 채점 금지)
+                    w = str(rec.get('w') or '').strip()
+                    if not u['admin']:
+                        if w and w != u['who']:
+                            return self.send(403, {'ok': False, 'code': 'name', 'error': '평가관 이름이 로그인한 사람과 다릅니다'}, log=False)
+                        rec['w'] = u['who']
+                    else:   # 관리자가 고치거나 대신 올리면 적힌 이름의 평가관 것으로 둔다
+                        if cur and (cur['uid'] or 0):
+                            uid, rec['w'] = cur['uid'], self.ev_row(cur)['rec'].get('w') or w
+                        else:
+                            p = DB.execute('SELECT id FROM ev_users WHERE name=? AND del=0', (w,)).fetchone()
+                            uid = p['id'] if p else 0
+                elif cur:
+                    uid = cur['uid'] or 0
+                data = json.dumps(rec, ensure_ascii=False, separators=(',', ':')) if rec is not None else None
+                if data and len(data) > 64000:
+                    return self.err(413, '평가 내용이 너무 깁니다')
+                nu = max(int(time.time() * 1000), DB.execute('SELECT COALESCE(MAX(u),0) FROM evals').fetchone()[0] + 1)   # 늘 커지게 — 같은 시각이면 다른 기기가 놓친다
                 if cur:
-                    DB.execute('UPDATE evals SET data=COALESCE(?,data), u=?, del=?, who=?, ts=? WHERE id=?', (data, nu, dele, u['who'], time.time(), rid))
+                    DB.execute('UPDATE evals SET data=COALESCE(?,data), u=?, del=?, who=?, ts=?, uid=? WHERE id=?', (data, nu, dele, u['who'], time.time(), uid, rid))
                 else:
-                    DB.execute('INSERT INTO evals(id,data,u,del,who,ts) VALUES(?,?,?,?,?,?)', (rid, data, nu, dele, u['who'], time.time()))
+                    DB.execute('INSERT INTO evals(id,data,u,del,who,ts,uid) VALUES(?,?,?,?,?,?,?)', (rid, data, nu, dele, u['who'], time.time(), uid))
                 DB.commit()
-            return self.send(200, {'ok': True, 'u': nu})
-        if path == '/api/ev/code':   # 평가관 접속코드 정하기(관리자 코드로 들어온 사람만). 빈 값이면 지움
+            return self.send(200, {'ok': True, 'u': nu, 'uid': uid, 'w': (rec or {}).get('w') or ''})
+        if path in ('/api/ev/user', '/api/ev/user-del'):   # 평가관 등록·코드 바꾸기·빼기(관리자만). 뺀 사람의 채점은 남는다
             if not u['admin']:
-                return self.err(403, '관리자 코드로 들어온 사람만 접속코드를 바꿀 수 있습니다')
-            new = norm_code(b.get('code'))
-            if new and len(new) < 4:
-                return self.err(400, '접속코드는 4자 이상으로 정하세요')
-            CONF['eval_code_hash'] = admin_hash(new) if new else ''
-            write_conf(CONF)
-            q('DELETE FROM ev_sessions WHERE admin=0', commit=True)
-            return self.send(200, {'ok': True, 'has_code': bool(new)})
+                return self.err(403, '관리자 코드로 들어온 사람만 할 수 있습니다')
+            if path == '/api/ev/user-del':
+                uid = to_int(str(b.get('id') or 0), 0, 0)
+                q("UPDATE ev_users SET del=1, hash='' WHERE id=?", (uid,), commit=True)
+                q('DELETE FROM ev_sessions WHERE admin=0 AND uid=?', (uid,), commit=True)
+                return self.send(200, {'ok': True, 'users': self.ev_people()})
+            name = re.sub(r'\s+', ' ', re.sub(r'[\x00-\x1f\x7f<>]', '', str(b.get('name') or ''))).strip()[:20]
+            code = norm_code(b.get('code'))
+            if not name or name == '관리자':
+                return self.err(400, '평가관 이름을 적어 주세요')
+            if len(code) < 6:
+                return self.err(400, '접속코드는 6자 이상으로 정하세요')
+            own = eval_user(code)
+            if is_admin_code(code) or (own and own['name'] != name):
+                return self.err(400, '이미 쓰는 코드입니다. 다른 코드로 정하세요')
+            q('INSERT INTO ev_users(name,hash,created,del) VALUES(?,?,?,0) ON CONFLICT(name) DO UPDATE SET hash=excluded.hash, del=0', (name, admin_hash(code), time.time()), commit=True)
+            q('DELETE FROM ev_sessions WHERE admin=0 AND uid=(SELECT id FROM ev_users WHERE name=?)', (name,), commit=True)   # 코드를 바꾸면 새 코드로 다시 로그인
+            return self.send(200, {'ok': True, 'users': self.ev_people()})
         return self.err(404, '없는 주소입니다')
 
     def album_upload(self, u, args):
@@ -5434,16 +5477,6 @@ def rotate_logs():
 
 def main():
     rotate_logs()
-    if '--set-eval-code' in sys.argv:   # 15.72: 평가관 접속코드(해시로만 저장). 빈 값이면 지움 → 관리자 코드로만 입장
-        i = sys.argv.index('--set-eval-code')
-        new = norm_code(' '.join(sys.argv[i + 1:]))
-        if new and len(new) < 4:
-            print('평가관 접속코드는 4자 이상으로 정하세요.')
-            sys.exit(1)
-        CONF['eval_code_hash'] = admin_hash(new) if new else ''
-        write_conf(CONF)
-        print('평가관 접속코드 저장 완료' if new else '평가관 접속코드를 지웠습니다(관리자 코드로만 입장)')
-        return
     if '--set-album-code' in sys.argv:   # 15.8: 사진 앨범 암호(해시로만 저장). 빈 값이면 지움 → 관리자 코드로만 입장
         i = sys.argv.index('--set-album-code')
         new = norm_code(' '.join(sys.argv[i + 1:]))
