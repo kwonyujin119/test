@@ -4535,7 +4535,7 @@ footer b{color:var(--muted);font-weight:600}
 
 <footer>
   <div class="wrap">
-    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v295</span>
+    <span><b>SACHIL</b> — Search · AI assistant · CHecklist · Incident Log · v296</span>
     <span>인천소방학교 지휘역량강화센터(ICTC)</span>
   </div>
 </footer>
@@ -5500,7 +5500,7 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
 (function(){
   // ---------- 데이터 ----------
   const SECTIONS = [
-    {slug:'ictc-dash',     ab:'현황', title:'ICTC 대시보드', desc:'교육일정·평가일정을 한곳에서 — 준비중', kw:'교육 일정 교육일정 기수 과정 입교 시간표 캘린더 주차 평가 평가일정 실기 재평가 결과 이의신청', local:true},   /* V294: 교육일정 + 평가일정 */
+    {slug:'ictc-dash',     ab:'현황', title:'ICTC 대시보드', desc:'현장지휘관 교육 실적·커리큘럼·만족도·수상·연혁', kw:'대시보드 현황 실적 커리큘럼 만족도 수상 연혁 교육 일정 교육일정 기수 과정 입교 시간표 캘린더 주차 평가 평가일정 실기 재평가 결과 이의신청', local:true},   /* V294: 교육일정 + 평가일정 */
     {slug:'ictc-judge',    ab:'평가', title:'ICTC 평가관 전용', desc:'선착대장·지휘대장 실기 평가표 채점', kw:'평가관 채점 실기 실기평가 평가표 점수 배점 판정 합격 선착대장 지휘대장', local:true},
     {slug:'faq',           ab:'Q&A', title:'주요 질의응답', desc:'교육생이 자주 묻는 질문과 교관 답변', kw:'질문 답변 FAQ 문의'},
     {slug:'law',           ab:'법령', title:'관련법령', desc:'소방기본법·재난안전법 등 현장지휘와 관련된 조문', kw:'법령 조문 소방기본법 재난 및 안전관리 기본법 시행령 시행규칙 규정 강제처분 피난명령 소방활동구역'},
@@ -5556,8 +5556,9 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(fo) fo.icon=svg('<rect x="14" y="12" width="24" height="42" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><rect x="38" y="26" width="14" height="28" rx="2" fill="#fff" stroke="#0B1B3F" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 20h4M28 20h4M20 28h4M28 28h4M20 36h4M28 36h4M43 33h4M43 41h4" stroke="#0B1B3F" stroke-width="3.5" stroke-linecap="round"/><path d="M22 54v-9h8v9z" fill="#FDD000" stroke="#0B1B3F" stroke-width="3" stroke-linejoin="round"/>'); }
   // ---------- 업데이트 내역(메뉴 마지막 섹션) ----------
   // 반영할 때마다 맨 위에 한 줄 추가한다(CHANGELOG.md와 같은 내용). 바닥글·서버 APP_VERSION도 같은 번호로.
-  const APP_VER='V295', SRV_VER='15.72';
+  const APP_VER='V296', SRV_VER='15.73';
   const UPDATES=[
+    {v:'V296', d:'2026-12-27', t:['ICTC 대시보드가 열렸습니다: 현장지휘관 교육 과정별 수료 인원, 커리큘럼 시간, 교육 만족도, 수상 실적, 연혁을 한 화면에서 볼 수 있습니다']},
     {v:'V295', d:'2026-12-25', t:['평가관 채점이 모든 기기에 함께 저장됩니다: 평가 목록 위 \'모든 기기에 함께 저장\'에 평가관 접속코드를 넣으면 다른 평가관 휴대폰·PC에서 채점·결과가 같이 보입니다(인터넷이 끊겨도 이 기기에 모아 두었다가 연결되면 보냄)','같은 평가를 두 기기에서 동시에 고치면 먼저 저장된 쪽으로 맞추고 알려 줍니다','\'전체 결과 보기\' 추가: 평가 완료한 응시자를 한 표로(응시번호·평가관·합계·합격 여부·항목별 점수), 응시일자로 거르기, 같은 응시자를 여러 평가관이 채점하면 평균 줄','최종 결과 출력: 결과표 PDF(가로 A4)·평가표 모아 PDF·엑셀(CSV)']},
     {v:'V294', d:'2026-12-25', t:['’ICTC 평가관 전용’ 메뉴 추가: 선착대장 실기 평가표(13개 지표·100점)를 휴대폰에서 눌러 채점합니다. 합계가 바로 계산되고 70점 이상이면 합격으로 알려 줍니다','최고·최저점 사유와 종합 평가의견을 적고, 평가표를 PDF로 저장·공유할 수 있습니다(채점 내용은 그 기기에만 저장)','첫 페이지(시작 화면)에 ’평가관’ 버튼 추가 — 누르면 선착대장 평가로 바로 들어갑니다','메뉴의 ICTC 교육일정·ICTC 평가일정을 ’ICTC 대시보드’ 하나로 합쳤습니다(준비중)']},
     {v:'V293', d:'2026-12-10', t:['시작 캐릭터 화면은 하루 한 번만 나옵니다(같은 날 다시 열면 바로 첫 화면)','방명록 바를 ×로 닫으면 그날은 다시 뜨지 않습니다','’앱 설치’ 안내가 시작 화면 위에 겹쳐 뜨던 문제 고침(들어온 뒤 잠시 지나서 한 번만)']},
@@ -6960,7 +6961,26 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
   function evOpen(id){ evFrom=(evCurId==='@all'&&id!=='@all')?'@all':''; evCur(id); render(); rootScrollTo(evY[id]||0); }
   function evClose(){ if(state.route!=='ev-first'||!evCurId) return false; evFlush(); const s=scrollRoot(); evY[evCurId]=s?s.scrollTop:window.scrollY; const back=evFrom&&evCurId!=='@all'?evFrom:''; evFrom=''; evCur(back); render(); rootScrollTo(back?(evY[back]||0):0); return true; }   // 휴대폰 '뒤로'도 여기로: 채점 화면 → 평가 목록
 
-  function renderDash(panel,s){ panel.innerHTML=secShell(s,`<div class="card prep">${secHead(s)}<p class="ev-soon">-준비중-</p><p>교육일정과 평가일정을 이곳에 모아 보여 드릴 예정이에요.</p></div>`); secNavSync(panel); }
+  // ICTC 대시보드(공개 요약판): 과정별 운영 실적·커리큘럼·만족도·수상·연혁만. 소방서별·직위별 수치, 강사(수당·소속), 설문 의견, 앞으로의 계획·검토 중 안건, 사람 사진은 공개 사이트에 넣지 않는다(사용자 결정)
+  const DSH_RUN=[['초급',7,139],['중급',3,59],['고급',1,13]];
+  const DSH_SP=[['드론활용 지휘·전술',3,46],['현장지휘 단기실무',2,32]];
+  const DSH_CAT=[['v','VR 실습·평가'],['t','지휘이론·절차'],['f','화재·사고 유형별 전술'],['r','통신·드론·안전'],['s','소통·사례'],['e','입교·수료']];
+  const DSH_CUR=[['초급 2~4기',[21,9,2,3,0,0]],['초급 5기',[27,5,4,3,0,0]],['초급 6·7기',[27,5,2,3,2,0]],['중급 2기',[42,8,5,5,8,2]],['중급 3기',[44,5,7,5,8,2]],['고급 1기',[40,7,11,5,8,3]]];
+  const DSH_SAT=[['초급 1기','2025. 9.',99.1],['중급 1기','2025. 10.',99.1],['중급 2기','2026. 1.',98.1],['초급 2기','2026. 3.',99.3],['초급 3기','2026. 4.',99.5],['초급 4기','2026. 4.',99.6],['중급 3기','2026. 6.',98.6],['초급 5기','2026. 8.',96.5],['초급 6기','2026. 9.',94.3],['초급 7기','2026. 9.',99.7],['고급 1기','2026. 11.',98.4]];
+  const DSH_AW=[['2026. 12.','「119 AI 챌린지」 대상','S·A·CH·IL 지휘역량강화 플랫폼 개발'],['2026. 11.','행정안전부장관표창','현장지휘관 역량 강화 발전 유공'],['2026. 11.','소방청장표창','현장지휘관 지휘역량 강화 유공'],['2026. 11.','인천시장표창 (인천 119 대상)','드론활용 현장지휘관 교육체계 등 구축'],['2026. 7.','중앙소방학교장 표창','제31회 중앙소방 교육혁신 경연대회 연구개발분야']];
+  const DSH_LOG=[['2026',[['12월','「119 AI 챌린지」 대상'],['11월','고급 현장지휘관 양성반 첫 교육'],['10월','제3회 초급 자격인증평가'],['9월','드론활용 지휘·전술 과정 첫 교육'],['6월','제2회 중급 자격인증평가'],['5월','제2회 초급 자격인증평가'],['4월','단기 실무반 첫 교육'],['3월','제1회 중급 자격인증평가']]],['2025',[['11월','제1회 초급 자격인증평가'],['10월','중급 현장지휘관 양성반 첫 교육'],['9월','초급 현장지휘관 양성반 첫 교육']]],['2023',[['10월','ICTC 구축 TF팀 운영계획']]]];
+  function renderDash(panel,s){
+    const n=a=>a.reduce((x,r)=>x+r[2],0), k=a=>a.reduce((x,r)=>x+r[1],0), mx=Math.max(...DSH_RUN.concat(DSH_SP).map(r=>r[2]));
+    const kpi=(t,v,u,d)=>`<li><span>${t}</span><b>${v}<small>${u}</small></b><em>${d}</em></li>`, run=(r,c)=>`<li><span>${r[0]}<small>${r[1]}개 기수</small></span><i class="${c}" style="--w:${r[2]/mx*100}%"></i><b>${r[2]}명</b></li>`;
+    panel.innerHTML=secShell(s,`<div class="dsh">${secHead(s)}
+      <div class="dsh-hero"><img src="img/ictc-symbol.webp" alt="인천소방학교 지휘역량강화센터 심벌" width="120" height="120"><div><p>인천소방학교 지휘역량강화센터</p><h3>현장지휘관 교육 운영 현황</h3><small>2025. 9. ~ 2026. 12. · 인천 교육생 기준</small></div></div>
+      <ul class="dsh-k">${kpi('양성반 수료',n(DSH_RUN),'명',`${k(DSH_RUN)}개 기수`)}${kpi('특성화 과정 수료',n(DSH_SP),'명',`${k(DSH_SP)}개 기수`)}${kpi('자격인증 합격',123,'명','평가 5회')}${kpi('교육 만족도','98.2','점','2026년 9개 과정 평균')}</ul>
+      <section class="card dsh-c"><h3>과정별 운영 실적</h3><h4>현장지휘관 양성반</h4><ul class="dsh-r">${DSH_RUN.map(r=>run(r,'a')).join('')}</ul><h4>특성화 과정</h4><ul class="dsh-r">${DSH_SP.map(r=>run(r,'b')).join('')}</ul></section>
+      <section class="card dsh-c"><h3>양성반 커리큘럼</h3><p class="dsh-n">2026년 기수별 교육 시간. VR 실습·평가가 전체의 절반을 넘습니다.</p><ul class="dsh-lg">${DSH_CAT.map(c=>`<li><i class="c-${c[0]}"></i>${c[1]}</li>`).join('')}</ul>
+        <ul class="dsh-cu">${DSH_CUR.map(([t,h])=>{ const a=h.reduce((x,y)=>x+y,0); return `<li><p><b>${t}</b><span>${a}시간 · VR ${Math.round(h[0]/a*100)}%</span></p><div role="img" aria-label="${t}: ${DSH_CAT.map((c,i)=>h[i]?`${c[1]} ${h[i]}시간`:'').filter(Boolean).join(', ')}">${h.map((v,i)=>v?`<i class="c-${DSH_CAT[i][0]}" style="flex:${v}">${v}</i>`:'').join('')}</div></li>`; }).join('')}</ul></section>
+      <section class="card dsh-c"><h3>교육 만족도</h3><p class="dsh-n">수료일 설문, 100점 만점</p><ul class="dsh-s">${DSH_SAT.map(r=>`<li><b>${r[2].toFixed(1)}</b><span>${r[0]}</span><small>${r[1]}</small></li>`).join('')}</ul></section>
+      <section class="card dsh-c"><h3>수상 실적</h3><ul class="dsh-a">${DSH_AW.map(r=>`<li><time>${r[0]}</time><div><b>${r[1]}</b><span>${r[2]}</span></div></li>`).join('')}</ul></section>
+      <section class="card dsh-c"><h3>연혁</h3>${DSH_LOG.map(([y,l])=>`<div class="dsh-y"><h4>${y}</h4><ul>${l.map(r=>`<li><time>${r[0]}</time><span>${r[1]}</span></li>`).join('')}</ul></div>`).join('')}</section></div>`); secNavSync(panel); }
   function renderJudge(panel,s){
     const to=(r,t,d,b)=>`<a class="lab-go" href="#${r}"><span class="lab-tx"><b>${t}${b?` <em>${b}</em>`:''}</b><span>${d}</span></span><span class="lab-ar" aria-hidden="true">›</span></a>`;
     panel.innerHTML=secShell(s,`<div class="card ev-hub">${secHead(s)}<div class="lab-gos">${to('ev-first','선착대장 평가관',`실기 평가표 채점 · ${EV_PASS}점 이상 합격`)}${to('ev-cmd','지휘대장 평가관','평가표가 정해지면 열려요','준비중')}</div></div>`); secNavSync(panel);
@@ -9143,8 +9163,8 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
     if(has('보고서','리포트','report')) return {text:'체크리스트 화면의 "보고서 작성"을 누르면 체크한 항목·발생개요·화재 개요·피해 현황·조치 사항·향후 전망·시각 기록으로 보고서 초안이 바로 만들어지고 AI 작성본이 이어서 나와요. 만든 보고서는 IL 상황 보고서 탭에 모이고, 두 본문 모두 직접 고칠 수 있어요. 교관 확인 전 자료예요.', cards:[{title:'체크리스트 열기',slug:'board',type:'이동'},{title:'상황 보고서 보기',slug:'log',type:'이동'}]};
     if(has('상황판','체크리스트','타이머')) return {text:'체크리스트로 안내할게요. 첫 항목을 체크하면 경과 시간이 자동으로 시작되고, 체크한 시각이 남고 사고일시가 자동으로 채워져요.', cards:[{title:'체크리스트 열기',slug:'board',type:'이동'}]};
     if(has('차이','범위','역할') && has('선착대장','지휘대장')) return {text:'초안 기준 역할 경계예요. 확정 기준은 교관 승인 뒤 반영돼요.\n· 선착대장 — 도착 보고, 초기 상황판단, 선착대 전술(진입·배연·용수), 대원 안전, 지휘권 이양 준비까지.\n· 지휘대장 — 지휘권 인수, 상황 재평가, 대응단계 판단·건의, 자원 요청·배치, 안전관리, 지휘소 운영, 통제단 전환 직전까지.\n· 통제단장 — 이 플랫폼 범위 밖(중앙소방학교).', cards:[{title:'SOP-현장지휘론',slug:'sop',type:'섹션'}]};
-    if(has('이의신청','평가 일정','평가일정','재평가')) return {text:'평가·이의신청 일정은 아직 준비 중이에요. 열리면 ICTC 대시보드에서 기수별로 확인할 수 있어요.', cards:[{title:'ICTC 대시보드',slug:'ictc-dash',type:'섹션'},{title:'실기평가 이의신청은 언제까지 가능한가',slug:'faq',type:'Q&A'}]};
-    if(has('교육 일정','교육일정','입교','기수')) return {text:'교육 일정은 준비 중이에요. ICTC 대시보드에 기수별 시간표가 올라가요.', cards:[{title:'ICTC 대시보드',slug:'ictc-dash',type:'섹션'}]};
+    if(has('이의신청','평가 일정','평가일정','재평가')) return {text:'평가·이의신청 일정은 아직 앱에 올라와 있지 않아요. ICTC 대시보드에서는 교육 운영 실적과 커리큘럼을 볼 수 있어요.', cards:[{title:'ICTC 대시보드',slug:'ictc-dash',type:'섹션'},{title:'실기평가 이의신청은 언제까지 가능한가',slug:'faq',type:'Q&A'}]};
+    if(has('교육 일정','교육일정','입교','기수')) return {text:'앞으로의 교육 일정은 아직 앱에 올라와 있지 않아요. ICTC 대시보드에서는 지금까지의 교육 실적과 커리큘럼을 볼 수 있어요.', cards:[{title:'ICTC 대시보드',slug:'ictc-dash',type:'섹션'}]};
     // 검색 인덱스
     const terms=lq.split(/\s+/).filter(Boolean);
     const score=(hay,title)=>terms.reduce((n,t)=>n+(title.toLowerCase().includes(t)?3:0)+(hay.includes(t)?1:0),0);
@@ -12097,6 +12117,51 @@ document.querySelectorAll('link[media="print"][href*="fonts.googleapis"]').forEa
 .ev-at tr.avg>*{background:#FAFAFB;color:var(--c-sub);font-size:13px}
 .ev-at .sum{font-weight:800;font-size:15px}
 .ev-at .ev-tag{grid-column:auto;grid-row:auto}
+</style>
+<style id="ictc-dsh">
+/* ICTC 대시보드(공개 요약판) */
+.dsh ul{list-style:none;margin:0;padding:0}
+.dsh h3,.dsh h4,.dsh p{margin:0}
+.dsh-hero{display:flex;align-items:center;gap:16px;margin-bottom:12px;padding:22px 18px;border-radius:16px;background:linear-gradient(90deg,rgba(8,12,24,.88),rgba(8,12,24,.45)),url(img/ictc-dash.webp) center 60%/cover;color:#fff}
+.dsh-hero img{width:84px;height:84px;flex:none}
+.dsh-hero p,.dsh-hero small{font-size:var(--fs-sub);color:#E4E8F0}
+.dsh-hero h3{margin:2px 0 4px;font-size:22px;line-height:1.3;color:#fff;word-break:keep-all}
+.dsh-k{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px!important}
+.dsh-k li{display:flex;flex-direction:column;padding:14px;border:1px solid var(--c-line);border-radius:14px;background:#fff}
+.dsh-k span{font-size:var(--fs-sub);color:var(--c-ink-2);font-weight:600}
+.dsh-k b{font-size:32px;line-height:1.25;color:var(--c-ink);font-variant-numeric:tabular-nums}
+.dsh-k b small{margin-left:2px;font-size:15px}
+.dsh-k em{font-style:normal;font-size:var(--fs-cap);color:var(--c-sub)}
+.dsh .dsh-c{margin:0 0 12px;padding:18px 16px}
+.dsh-c>h3{margin-bottom:12px;font-size:18px;color:var(--c-ink)}
+.dsh-c h4{margin:14px 0 6px;font-size:14px;color:var(--c-sub)}
+.dsh-n{margin:-6px 0 12px!important;font-size:var(--fs-sub);color:var(--c-sub);word-break:keep-all}
+.dsh-r li{display:grid;grid-template-columns:132px 1fr 56px;align-items:center;gap:10px;min-height:44px}
+.dsh-r span{font-weight:700;font-size:15px;word-break:keep-all}
+.dsh-r small{display:block;font-weight:400;font-size:var(--fs-cap);color:var(--c-sub)}
+.dsh-r i{height:14px;width:var(--w);border-radius:4px;background:var(--c-ocean)}
+.dsh-r i.b{background:#0E7C7B}
+.dsh-r b{text-align:right;font-variant-numeric:tabular-nums}
+.dsh-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px!important;font-size:var(--fs-cap);color:var(--c-ink-2)}
+.dsh-lg i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:3px;vertical-align:-1px}
+.dsh .c-v{background:#1B3D80;color:#fff}.dsh .c-t{background:#7FA3E0;color:#0B1B3F}.dsh .c-f{background:#B54708;color:#fff}.dsh .c-r{background:#0E7C7B;color:#fff}.dsh .c-s{background:#FDD000;color:#0B1B3F}.dsh .c-e{background:#D0D5DD;color:#0B1B3F}
+.dsh-cu li{margin-bottom:12px}
+.dsh-cu p{display:flex;justify-content:space-between;margin-bottom:4px;font-size:14px}
+.dsh-cu p span{color:var(--c-sub)}
+.dsh-cu div{display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden}
+.dsh-cu div i{display:grid;place-items:center;min-width:17px;font-style:normal;font-size:12px;font-weight:700}
+.dsh-s{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.dsh-s li{display:flex;flex-direction:column;align-items:center;padding:12px 4px;border-radius:12px;background:var(--c-ocean-soft)}
+.dsh-s b{font-size:20px;color:var(--c-ocean-2);font-variant-numeric:tabular-nums}
+.dsh-s span{font-size:14px;font-weight:600}
+.dsh-s small{font-size:var(--fs-cap);color:var(--c-sub)}
+.dsh-a li,.dsh-y li{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--c-line)}
+.dsh-a li:first-child,.dsh-y li:first-child{border-top:0}
+.dsh time{font-size:14px;color:var(--c-sub);font-variant-numeric:tabular-nums}
+.dsh-a b{display:block;font-size:16px;word-break:keep-all}
+.dsh-a span{font-size:14px;color:var(--c-sub);word-break:keep-all}
+.dsh-y h4{margin-top:10px;font-size:17px;color:var(--c-ocean)}
+@media(min-width:760px){.dsh-k{grid-template-columns:repeat(4,1fr)}.dsh-hero{padding:32px 28px}.dsh-hero img{width:120px;height:120px}.dsh-hero h3{font-size:28px}}
 </style>
 <style id="v292-press">
 /* V292: 눌림 효과 공통층 — 누르는 순간(0.1초 안) 반응 · 누른 자리에서 퍼지는 표시층(머티리얼 10~16%) · 손 떼면 살짝 튕김 · 켜기/끄기는 '톡' 커짐
